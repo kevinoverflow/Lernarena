@@ -19,9 +19,13 @@ targets:
         SWIFT_VERSION: "5.10"
         SWIFT_EMIT_LOC_STRINGS: "NO"
         TARGETED_DEVICE_FAMILY: "1"
+        # Signing: Personal Team (Apple Development) – Xcode legt das Profil automatisch an.
+        # Simulator braucht kein Signing, fürs echte iPhone ist es Pflicht (sonst LaunchExecutableValidationError).
         CODE_SIGN_STYLE: Automatic
-        CODE_SIGNING_REQUIRED: "NO"
-        CODE_SIGN_IDENTITY: ""
+        DEVELOPMENT_TEAM: "N5Y8ATPCRD"
+        CODE_SIGN_IDENTITY: "Apple Development"
+        CODE_SIGNING_REQUIRED: "YES"
+        CODE_SIGNING_ALLOWED: "YES"
         ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: "YES"
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
         INFOPLIST_KEY_UIRequiresFullScreen: "YES"

@@ -23,7 +23,11 @@ xcrun simctl launch "iPhone 17" de.kevin.lernarena
 
 ## Server-URL
 
-Default `http://100.69.66.54:8770` (Tailnet; alternativ `http://hermes.tailebb8ec.ts.net:8770`). Änderbar in der App unter **Mehr → Server & Sync** (wird in `UserDefaults` gespeichert). Lokal zum Testen: `LERN_STATE_FILE=/tmp/le-state.json python3 app/server.py 8780 127.0.0.1` und in der App `http://127.0.0.1:8780` eintragen (KI antwortet ohne Key mit 503). Der Simulator nutzt das Mac-Netz – Tailscale auf dem Mac genügt; auf einem echten iPhone die Tailscale-App aktivieren.
+Default `http://100.69.66.54:8770` (Tailnet; alternativ `http://hermes.tailebb8ec.ts.net:8770`). Änderbar in der App unter **Mehr → Server & Sync** (wird in `UserDefaults` gespeichert). Lokal zum Testen: `LERN_STATE_FILE=/tmp/le-state.json python3 app/server.py 8780 127.0.0.1` und in der App `http://127.0.0.1:8780` eintragen (KI antwortet ohne Key mit 503). Der Simulator nutzt das Mac-Netz – Tailscale auf dem Mac genügt.
+
+## aufs echte iPhone (Signing)
+
+Device-Install braucht ein Provisioning Profile → in Xcode einmalig die Apple-ID hinterlegen (Xcode → Settings → Accounts, kevinoverflow@icloud.com); das vorhandene Zertifikat „Apple Development" (Personal Team `N5Y8ATPCRD`) wird in `project.yml` per Automatic Signing gesetzt, Xcode legt das Profil automatisch an (`-allowProvisioningUpdates` am CLI). Auf dem iPhone dann „diesem Computer vertrauen" bestätigen und die App in Einstellungen → Allgemein → VPN & Geräteverwaltung freigeben. Tailscale-App auf dem iPhone aktivieren, damit `http://100.69.66.54:8770` erreichbar ist.
 
 **ATS**: `Info.plist` enthält `NSAppTransportSecurity → NSExceptionDomains` für `hermes.tailebb8ec.ts.net` und `100.69.66.54` mit `NSExceptionAllowsInsecureHTTPLoads` (Server ist plain HTTP im Tailnet).
 
