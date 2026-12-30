@@ -1,0 +1,26 @@
+{
+  "updated": "2026-12-30T18:44:22",
+  "state": {
+    "xp": 52,
+    "streak": 1,
+    "lastDay": "2026-12-30",
+    "badges": {},
+    "mastery": { "privatrecht-u01": { "c": 3, "a": 4 } },
+    "cards": {},
+    "history": {},
+    "quests": { "date": "2026-12-30", "items": [] },
+    "qday": { "answers": 0, "xp": 0, "boss": 0, "cards": 0, "hard": 0, "combo": 0, "read": 0, "cloze": 0, "exam": 0, "daily": 0 },
+    "seen": {},
+    "tutor": [],
+    "sessions": 0,
+    "bossWins": 0,
+    "read": {},
+    "notes": {},
+    "glossaryKnown": {},
+    "sr": {},
+    "mistakes": {},
+    "planDone": {},
+    "days": {},
+    "exams": []
+  }
+}

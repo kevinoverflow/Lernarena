@@ -1,6 +1,6 @@
 # Persönlicher Lernstand, Caches, Secrets
 app/state.json
-app/state.*.json
+app/state.bak*.json
 app/ai_cache.json
 app/.pagecache/
 app/__pycache__/
