@@ -1,0 +1,769 @@
+{
+ "id": "infi",
+ "name": "Investition und Finanzierung I",
+ "short_name": "InFi",
+ "exam_date": "2027-02-17",
+ "exam": {
+  "time": "",
+  "duration_min": 60,
+  "points": 60,
+  "format": "60 Minuten = 60 Punkte (etwa 1 Punkt je Minute): Lückentextaufgaben zu Fachbegriffen, überwiegend Rechenaufgaben und Freitextaufgaben mit Theorieanteil (Stichpunkte genügen). Gewertet wird nur das Ergebnis im vorgesehenen Kästchen; der Rechenweg gibt keine Punkte, hilft aber bei der Folgefehlerregelung.",
+  "aids": "Nichtprogrammierbarer Taschenrechner und die angeheftete Formelsammlung der Professur. Eine eigene Formelsammlung mitbringen oder das Blatt von der Klausur lösen gilt als Betrugsversuch.",
+  "notes": "Klausur am 17.02.2027, am selben Tag wie Jahresabschluss. Rundung: Endergebnisse 2 Nachkommastellen, Zinssätze 4 Nachkommastellen (bzw. 2 bei Prozentangabe), Rechnung in der vorgegebenen Einheit. Übung 8 ist eine reine Wiederholungsübung mit drei klausurnahen Aufgaben zur fiktiven Nord AG (Zinsrechnung/Sparplan, Projekt- und Unternehmensbewertung, Anleihen/Zinsstruktur). Die offizielle Formelsammlung enthält zusätzlich Blöcke zu Kapitalstruktur (MM), CAPM, Portfoliooptimierung, Optionen, Forwardpreis, VaR und Itô; die Übungen 1-8 decken Kap. 1-9 ab, Vorlesung 12 behandelt Kap. 10 (Risiko und CAPM)."
+ },
+ "workload_h": 19.0,
+ "priority": 3,
+ "overview": "Die Veranstaltung folgt Berk & DeMarzo und baut vom Kapitalwert als zentraler Entscheidungsregel alles Weitere auf: Barwert und Renten, Zinssätze und Periodenkonformität, Bewertung von Anleihen und Aktien, Investitionsregeln und freie Cashflows. Klausurtaktisch zählt fast überall dasselbe Muster: Zeitpunkt und Periodizität sauber bestimmen, passende Formel wählen, Vorzeichen und Einheiten prüfen, dann rechnen. Die Klausur ist 60 Minuten kurz und stark rechenlastig, mit einem Theorieanteil in Lückentext- und Freitextaufgaben; nur das Endergebnis wird gewertet. Sichere Punkte liegen in der standardisierten Formelarbeit (RBF, REF, Effektivzins, Anleihepreis, Gordon), während FCF-Schema mit ΔNUV, Duplizierungsportfolio und inkrementeller IZF die meisten Fehler produzieren.",
+ "top_risks": [
+  "Periodenkonformität: Nominalzins, unterjährige Zinsen und Zahlungsintervalle werden nicht umgerechnet (r_eff = (1+r_nom/k)^k - 1, Periodenzins (1+r)^n - 1), sondern linear geteilt.",
+  "Buchwert und Marktwert werden vermischt (Verschuldungsgrad, KBV), und EBIT, NOPAT und FCF werden mit falschen Vorzeichen aufgebaut (Abschreibung ist nicht zahlungswirksam).",
+  "ΔNUV wird als Bestand statt als Veränderung zur Vorperiode eingesetzt; der Sprung von null im ersten Jahr wird übersehen.",
+  "Effektivverzinsung (YTM) und erwartete Rendite bei Ausfallrisiko werden gleichgesetzt; bei Ausfallrisiko wird mit YTM statt mit E[r] diskontiert.",
+  "Amortisationsdauer und IZF werden als gleichwertige Kriterien zu KW behandelt: mehrfache Vorzeichenwechsel und Skalenproblem werden übersehen."
+ ],
+ "units": [
+  {
+   "id": "infi-u01",
+   "title": "Finanzwirtschaftliche Entscheidungen, Kennzahlen und Bewertungsprinzip",
+   "hours": 1.25,
+   "goals": [
+    "die drei finanzwirtschaftlichen Entscheidungsarten an einem Fall unterscheiden",
+    "Marktkapitalisierung, Verschuldungsgrad (Buch- und Marktwert), Enterprise Value und KBV berechnen",
+    "Bewertungsprinzip, Gesetz des einheitlichen Preises und Arbitrage gegeneinander abgrenzen",
+    "adverse Selektion und Moral Hazard zeitlich zuordnen"
+   ],
+   "nuggets": [
+    {
+     "title": "Drei Entscheidungsarten",
+     "text": "Investition (Projektwahl nach KW größer 0), Finanzierung (Eigen- versus Fremdkapital) und Liquiditätsmanagement (Sicherstellung der Zahlungsfähigkeit)."
+    },
+    {
+     "title": "Enterprise Value",
+     "text": "EV = Marktkapitalisierung + Gesamtschulden - Barmittel; Buchwerte bleiben außen vor."
+    },
+    {
+     "title": "KBV",
+     "text": "KBV = Marktwert des Eigenkapitals / Buchwert des Eigenkapitals; ein höheres KBV heißt, dass der Markt bessere künftige Aussichten erwartet."
+    },
+    {
+     "title": "Arbitrage",
+     "text": "Risikoloser Gewinn ohne Kapitaleinsatz, also ein positiver Kapitalwert ohne Investition; Wechselkursrisiko schließt Arbitrage aus."
+    },
+    {
+     "title": "Agentenprobleme",
+     "text": "Adverse Selektion: verborgene Eigenschaften vor Vertragsschluss. Moral Hazard: verborgene Handlung nach Vertragsschluss."
+    }
+   ],
+   "content_md": "## Entscheidungsarten\nEin Finanzmanager trifft drei Arten von Entscheidungen. **Investition**: Kosten und Nutzen von Projekten abwägen, nur Projekte mit positivem Kapitalwert durchführen. **Finanzierung**: Wahl der Quellen (Eigen- versus Fremdkapital) und ihres Umfangs. **Liquiditätsmanagement**: Sicherstellung der Zahlungsfähigkeit für Investitionen, Zins, Tilgung und Gehälter. Jede Handlung in einer Klausur wird zuerst einer dieser drei Kategorien zugeordnet.\n\n## Kennzahlen aus Bilanz und Markt\n| Kennzahl | Formel | Bedeutung |\n|---|---|---|\n| Marktkapitalisierung | MW_EK = Preis je Aktie x Anzahl Aktien | Marktwert des Eigenkapitals |\n| Verschuldungsgrad (Buchwert) | D / E_Buch | Fremd- zu Buchwert-Eigenkapital |\n| Verschuldungsgrad (Marktwert) | D / MW_EK | Fremd- zu Marktkapitalisierung |\n| Enterprise Value | EV = MW_EK + D - C | operativer Unternehmenswert |\n| Kurs-Buchwert-Verhältnis | KBV = MW_EK / E_Buch | Bewertung relativ zum Buchwert |\n\nVariablen: D = Gesamtschulden, C = Barmittel, E_Buch = Buchwert des Eigenkapitals.\n\n**Mini-Beispiel.** 2,0 Mrd Aktien zu 25 Euro, Gesamtschulden 30 Mrd Euro, Barmittel 5 Mrd Euro, Buchwert EK 20 Mrd Euro: MW_EK = 50 Mrd Euro; Verschuldungsgrad zu Buchwerten = 30/20 = 1,5; zu Marktwerten = 30/50 = 0,6; EV = 50 + 30 - 5 = 75 Mrd Euro; KBV = 50/20 = 2,5.\n\n## Bewertungsprinzip, einheitlicher Preis, Arbitrage\nDer Wert eines Gutes entspricht seinem wettbewerblichen Marktpreis, also dem Barwert seiner Zahlungen. Daraus folgt KW = BW(Einzahlungen) - BW(Auszahlungen) und die Regel: KW größer als 0, dann durchführen; bei sich ausschließenden Projekten das Projekt mit dem höchsten KW. Dafür müssen Cashflows auf eine einheitliche Währung und einen einheitlichen Zeitpunkt gebracht werden.\n\nDas Gesetz des einheitlichen Preises (Law of One Price) verlangt, dass gleichwertige Güter auf allen Märkten gleich bepreist sind. Eine Abweichung ist eine Arbitragegelegenheit: risikoloser Gewinn ohne Kapitaleinsatz. In einem normalen Markt verschwindet sie sofort. Ein Wechselkursrisiko ist keine Arbitrage, weil der Gewinn nicht garantiert ist.\n\n## Prinzipal-Agent-Konflikt\nDer Agent handelt für den Prinzipal und besitzt einen Informationsvorsprung. **Adverse Selektion** besteht vor Vertragsschluss (verborgene Eigenschaften), **Moral Hazard** danach (verborgene Handlung, etwa eine prestigegetriebene Übernahme durch den CEO). Die Folge sind Agenturkosten.\n\n**Klausurfalle.** Buchwert und Marktwert strikt trennen: beide Verschuldungsgrade können stark voneinander abweichen. Bei Kennzahlen im Zeitvergleich zuerst jede Kennzahl für jeden Zeitpunkt berechnen und erst danach die Differenz bilden.",
+   "check": [
+    {
+     "q": "Aktienkurs 25 Euro, 2,0 Mrd Aktien, Schulden 30 Mrd Euro, Barmittel 5 Mrd Euro, Buchwert EK 20 Mrd Euro: Wie hoch sind Marktkapitalisierung, EV und KBV?",
+     "a": "MW = 50 Mrd Euro; EV = 50 + 30 - 5 = 75 Mrd Euro; KBV = 50/20 = 2,5."
+    },
+    {
+     "q": "Warum ist eine Zinsdifferenz-Strategie mit Fremdwährungskredit keine Arbitrage?",
+     "a": "Weil das Wechselkursrisiko nicht beseitigt ist: kein garantierter, risikoloser Gewinn und damit keine Arbitrage im strengen Sinn."
+    },
+    {
+     "q": "Ein CEO kauft überteuert ein Unternehmen, um sein Prestige zu steigern. Welches Agentenproblem liegt vor?",
+     "a": "Moral Hazard (verborgene Handlung nach Vertragsschluss), Interessenkonflikt zwischen Aktionären und CEO, Agenturkosten."
+    },
+    {
+     "q": "Aktienkurs 25 Euro, Buchwert je Aktie 10 Euro. Wie lautet das KBV und wie ist es zu lesen?",
+     "a": "KBV = 2,5; der Markt zahlt das 2,5-Fache des Buchwerts und erwartet damit bessere künftige Aussichten."
+    }
+   ],
+   "sources": [
+    "InFi_Lernzusammenfassung.md, Übung 1 (Kap. 1-3)",
+    "InFi_Uebung_01_2026_Lösungen.pdf",
+    "01_Investition_Finanzierung.pdf",
+    "02_Investition_Finanzierung.pdf",
+    "03_Investition_Finanzierung.pdf",
+    "Formelsammlung.pdf S. 2 (Zinsrechnung, Formelsatz)"
+   ]
+  },
+  {
+   "id": "infi-u02",
+   "title": "Barwert, Kapitalwert und Arbitragefreiheit",
+   "hours": 1.5,
+   "goals": [
+    "Zahlungsreihen auf einen Zeitstrahl legen und auf- oder abzinsen",
+    "den Kapitalwert berechnen und die Entscheidungsregel anwenden",
+    "den fairen Preis eines sicheren Papiers und den impliziten Zins bestimmen",
+    "Fremdwährungs-Cashflows in der richtigen Reihenfolge bewerten"
+   ],
+   "nuggets": [
+    {
+     "title": "Barwert",
+     "text": "BW = CF_t / (1+r)^t mit CF_t als Cashflow in t, r als Zinssatz je Periode und t als Periodenzahl."
+    },
+    {
+     "title": "Kapitalwertregel",
+     "text": "KW = BW(Einzahlungen) - BW(Auszahlungen); investieren bei KW größer 0, bei Wahlzwang das Projekt mit dem höchsten KW."
+    },
+    {
+     "title": "Zeitwert",
+     "text": "Bei positivem r ist Geld heute mehr wert als derselbe Betrag morgen, unabhängig vom Zeitpunkt des Bedarfs."
+    },
+    {
+     "title": "Arbitragefreier Preis",
+     "text": "Ein sicheres Papier mit Cashflow CF in einer Periode kostet heute P_0 = CF/(1+r); umgekehrt gilt r = CF/P_0 - 1."
+    }
+   ],
+   "content_md": "## Zeitstrahl und drei Regeln\nZahlungen werden auf einem Zeitstrahl eingetragen: t = 0 ist heute, t = n das Ende der Periode n. Drei Regeln: (1) Nur Cashflows zum selben Zeitpunkt dürfen addiert oder verglichen werden. (2) In die Zukunft verschieben heißt aufzinsen. (3) In die Gegenwart verschieben heißt abzinsen.\n\n## Formeln\n| Größe | Formel |\n|---|---|\n| Barwert | BW = CF_t / (1+r)^t |\n| Endwert | EW = CF_0 x (1+r)^t |\n| Kapitalwert | KW = CF_0 + CF_1/(1+r) + ... + CF_t/(1+r)^t |\n| impliziter Zins | r = CF_1/CF_0 - 1 |\n| Preis eines sicheren Papiers | P_0 = CF_1/(1+r) |\n\nVariablen: CF_t = Cashflow im Zeitpunkt t, r = Zinssatz je Periode, t = Anzahl Perioden. Bei einer Investition gehen Auszahlungen negativ und Rückflüsse positiv ein; fallen in derselben Periode mehrere Zahlungen an, wird zuerst der Netto-Cashflow gebildet.\n\n## Mini-Beispiele\n- 10.000 Euro in 10 Jahren bei 7 % p. a.: BW = 10.000/1,07^10 = 5.083,49 Euro. Das ist mehr als 5.000 Euro heute, die spätere Zahlung ist also vorzuziehen.\n- Zahlungsreihe -1.000, +4.000, -1.000, +4.000 bei 5 %: in t = 2 beträgt der Netto-Cashflow 4.000 - 5.000 = -1.000. KW = -1.000 + 4.000/1,05 - 1.000/1,05^2 + 4.000/1,05^3 = 5.357,84 Euro, also durchführen.\n- Kontrolle: Der Endwert einer Zahlungsreihe lässt sich auch aus dem Barwert gewinnen, EW = BW x (1+r)^n; für ungleiche Reihen beide Wege getrennt rechnen.\n\n## Vergleichbarkeit und Entscheidung\nEin Lieferantenvergleich verlangt den Barwert aller Zahlungen je Angebot. Fallen alle Zahlungen zum selben Zeitpunkt an, darf nicht abgezinst werden. Bei mehreren rentablen Projekten wird nicht das mit dem höchsten Cashflow oder der höchsten Rendite gewählt, sondern das mit dem höchsten KW.\n\n**Klausurfalle.** Fremdwährungs-Cashflows zuerst mit dem Zinssatz der Fremdwährung abzinsen und erst danach mit dem aktuellen Wechselkurs in Inlandswährung umrechnen, nicht umgekehrt. Vorzeichenfehler entstehen fast immer dadurch, dass Ein- und Auszahlungen einer Periode nicht saldiert wurden. Zwischenergebnisse mit vielen Nachkommastellen mitführen, weil knappe Vergleiche sonst kippen.",
+   "check": [
+    {
+     "q": "Wie hoch ist der Barwert von 10.000 Euro, die in 10 Jahren bei 7 % p. a. anfallen?",
+     "a": "BW = 10.000/1,07^10 = 5.083,49 Euro; größer als 5.000 Euro heute, also ist die spätere Zahlung besser."
+    },
+    {
+     "q": "Investition: -1.000 heute, +4.000 in t=1, in t=2 fallen +4.000 und −5.000 an (netto −1.000), +4.000 in t=3, r = 5 %. Wie hoch ist der KW?",
+     "a": "Netto in t=2: -1.000; KW = -1.000 + 4.000/1,05 - 1.000/1,05^2 + 4.000/1,05^3 = 5.357,84 Euro, durchführen."
+    },
+    {
+     "q": "Ein sicheres Papier kostet 952,38 Euro und zahlt in einem Jahr 1.000 Euro. Wie hoch ist der implizite Zins?",
+     "a": "r = 1.000/952,38 - 1 = 5,00 %."
+    },
+    {
+     "q": "Ein Investment in Fremdwährung bringt in t=1 einen Cashflow in Fremdwährung. In welcher Reihenfolge wird bewertet?",
+     "a": "Erst mit dem Zinssatz der Fremdwährung abzinsen, dann das Ergebnis mit dem aktuellen Wechselkurs in Inlandswährung umrechnen."
+    },
+    {
+     "q": "Zwei sich ausschließende Projekte haben KW von 120 Euro und 90 Euro, das zweite aber die höhere Rendite. Welches wählen?",
+     "a": "Das Projekt mit 120 Euro, weil bei Wahlzwang der höchste Kapitalwert entscheidet."
+    }
+   ],
+   "sources": [
+    "InFi_Lernzusammenfassung.md, Übung 1 und Übung 2",
+    "InFi_Uebung_01_2026_Lösungen.pdf",
+    "InFi_Uebung_02_2026_Lösung.pdf",
+    "04_Investition_Finanzierung.pdf",
+    "05_Investition_Finanzierung.pdf"
+   ]
+  },
+  {
+   "id": "infi-u03",
+   "title": "Rentenrechnung: RBF, ewige Rente, wachsende Rente, vorschüssig",
+   "hours": 1.75,
+   "goals": [
+    "die fünf Rentenbarwertfaktoren sicher unterscheiden und anwenden",
+    "Barwert, Endwert und vorschüssige Variante ineinander umrechnen",
+    "Rentenformeln nach CF, r oder n auflösen",
+    "Zahlungsintervalle zuerst in einen periodenkonformen Zins übersetzen"
+   ],
+   "nuggets": [
+    {
+     "title": "Konstante Annuität",
+     "text": "$RBF = \\frac{q^n - 1}{q^n (q - 1)} = \\frac{1}{r}\\left(1 - \\frac{1}{q^n}\\right)$, mit $q = 1 + r$; $BW = CF \\cdot RBF$."
+    },
+    {
+     "title": "Ewige Rente",
+     "text": "BW = CF/r; wachsend gilt BW = CF/(r - g), nur definiert für r größer g, und negatives g ist erlaubt."
+    },
+    {
+     "title": "Vorschüssig und Endwert",
+     "text": "RBF_vor = RBF x q und REF = RBF x q^n, also EW = CF x REF."
+    },
+    {
+     "title": "Zahlungsintervall",
+     "text": "Bei Zahlungen alle m Jahre zuerst r_m = (1+r)^m - 1 bilden, nicht r x m."
+    }
+   ],
+   "content_md": "## Rentenbarwertfaktoren\nVariablen: CF = konstante Zahlung je Periode, r = periodenkonformer Zins, q = 1+r, n = Anzahl Perioden, g = Wachstumsrate.\n\n| Rente | RBF (nachschüssig) |\n|---|---|\n| konstante ewige Rente | 1/r |\n| wachsende ewige Rente | 1/(r - g), nur für r größer g |\n| konstante Annuität | (q^n - 1)/(q^n (q - 1)) = (1/r)(1 - 1/q^n) |\n| wachsende Annuität, q ungleich 1+g | (1/(r - g))(1 - ((1+g)/(1+r))^n) |\n| wachsende Annuität, q = 1+g | n/q |\n\nDaraus folgt: BW = CF x RBF, RBF_vor = RBF x q, REF = RBF x q^n, EW = CF x REF.\n\n## Mini-Beispiel (CF = 1.000 Euro, r = 8 %, n = 5)\nRBF = (1,08^5 - 1)/(1,08^5 x 0,08) = 3,99271, also BW = 3.992,71 Euro. Vorschüssig: 3,99271 x 1,08 = 4,31213, also 4.312,13 Euro. REF = 3,99271 x 1,08^5 = 5,8666, also EW = 5.866,60 Euro. Ewige Rente: 1.000/0,08 = 12.500 Euro. Wachsend mit g = 2 %: 1.000/(0,08 - 0,02) = 16.666,67 Euro.\n\n## Sonderfälle und Umkehrung\n- Negatives g ist zulässig: bei r = 7 % und g = -3 % gilt BW = 1.000/(0,07 + 0,03) = 10.000 Euro.\n- Zahlungen alle 5 Jahre: erst r_5 = 1,05^5 - 1 = 27,63 % bilden, dann mit r_5 und der Zahl der 5-Jahres-Perioden rechnen: 1.000.000/0,2763 = 3.619.254,43 Euro.\n- Auflösen: aus BW = CF/r folgt CF = BW x r, im Beispiel 1.000 x 0,07 = 70 Euro. Formeln mit n im Exponenten werden logarithmiert, n = ln(CF/(CF - BW(q-1)))/ln q.\n\n**Klausurfalle.** Nachschüssig ist der Standardfall; vorschüssig nur bei Zahlung am Periodenanfang, dann Faktor q. RBF (Barwert) und REF (Endwert) nicht verwechseln. Bei der wachsenden Rente steht im Zähler der Cashflow eine Periode nach dem Bewertungsstichtag, nicht der letzte bekannte. Die Formel konvergiert nur bei r größer g.",
+   "check": [
+    {
+     "q": "Wie hoch ist die 5-jährige Rente von jährlich 1.000 Euro bei 8 % (nachschüssig)?",
+     "a": "RBF = 3,99271, BW = 3.992,71 Euro."
+    },
+    {
+     "q": "Wie hoch ist dieselbe Rente vorschüssig?",
+     "a": "RBF_vor = 3,99271 x 1,08 = 4,31213, also 4.312,13 Euro."
+    },
+    {
+     "q": "Wie hoch sind Barwert und Endwert bei $1{.}000\\ \\text{Euro}$, $r = 8\\ \\%$, $n = 5$ als $REF$?",
+     "a": "$REF = 3{,}99271 \\cdot 1{,}08^5 = 5{,}8666$, $EW = 5{.}866{,}60\\ \\text{Euro}$."
+    },
+    {
+     "q": "Eine ewige Rente zahlt 1.000 Euro jährlich, r = 7 %, die Zahlung sinkt um 3 % p. a. Wie hoch ist der Barwert?",
+     "a": "$g = -0{,}03$; $BW = \\frac{1{.}000}{0{,}07 + 0{,}03} = 10{.}000\\ \\text{Euro}$."
+    },
+    {
+     "q": "Ein Sponsor zahlt alle 5 Jahre 1 Mio Euro, r = 5 % p. a. Wie hoch ist der Barwert der ewigen Zahlung?",
+     "a": "$r_5 = 1{,}05^5 - 1 = 27{,}63\\ \\%$; $BW = \\frac{1{.}000{.}000}{0{,}2763} = 3{.}619{.}254{,}43\\ \\text{Euro}$."
+    }
+   ],
+   "sources": [
+    "InFi_Lernzusammenfassung.md, Übung 2",
+    "InFi_Uebung_02_2026_Lösung.pdf",
+    "05_Investition_Finanzierung.pdf",
+    "Formelsammlung.pdf S. 2 (Zeitwert des Geldes, RBF)"
+   ]
+  },
+  {
+   "id": "infi-u04",
+   "title": "Interner Zinsfuß und Newton-Raphson",
+   "hours": 1.25,
+   "goals": [
+    "den internen Zinsfuß als Nullstelle des Kapitalwerts berechnen",
+    "bei zwei Zahlungszeitpunkten die geschlossene Lösung nutzen",
+    "bei mehreren Cashflows das Newton-Verfahren ansetzen",
+    "Rentenformeln nach Laufzeit oder Zahlung auflösen"
+   ],
+   "nuggets": [
+    {
+     "title": "Definition",
+     "text": "Der IZF ist der Zinssatz, bei dem KW = 0 gilt; investieren, wenn IZF größer als der Kalkulationszins ist."
+    },
+    {
+     "title": "Zwei Zeitpunkte",
+     "text": "IZF = (CF_n/CF_0)^(1/n) - 1, im Beispiel (15.000/3.000)^(1/5) - 1 = 37,97 %."
+    },
+    {
+     "title": "Newton-Raphson",
+     "text": "x_{i+1} = x_i - f(x_i)/f'(x_i) mit x = 1+IZF; nötig, sobald drei oder mehr ungleiche Cashflows vorliegen."
+    },
+    {
+     "title": "Laufzeit",
+     "text": "n = -ln(0,6)/ln(1,05) = 10,47 Jahre im Beispiel 200.000 Euro Einsatz und 25.000 Euro jährlicher Rente bei 5 %."
+    }
+   ],
+   "content_md": "## Definition und Entscheidungsregel\nDer interne Zinsfuß (IZF, IRR) ist der Zinssatz, bei dem der Kapitalwert null wird: 0 = Summe aus CF_t/(1+IZF)^t über alle t. Regel: investieren, wenn der IZF größer als der Kalkulationszins ist. Ein Projekt bleibt vorteilhaft, solange der Kalkulationszins unter dem IZF liegt.\n\n## Geschlossene Lösung bei zwei Zahlungszeitpunkten\nIZF = (CF_n/CF_0)^(1/n) - 1. Beispiel: Einsatz 3.000 Euro, Rückfluss 15.000 Euro in 5 Jahren, also IZF = (15.000/3.000)^(1/5) - 1 = 37,97 %. Setzt man diesen Zins in die Rentenformel ein, ergibt sich der RBF zu 2,10687 und die konstante Annuität bei KW = 0 zu CF = 3.000/2,10687 = 1.423,91 Euro je Jahr.\n\n## Newton-Raphson\nAb drei ungleichen Cashflows entsteht ein Polynom höheren Grades, eine geschlossene Lösung gibt es nicht mehr. Vorgehen: x = 1+IZF setzen, den Kapitalwert als Polynom f(x) schreiben, f'(x) bilden und iterieren: x_{i+1} = x_i - f(x_i)/f'(x_i). Beispiel mit -10.000 in t=0 und je 5.000 in t=1 bis t=3: Startwert x_0 = 1,2, Konvergenz bei IZF = 23,38 %. In der Klausur zählen Ansatz, Substitution und ein sauberer Iterationsschritt mehr als das letzte Zahlenende.\n\n## Auflösen nach Laufzeit und Zahlung\n- Laufzeit: Bei 200.000 Euro Einsatz, 25.000 Euro jährlicher Rente und 5 % gilt -200.000 + (25.000/0,05)(1 - 1/1,05^n) = 0, also 1,05^-n = 0,6 und n = -ln(0,6)/ln(1,05) = 10,47 Jahre.\n- Zahlung: CF = BW/RBF, im Beispiel oben 1.423,91 Euro.\n- Allgemein gilt n = ln(CF/(CF - BW(q-1)))/ln q, wie in der Aufgabenlösung zum Annuitätendarlehen verwendet.\n\n## Kontrolle\nSetzt man den gefundenen IZF in den Kapitalwert ein, muss er nahe null liegen. Bei genau zwei Zahlungszeitpunkten ist die Probe über IZF = (CF_n/CF_0)^(1/n) - 1 exakt und in der Klausur in wenigen Sekunden möglich.\n\n**Klausurfalle.** Der IZF versagt bei mehrfachem Vorzeichenwechsel der Cashflow-Reihe (mehrere oder kein IZF) und bei unterschiedlich großen Projekten. Wird die Iteration abgebrochen, fehlt der einzige nachvollziehbare Teil der Rechnung. Bei genau zwei Cashflows dagegen nicht iterieren, sondern die n-te Wurzel ziehen.",
+   "check": [
+    {
+     "q": "Einsatz $3{.}000\\ \\text{Euro}$, ein Rückfluss von $15{.}000\\ \\text{Euro}$ nach $5$ Jahren. Wie hoch ist der IZF?",
+     "a": "IZF = (15.000/3.000)^(1/5) - 1 = 37,97 %."
+    },
+    {
+     "q": "Bei welchem Zinssatz ist der KW einer Investition von 10.000 Euro mit je 5.000 Euro in t=1..3 gleich null?",
+     "a": "IZF etwa 23,38 %; ermittelt über Newton-Raphson mit x = 1+IZF, Startwert x_0 = 1,2."
+    },
+    {
+     "q": "Wie viele Jahre braucht eine Rente von 25.000 Euro jährlich, um bei 5 % einen Einsatz von 200.000 Euro zu rechtfertigen?",
+     "a": "1,05^-n = 0,6, n = -ln(0,6)/ln(1,05) = 10,47 Jahre."
+    },
+    {
+     "q": "Warum ist der IZF bei drei ungleichen Cashflows nicht geschlossen berechenbar?",
+     "a": "Die KW-Gleichung ist ein Polynom dritten Grades in x = 1+IZF; dafür gibt es keine allgemeine Wurzelformel, also iterieren."
+    }
+   ],
+   "sources": [
+    "InFi_Lernzusammenfassung.md, Übung 2",
+    "InFi_Uebung_02_2026_Lösung.pdf",
+    "05_Investition_Finanzierung.pdf",
+    "Formelsammlung.pdf S. 1 (Newton-Iteration)"
+   ]
+  },
+  {
+   "id": "infi-u05",
+   "title": "Zinssätze: nominal, effektiv, real, nach Steuern",
+   "hours": 1.5,
+   "goals": [
+    "Nominal- und Effektivzins ineinander umrechnen",
+    "Periodenkonformität für unterjährige und mehrjährige Zahlungen herstellen",
+    "Realzins, 72er-Regel und Zins nach Steuern anwenden",
+    "Restschuld und Laufzeit eines Annuitätendarlehens berechnen"
+   ],
+   "nuggets": [
+    {
+     "title": "Effektivzins",
+     "text": "r_eff = (1 + r_nom/k)^k - 1 mit k Zinsperioden je Jahr; nur der Effektivzins darf diskontiert werden."
+    },
+    {
+     "title": "Periodenkonformität",
+     "text": "Für eine Periode von m Jahren gilt r_m = (1+r)^m - 1, für eine Teilperiode r_Periode = (1+r_eff)^(1/k) - 1."
+    },
+    {
+     "title": "Fisher",
+     "text": "r_real = (r - i)/(1+i) exakt, Näherung r - i; mit r = 5 % und i = 2 % also 2,9412 %."
+    },
+    {
+     "title": "Restschuld",
+     "text": "Restschuld = Barwert der noch ausstehenden Zahlungen zum periodenkonformen Zins, niemals ein Anteil der Ursprungssumme."
+    }
+   ],
+   "content_md": "## Nominal- und Effektivzins\nr_nom ist der Jahreszins ohne Zinseszinseffekt; je Zinsperiode gilt r_nom/k. r_eff ist der tatsächlich erzielte Jahreszins einschließlich Zinseszinseffekt und der einzige zulässige Diskontierungssatz. Umrechnung: r_eff = (1 + r_nom/k)^k - 1. Je größer k, desto höher r_eff bei gleichem r_nom.\n\nVariablen: r = Zinssatz, i = Inflationsrate, τ = Steuersatz, n = Perioden, k = Perioden je Jahr, q = 1+r.\n\nBeispiele: 6 % nominal bei monatlicher Verzinsung ergeben (1,005)^12 - 1 = 6,1678 %; 3 % je Halbjahr ergeben 1,03^2 - 1 = 6,09 %. Umgekehrt gilt bei gegebenem Effektivzins r_Periode = (1+r_eff)^(1/k) - 1, für 6,5 % p. a. und halbjährliche Zahlung also 1,065^(1/2) - 1 = 3,1988 % und nicht 3,25 %.\n\n## Realzins, Steuern, 72er-Regel\nFisher-Gleichung: r_real = (r - i)/(1+i), Näherung r - i. Mit r = 5 % und i = 2 % ergibt sich 2,9412 %. Nach Steuern gilt r_n.St. = r_v.St. x (1 - τ); 4 % effektiv bei τ = 25 % werden zu 3 %. Die 72er-Regel schätzt die Verdopplungsdauer mit n ≈ 72/(100 x r), bei 6 % also 12 Jahre; exakt n = ln 2/ln(1,06) = 11,90 Jahre.\n\n## Annuitätendarlehen\nDie Restschuld ist der Barwert der verbleibenden Monatszahlungen, gerechnet mit dem monatlichen Zins und der Zahl der noch ausstehenden Perioden. Eine lineare Kürzung (zum Beispiel 304/360 der Schuld) ist falsch, weil der Tilgungsanteil im Zeitverlauf steigt. Die Laufzeit folgt aus n = ln(CF/(CF - BW(q-1)))/ln q. Bei Bi-weekly-Zahlungen wird zuerst der Zwei-Wochen-Zins (1+r_eff)^(1/26) - 1 gebildet, dann mit n in Zwei-Wochen-Perioden gerechnet.\n\n## Umrechnung in beide Richtungen\nAus einem Jahreszins wird der Monatszins über (1+r)^(1/12) - 1, aus einem Monatszins der Jahreszins über (1+r_m)^12 - 1. Für jeden Barwert ist der Zins der Zahlungsperiode zu verwenden, nicht der Jahreszins.\n\n**Klausurfalle.** Der Nominalzins darf nie direkt diskontiert werden. Bei Kredit- und Anlagevergleichen gilt die Reihenfolge: erst Periodizität und Effektivzins, dann Steuer. Ein optisch höherer Bruttozins kann nach Steuern schlechter sein als eine steuerfreie Anlage mit niedrigerem Zins.",
+   "check": [
+    {
+     "q": "6 % nominal bei monatlicher Verzinsung: Wie hoch ist der Effektivzins?",
+     "a": "r_eff = (1 + 0,06/12)^12 - 1 = 6,1678 %."
+    },
+    {
+     "q": "Nominalzins 5 %, Inflation 2 %. Wie hoch ist der Realzins exakt und in der Näherung?",
+     "a": "Exakt (0,05 - 0,02)/1,02 = 2,9412 %, Näherung 3 %."
+    },
+    {
+     "q": "Wie lange dauert die Verdopplung bei 6 % nach der 72er-Regel und exakt?",
+     "a": "72/6 = 12 Jahre; exakt ln 2/ln(1,06) = 11,90 Jahre."
+    },
+    {
+     "q": "Zinsertrag 4 % effektiv, Steuersatz 25 %. Wie hoch ist der Zins nach Steuern?",
+     "a": "4 % x 0,75 = 3 %."
+    },
+    {
+     "q": "Jahreszins 6,5 % effektiv, halbjährliche Zahlungen. Wie hoch ist der Halbjahreszins?",
+     "a": "1,065^(1/2) - 1 = 3,1988 %, nicht 3,25 %."
+    }
+   ],
+   "sources": [
+    "InFi_Lernzusammenfassung.md, Übung 3",
+    "InFi_Uebung_03_2026_Lösung.pdf",
+    "06_Investition_Finanzierung.pdf",
+    "Formelsammlung.pdf S. 2 (Zinsrechnung)"
+   ]
+  },
+  {
+   "id": "infi-u06",
+   "title": "Zinsstruktur, Interpolation und Steuervergleich",
+   "hours": 1.25,
+   "goals": [
+    "Cashflows mit laufzeitspezifischen Spot Rates diskontieren",
+    "fehlende Zinssätze linear interpolieren",
+    "Anlagen und Kredite nach Steuern vergleichen"
+   ],
+   "nuggets": [
+    {
+     "title": "Bewertung mit Zinsstruktur",
+     "text": "BW = Summe aus CF_t/(1+r_t)^t; jeder Cashflow bekommt den Zins seiner eigenen Laufzeit, kein Durchschnittszins."
+    },
+    {
+     "title": "Interpolation",
+     "text": "f(x) = f(x_0) + ((f(x_1) - f(x_0))/(x_1 - x_0)) x (x - x_0); aus r_3 = 3 % und r_5 = 5 % folgt r_4 = 4 %."
+    },
+    {
+     "title": "Zinsstrukturkurve",
+     "text": "Sie zeigt die Effektivverzinsung risikoloser Nullkuponanleihen je Laufzeit und kann steigend, fallend oder flach verlaufen."
+    },
+    {
+     "title": "Steuervergleich",
+     "text": "Verglichen wird r x (1 - τ); 4 % bei τ = 25 % werden zu 3 % und verlieren gegen eine steuerfreie Anlage mit 3,2 %."
+    }
+   ],
+   "content_md": "## Zinsstrukturkurve\nDie Zinsstrukturkurve ordnet jeder Laufzeit t die Spot Rate r_t risikoloser Nullkuponanleihen zu; sie kann steigend, fallend oder flach sein. Bei mehreren Zahlungszeitpunkten wird jeder Cashflow mit seinem eigenen r_t diskontiert: BW = Summe aus CF_t/(1+r_t)^t. Ein einziger Durchschnittszins ist falsch, sobald die Kurve nicht flach ist. Für die Kurve werden nur Nullkuponanleihen verwendet, weil bei ihnen jede Laufzeit eindeutig einem Zinssatz entspricht.\n\n## Fehlende Laufzeiten interpolieren\nLineare Interpolation: f(x) = f(x_0) + ((f(x_1) - f(x_0))/(x_1 - x_0)) x (x - x_0). Beispiel: r_3 = 3 %, r_5 = 5 %, dann r_4 = 3 % + (2/2) x 1 = 4 %. Damit lässt sich eine 5-jährige Rente bewerten, deren 4-Jahres-Zins in der Tabelle fehlt.\n\n## Mini-Beispiel\nZahlungen 50 Euro in t = 1 und 100 Euro in t = 2, r_1 = 1 %, r_2 = 2 %: BW = 50/1,01 + 100/1,02^2 = 49,50 + 96,12 = 145,62 Euro. Für die 5-jährige Rente werden alle fünf Zahlungen einzeln mit r_1 bis r_5 diskontiert; die normale Rentenbarwertformel ist nicht anwendbar, weil die Zinssätze je Periode wechseln.\n\n## Steuern und Vergleichbarkeit\nZinserträge werden mit τ besteuert: r_nach = r x (1 - τ). Ein Vergleich zweier Anlagen oder Kredite ist nur auf Nettobasis fair. Beispiel: steuerpflichtige Anlage 4 % bei τ = 25 % ergibt 3 %; eine steuerfreie Anlage mit 3,2 % ist besser, obwohl ihr Bruttozins niedriger ist. Bei Krediten gilt dasselbe; zusätzlich muss der nominale Kredit zuerst in einen Effektivzins umgerechnet werden, r_eff = (1 + r_nom/k)^k - 1.\n\n## Anwendung auf Anleihen\nDieselben Spot Rates werden später zur Bewertung von Kuponanleihen über ein Duplizierungsportfolio genutzt (Kapitel 6.3). Für die Klausur genügt die Regel: Zins aus der Tabelle zur Laufzeit des Cashflows wählen und fehlende Werte interpolieren.\n\n**Klausurfalle.** Kein Mischzins über alle Laufzeiten und keine Rentenformel bei nicht-flacher Kurve. Interpolation nur für fehlende Zwischenlaufzeiten, nicht als Rundungsmethode. Erst alle Zinssätze auf eine vergleichbare Basis bringen, dann Steuern einrechnen; die Reihenfolge entscheidet über das Ergebnis.",
+   "check": [
+    {
+     "q": "r_1 = 1 %, r_2 = 2 %. Wie hoch ist der Barwert von 50 Euro in t=1 und 100 Euro in t=2?",
+     "a": "50/1,01 + 100/1,02^2 = 49,50 + 96,12 = 145,62 Euro."
+    },
+    {
+     "q": "r_3 = 3 %, r_5 = 5 %. Wie hoch ist der interpolierte 4-Jahres-Zins?",
+     "a": "3 % + (5 % - 3 %)/(5 - 3) x (4 - 3) = 4 %."
+    },
+    {
+     "q": "Steuerpflichtige Anlage 4 % effektiv bei τ = 25 % gegen steuerfreie Anlage 3,2 %. Welche ist besser?",
+     "a": "4 % x 0,75 = 3 %; die steuerfreie Anlage mit 3,2 % ist besser."
+    },
+    {
+     "q": "Warum gilt bei der Zinsstruktur keine einheitliche Rentenbarwertformel?",
+     "a": "Weil jeder Cashflow mit einem anderen r_t diskontiert werden muss; die Formel unterstellt einen konstanten Zins."
+    },
+    {
+     "q": "Kredit A: 6 % nominal, monatliche Zahlung. Kredit B: 6,2 % effektiv. Welcher ist günstiger?",
+     "a": "A: (1 + 0,06/12)^12 - 1 = 6,1678 % effektiv, also günstiger als B mit 6,2 %."
+    }
+   ],
+   "sources": [
+    "InFi_Lernzusammenfassung.md, Übung 3 (Aufgaben 9-11)",
+    "InFi_Uebung_03_2026_Lösung.pdf",
+    "06_Investition_Finanzierung.pdf",
+    "Formelsammlung.pdf S. 1 (lineare Interpolation), S. 2 (Zinsrechnung)"
+   ]
+  },
+  {
+   "id": "infi-u07",
+   "title": "Anleihen I: Kupon, Kurs, Rendite, Stückzinsen, Duration",
+   "hours": 1.75,
+   "goals": [
+    "Kuponzahlung, Kurs und Effektivverzinsung einer Anleihe berechnen",
+    "über, zu und unter pari aus Kupon und Rendite ablesen",
+    "Clean und Dirty Price sowie Stückzinsen bestimmen",
+    "die Macaulay-Duration berechnen"
+   ],
+   "nuggets": [
+    {
+     "title": "Kursformel",
+     "text": "P_0 = Summe K/(1+r_eff)^t + Nennwert/(1+r_eff)^n, auch als K/r_eff (1 - 1/(1+r_eff)^n) + Nennwert/(1+r_eff)^n."
+    },
+    {
+     "title": "Pari-Regel",
+     "text": "Preis größer Nennwert (über pari) heißt Kuponzins größer r_eff; zu pari sind beide gleich; unter pari ist r_eff größer als der Kuponzins."
+    },
+    {
+     "title": "Nullkupon",
+     "text": "r_eff = (Nennwert/P_0)^(1/n) - 1; der Kauf erfolgt mit Abschlag auf den Nennwert."
+    },
+    {
+     "title": "Clean und Dirty",
+     "text": "Dirty Price = Clean Price + Stückzinsen, mit Stückzinsen = K x (Tage seit letzter Kuponzahlung / Tage der Kuponperiode)."
+    },
+    {
+     "title": "Duration",
+     "text": "Duration = Summe t x CF_t x (1+r)^(-t) / P_0; für K = 60, Nennwert 1.000, n = 3, r = 5 % beträgt sie 2,836 Jahre."
+    }
+   ],
+   "content_md": "## Kupon, Nullkupon, Kurs\nKuponanleihe: K = Kuponzins x Nennwert / Kuponzahlungen je Jahr; am Laufzeitende wird der Nennwert zurückgezahlt. Nullkuponanleihe: nur der Nennwert am Ende, Kauf mit Abschlag. Preis: P_0 = Summe K/(1+r_eff)^t + Nennwert/(1+r_eff)^n. Variablen: K = Kuponzahlung je Periode, n = Perioden, r_eff = periodenkonforme Effektivverzinsung (YTM).\n\nPreis größer Nennwert heißt über pari (Kuponzins größer r_eff), Preis gleich Nennwert heißt zu pari, Preis kleiner Nennwert heißt unter pari (r_eff größer als Kuponzins). Kurs und Rendite bewegen sich gegenläufig: steigende Marktzinsen senken den Kurs. Nullkupon-Rendite: r_eff = (Nennwert/P_0)^(1/n) - 1.\n\n## Mini-Beispiel\nNennwert 1.000 Euro, Kupon 6 %, also K = 60 Euro, n = 3, r_eff = 5 %: P_0 = 60/1,05 + 60/1,05^2 + 1.060/1,05^3 = 1.027,23 Euro, die Anleihe notiert über pari. Wird genau dieser Preis gezahlt, ist die YTM 5,00 %. Ist der Kupon 6 % und der Preis über 1.000 Euro, liegt die YTM unter dem Kuponzins; der Startwert für Newton liegt also unter 6 %.\n\n## Unterjährige Verzinsung, Stückzinsen\nBei halbjährlichen Kupons gilt r_Periode = (1+r_eff)^(1/k) - 1 mit k = 2 und n = 2 x Jahre. Stückzinsen = K x (Tage seit letzter Kuponzahlung / Tage der Kuponperiode). Beispiel: K = 60 Euro und 90 von 180 Tagen ergeben 30 Euro Stückzinsen. Der Dirty Price ist der tatsächlich gezahlte Betrag, notiert wird der Clean Price.\n\n## Duration und Preisverlauf\nMacaulay-Duration (Formelsammlung S. 2): Duration = Summe t x CF_t x (1+r)^(-t) / P_0. Für die obige Anleihe ergibt sich (1 x 60/1,05 + 2 x 60/1,05^2 + 3 x 1.060/1,05^3)/1.027,23 = 2,836 Jahre. Mit sinkender Restlaufzeit nähert sich der Preis dem Nennwert (Pull to Par); unmittelbar nach einer Kuponzahlung fällt er um genau den Kupon, ohne dass daraus ein Renditeverlust folgt.\n\n**Klausurfalle.** Unterjährig nicht linear teilen, sondern die Wurzelformel nutzen. Clean und Dirty Price nicht verwechseln. Ausfallrisikofrei heißt nicht risikolos: bei vorzeitigem Verkauf besteht Zinsänderungsrisiko, die realisierte Rendite ist der IZF aus Kauf- und Verkaufspreis.",
+   "check": [
+    {
+     "q": "Kuponzins 6 %, Nennwert 1.000 Euro, halbjährliche Zahlung. Wie hoch ist die Kuponzahlung?",
+     "a": "$K = 0{,}06 \\cdot \\frac{1.000}{2} = 30 \\text{ Euro}.$"
+    },
+    {
+     "q": "Anleihe mit K = 60, Nennwert 1.000, n = 3, r_eff = 5 %: Wie hoch ist der Preis?",
+     "a": "$\\frac{60}{1{,}05} + \\frac{60}{1{,}05^2} + \\frac{1.060}{1{,}05^3} = 1.027{,}23 \\text{ Euro}.$"
+    },
+    {
+     "q": "Kupon 6 %, Laufzeit 3 Jahre, Preis 1.027,23 Euro. Wie hoch ist die YTM?",
+     "a": "5,00 %; sie liegt unter dem Kuponzins, weil der Preis über pari ist."
+    },
+    {
+     "q": "K = 60 Euro, 90 von 180 Tagen seit der letzten Kuponzahlung. Wie hoch sind Stückzinsen und Dirty Price bei Clean Price 1.020 Euro?",
+     "a": "Stückzinsen 30 Euro, Dirty Price 1.050 Euro."
+    },
+    {
+     "q": "Wie hoch ist die Duration der 3-jährigen Anleihe mit K = 60, Nennwert 1.000 und r = 5 %?",
+     "a": "$\\frac{1 \\cdot \\frac{60}{1{,}05} + 2 \\cdot \\frac{60}{1{,}05^2} + 3 \\cdot \\frac{1.060}{1{,}05^3}}{1.027{,}23} = 2{,}836 \\text{ Jahre}.$"
+    }
+   ],
+   "sources": [
+    "InFi_Lernzusammenfassung.md, Übung 4",
+    "InFi_Uebung_04_Lösungen.pdf",
+    "07_Investition_Finanzierung.pdf",
+    "Formelsammlung.pdf S. 2 (Duration)"
+   ]
+  },
+  {
+   "id": "infi-u08",
+   "title": "Anleihen II: Spot Rates, Duplizierung, Kreditrisiko",
+   "hours": 1.5,
+   "goals": [
+    "Kuponanleihen mit Spot Rates und per Duplizierungsportfolio bewerten",
+    "Arbitragegelegenheiten erkennen und die Richtung ableiten",
+    "fehlende Spot Rates bootstrappen",
+    "Effektivverzinsung und erwartete Rendite bei Ausfallrisiko unterscheiden"
+   ],
+   "nuggets": [
+    {
+     "title": "Bewertung mit Spot Rates",
+     "text": "P_0 = Summe K/(1+r_t)^t + Nennwert/(1+r_n)^n; die YTM ist dagegen ein einziger Durchschnittszins."
+    },
+    {
+     "title": "Duplizierung",
+     "text": "Stückzahl_t = CF_t / Nennwert des Zerobonds; Wert = Summe Stückzahl x Zerobondpreis, nach dem Law of One Price gleich dem Anleihepreis."
+    },
+    {
+     "title": "Kreditrisiko",
+     "text": "Die YTM wird aus versprochenen Cashflows gerechnet, die erwartete Rendite aus ausfallbereinigten; deshalb ist die YTM stets größer oder gleich."
+    },
+    {
+     "title": "Emission",
+     "text": "Stückzahl = benötigtes Kapital / Preis je Anleihe, auf ganze Stücke aufrunden: 700,97 werden zu 701 Anleihen."
+    }
+   ],
+   "content_md": "## Bewertung mit Spot Rates und Duplizierung\nJeder Cashflow einer Kuponanleihe wird mit der Spot Rate seiner Laufzeit diskontiert: P_0 = Summe K/(1+r_t)^t + Nennwert/(1+r_n)^n. Eine Kuponanleihe lässt sich als Portfolio aus Nullkuponanleihen nachbilden. Stückzahl je Laufzeit: CF_t / Nennwert des Zerobonds; der Wert des Portfolios ist die Summe aus Stückzahl x Zerobondpreis. Nach dem Law of One Price müssen Anleihe und Duplizierungsportfolio gleich bepreist sein, sonst liegt Arbitrage vor.\n\n## Mini-Beispiel\nZerobonds mit Nennwert 1.000 Euro kosten 952,38 Euro (1 Jahr) und 907,03 Euro (2 Jahre), also r_1 = 5 % und r_2 = 5 %. Für eine 3-jährige Anleihe mit Kupon 6 % werden 0,06 des 1-Jahres-Zerobonds, 0,06 des 2-Jahres-Zerobonds und 1,06 des 3-Jahres-Zerobonds benötigt. Ist der Wert dieses Portfolios kleiner als der Anleihepreis, ist die Anleihe zu teuer: Anleihe leerverkaufen, Zerobonds kaufen.\n\n## Bootstrapping und Kreditrisiko\nFehlt eine Spot Rate (etwa r_4), wird sie aus dem Preis einer Kuponanleihe herausgerechnet: alle bekannten Diskontfaktoren einsetzen und nach dem einzigen unbekannten Diskontfaktor auflösen. Risikobehaftete Zinsstruktur: r_t^BBB = r_f,t + Spread, hier risikofreie Rate plus 3,1 Prozentpunkte.\n\nBei Ausfallrisiko wird mit der erwarteten Rendite E[r] diskontiert und nicht mit dem risikolosen Zins: E[CF_n] = (1-d) x Nennwert + d x Nennwert x Recovery-Rate. Beispiel: Nennwert 1.000 Euro, d = 5 %, Recovery 40 %, E[r] = 6 %, n = 3. Dann ist E[CF] = 970 Euro und P_0 = 970/1,06^3 = 814,43 Euro. Die Effektivverzinsung folgt aus dem vollen Nennwert: (1.000/814,43)^(1/3) - 1 = 7,08 %; sie liegt über der erwarteten Rendite von 6 %.\n\n## Emission und Pari\nBenötigtes Kapital geteilt durch den Preis je Anleihe ergibt die Stückzahl, die aufzurunden ist: 65 Mio Euro bei einem Preis von rund 92,7 Tsd Euro je Stück ergeben 700,97, also 701 Anleihen und 70,1 Mio Euro Nominal. Eine Anleihe wird zu pari emittiert, wenn ihre Effektivverzinsung dem Kuponzins entspricht; gesucht ist dann das Rating mit genau diesem Zins.\n\n**Klausurfalle.** YTM und erwartete Rendite sind verschiedene Größen, die YTM ist stets größer oder gleich. Die Arbitragerichtung wird aus dem Vergleich der beiden Werte abgeleitet und nicht auswendig gelernt. Bei der Preisberechnung mit E[r] diskontieren, nicht mit der erst danach berechneten YTM.",
+   "check": [
+    {
+     "q": "Zerobond 1 Jahr kostet 952,38 Euro, 2 Jahre 907,03 Euro (Nennwert 1.000). Wie hoch sind r_1 und r_2?",
+     "a": "r_1 = 1.000/952,38 - 1 = 5,00 %, r_2 = (1.000/907,03)^(1/2) - 1 = 5,00 %."
+    },
+    {
+     "q": "Der Wert des Duplizierungsportfolios ist größer als der Anleihepreis. Wie lautet die Arbitragestrategie?",
+     "a": "Anleihe kaufen, Duplizierungsportfolio leerverkaufen: die Anleihe ist relativ unterbewertet."
+    },
+    {
+     "q": "Nennwert 1.000 Euro, Ausfallwahrscheinlichkeit 5 %, Recovery 40 %, E[r] = 6 %, n = 3. Wie hoch sind Preis und YTM?",
+     "a": "E[CF] = 970 Euro, P_0 = 970/1,06^3 = 814,43 Euro; YTM = (1.000/814,43)^(1/3) - 1 = 7,08 %."
+    },
+    {
+     "q": "Warum ist die YTM einer ausfallbehafteten Anleihe größer als die erwartete Rendite?",
+     "a": "Die YTM unterstellt die versprochenen Zahlungen; die erwartete Rendite gewichtet Ausfall und Recovery ein und ist daher niedriger."
+    },
+    {
+     "q": "Zielkapital 65 Mio Euro, Preis je Anleihe 92.728 Euro. Wie viele Anleihen und welches Nominal?",
+     "a": "65.000.000/92.728 = 700,97, aufgerundet 701 Anleihen, Nominal 70,1 Mio Euro."
+    }
+   ],
+   "sources": [
+    "InFi_Lernzusammenfassung.md, Übung 5",
+    "InFi_Uebung_05_2026_Lösungen.pdf",
+    "08_Investition_Finanzierung.pdf"
+   ]
+  },
+  {
+   "id": "infi-u09",
+   "title": "Investitionsregeln: KW, IZF, Amortisation und inkrementelle IZF",
+   "hours": 1.5,
+   "goals": [
+    "die drei Investitionsregeln anwenden und ihre Schwächen benennen",
+    "den inkrementellen IZF bei sich ausschließenden Projekten berechnen",
+    "relevante Cashflows von Sunk Costs und Opportunitätskosten unterscheiden"
+   ],
+   "nuggets": [
+    {
+     "title": "Drei Regeln",
+     "text": "Kapitalwert größer 0, IZF größer r, Amortisationsdauer kürzer als die Frist; nur die KW-Regel ist theoretisch immer korrekt."
+    },
+    {
+     "title": "Grenzen des IZF",
+     "text": "Mehrfache IZF bei mehrfachem Vorzeichenwechsel, Skalenproblem und fehlende Vergleichbarkeit bei ungleicher Größe, Laufzeit oder Risiko."
+    },
+    {
+     "title": "Inkrementeller IZF",
+     "text": "Differenz-Cashflows bilden; liegt ihr IZF über den Kapitalkosten, lohnt der Wechsel zum größeren Projekt."
+    },
+    {
+     "title": "Relevante Cashflows",
+     "text": "Nur inkrementelle Cashflows sind entscheidungsrelevant; Opportunitätskosten zählen, Sunk Costs nicht."
+    }
+   ],
+   "content_md": "## Drei Regeln und ihre Qualität\nKapitalwert: KW = -C_0 + Summe CF_t/(1+r)^t, investieren bei KW größer 0, bei Wahlzwang das Projekt mit dem höchsten KW. Interner Zinsfuß: investieren, wenn IZF größer r. Amortisationsdauer: investieren, wenn die Anfangsinvestition innerhalb der Frist zurückfließt. Nur die KW-Regel ist immer korrekt, weil sie den Wertzuwachs additiv in heutigen Euro misst.\n\nSchwächen der Amortisationsdauer: keine Diskontierung und Cashflows nach der Grenze bleiben unbeachtet. Schwächen des IZF: mehrfache IZF bei mehrfachem Vorzeichenwechsel (dann ist die Regel unanwendbar), kein Maß für die Projektgröße (Skalenproblem), und vergleichbar sind zwei IZF nur bei gleicher Investitionshöhe, gleichem zeitlichem Verlauf und gleichem Risiko.\n\n## Mini-Beispiel\n-100 Euro, danach 3 x 50 Euro, r = 10 %: KW = -100 + 50/1,1 + 50/1,1^2 + 50/1,1^3 = 24,34 Euro; IZF = 23,38 %; Amortisation nach 2,0 Jahren.\n\nInkrementeller IZF: Projekt A (-100, 60, 60) hat einen IZF von 13,07 %, Projekt B (-200, 130, 130) von 19,43 %. Die Differenz B - A (-100, 70, 70) hat einen IZF von 25,69 %. Liegt dieser über r, lohnt der Wechsel zum größeren Projekt; bei r = 10 % also B. Für zwei Perioden wird die Nullstelle der Differenz mit der quadratischen Formel x = -p/2 plus-minus Wurzel aus (p/2)^2 - q bestimmt.\n\n## Relevante Cashflows\nNur inkrementelle Cashflows sind entscheidungsrelevant. Opportunitätskosten, also entgangene Erlöse der nicht gewählten Alternative, zählen als Kosten (Beispiel: entgangenes Vortragshonorar beim Bücherschreiben). Sunk Costs sind irrelevant, weil sie unabhängig von der Entscheidung bereits angefallen sind. Nicht-monetäre Effekte erfasst der KW nicht.\n\n**Klausurfalle.** \"IRR seems simple and compelling, but NPV tells the truth\": ein höherer IZF bedeutet nicht automatisch einen höheren KW. Bei mehrfachem Vorzeichenwechsel die IZF-Regel nicht anwenden, sondern den KW bei gegebenem r ausrechnen. Bei reinen Kostenalternativen (Miete gegen Kauf) wird der am wenigsten negative KW gewählt. Abschreibungsdauer und Nutzungsdauer können auseinanderfallen.",
+   "check": [
+    {
+     "q": "Projekt: -100 Euro heute, je 50 Euro in t=1..3, r = 10 %. Wie hoch sind KW, IZF und Amortisationsdauer?",
+     "a": "KW = 24,34 Euro, IZF = 23,38 %, Amortisationsdauer 2,0 Jahre."
+    },
+    {
+     "q": "A (-100, 60, 60) und B (-200, 130, 130). Lohnt der Wechsel zu B bei r = 10 %?",
+     "a": "Differenz (-100, 70, 70) hat IZF 25,69 % größer 10 %, also ja: B wählen."
+    },
+    {
+     "q": "Nenne die drei Vergleichbarkeitsbedingungen für IZF zweier Projekte.",
+     "a": "Gleiche Investitionshöhe, gleicher zeitlicher Cashflow-Verlauf, gleiches Risiko (gleiche Kapitalkosten)."
+    },
+    {
+     "q": "Ein Projekt hat zwei Vorzeichenwechsel in der Cashflow-Reihe. Welche Regel gilt?",
+     "a": "Die IZF-Regel ist unanwendbar (mehrere oder kein IZF); es gilt die KW-Regel bei gegebenem r."
+    },
+    {
+     "q": "Warum ist das entgangene Vortragshonorar beim Bücherschreiben anzusetzen, die bereits gezahlte Kaution nicht?",
+     "a": "Das Honorar ist eine Opportunitätskosten der gewählten Alternative; die Kaution ist ein Sunk Cost und damit irrelevant."
+    }
+   ],
+   "sources": [
+    "InFi_Lernzusammenfassung.md, Übung 6 (Kap. 7)",
+    "InFi_Uebung_06_2026_Lösungen.pdf",
+    "09_Investition_Finanzierung.pdf"
+   ]
+  },
+  {
+   "id": "infi-u10",
+   "title": "Freier Cashflow, Steuervorteil der Abschreibung und Fortführungswert",
+   "hours": 1.75,
+   "goals": [
+    "NOPAT und FCF aus Umsatz, Kosten, Abschreibung und ΔNUV aufbauen",
+    "den Barwert des Abschreibungs-Steuervorteils berechnen",
+    "einen Fortführungswert bestimmen und den Projekt-KW bilden"
+   ],
+   "nuggets": [
+    {
+     "title": "FCF-Schema",
+     "text": "EBIT = Umsatz - Betriebskosten - Abschreibung; NOPAT = EBIT x (1-τ_c); FCF = NOPAT + Abschreibung - Investition - ΔNUV."
+    },
+    {
+     "title": "Tax Shield",
+     "text": "Steuervorteil_t = τ_c x Abschreibung_t; je schneller abgeschrieben wird, desto höher der Barwert."
+    },
+    {
+     "title": "Fortführungswert",
+     "text": "BW_N = FCF_N x (1+g)/(r-g), bezogen auf das Ende des letzten Planjahres und zusätzlich auf t = 0 abzuzinsen."
+    },
+    {
+     "title": "ΔNUV",
+     "text": "Nur die Veränderung des Nettoumlaufvermögens geht in den FCF ein; im ersten Jahr ist der Sprung von null anzusetzen."
+    }
+   ],
+   "content_md": "## Vom EBIT zum freien Cashflow\nSchema je Jahr: Umsatz - Betriebskosten - Abschreibung = EBIT; NOPAT = EBIT x (1-τ_c); FCF = NOPAT + Abschreibung - Investitionsausgaben - ΔNUV. Abschreibungen mindern die Steuer, sind aber keine Auszahlung und werden deshalb zurückaddiert. NUV = liquide Mittel + Vorräte + Forderungen - kurzfristige Verbindlichkeiten; in den FCF geht nur die Veränderung ein, im ersten Jahr der Sprung von null.\n\n## Mini-Beispiel\nUmsatz 500, Betriebskosten 300, Abschreibung 50 (500 Investition über 10 Jahre linear), ΔNUV 10, τ_c = 30 %: EBIT = 150, NOPAT = 105, FCF = 105 + 50 - 10 = 145.\n\nSteuervorteil je Jahr: τ_c x Abschreibung = 15. Barwert über 10 Jahre bei r = 10 %: 15 x 6,1446 = 92,17; bei Sofortabschreibung 500 x 0,30 = 150. Je schneller abgeschrieben wird, desto höher der Barwert; in der Übung gilt 2,01 Mio Euro bei 10 Jahren linear, 2,40 Mio Euro bei 5 Jahren und 3,00 Mio Euro bei Sofortabschreibung.\n\n## Fortführungswert und Projektwert\nBW_N = FCF_N x (1+g)/(r-g) für den Zeitpunkt N. KW = -I_0 + Summe FCF_t/(1+r)^t + BW_N/(1+r)^N. Der Fortführungswert bezieht sich auf das Ende des letzten Planjahres und muss zusätzlich auf t = 0 abgezinst werden. Für die Unternehmensbewertung wird mit r_WACC diskontiert, für die isolierte Projektbewertung mit dem projektspezifischen Kalkulationssatz; die Projekt-FCF werden vorher zu den Unternehmens-FCF addiert.\n\nDie Sensitivitätsanalyse ist keine neue Methode, sondern eine wiederholte KW-Berechnung mit geänderten Annahmen (Umsatz plus/minus 10 %, Wachstum 2 % oder 5 %).\n\n## Kontrolle des Schemas\nProbe: NOPAT plus Abschreibung ist stets größer als der FCF, solange Investitionen oder ein NUV-Aufbau anfallen. Abschreibungen werden nicht ein zweites Mal mit (1 - tau_c) multipliziert, wenn sie im EBIT schon enthalten sind; dieser Doppelabzug ist der häufigste Fehler.\n\n**Klausurfalle.** ΔNUV als Differenz zur Vorperiode, nicht als Bestand. Investitionen sind zahlungswirksam, aber nicht gewinnmindernd; Abschreibungen genau umgekehrt. Den Terminalwert nie auf t = 0 datieren. Die wachsende Rente gilt nur für r größer g.",
+   "check": [
+    {
+     "q": "Umsatz 500, Betriebskosten 300, Abschreibung 50, ΔNUV 10, τ_c = 30 %. Wie hoch sind EBIT, NOPAT und FCF?",
+     "a": "EBIT = 150, NOPAT = 105, FCF = 105 + 50 - 10 = 145."
+    },
+    {
+     "q": "Investition 500, lineare Abschreibung über 10 Jahre, τ_c = 30 %, r = 10 %. Wie hoch ist der Barwert des Steuervorteils?",
+     "a": "15 je Jahr x RBF(10 Jahre, 10 %) 6,1446 = 92,17 Euro."
+    },
+    {
+     "q": "Warum ist der Barwert des Steuervorteils bei Sofortabschreibung am höchsten?",
+     "a": "Die Steuerersparnis fällt früher an und wird deshalb weniger stark abgezinst; hier 500 x 0,30 = 150 Euro."
+    },
+    {
+     "q": "FCF_4 = 100, g = 2 %, r = 10 %. Wie hoch ist der Fortführungswert am Ende von Jahr 4?",
+     "a": "100 x 1,02/(0,10 - 0,02) = 1.275."
+    },
+    {
+     "q": "Warum wird das Projekt mit 7 % und die Gesamtunternehmung mit dem WACC bewertet?",
+     "a": "Der Kalkulationssatz muss zum Risiko des Bewertungsobjekts passen; das Projekt trägt ein anderes Risiko als das Gesamtunternehmen."
+    }
+   ],
+   "sources": [
+    "InFi_Lernzusammenfassung.md, Übung 6 (Kap. 8) und Übung 8",
+    "InFi_Uebung_06_2026_Lösungen.pdf",
+    "10_Investition_Finanzierung.pdf"
+   ]
+  },
+  {
+   "id": "infi-u11",
+   "title": "Aktienbewertung: DDM, Gordon, FCF-Modell, Multiplikatoren, CAPM",
+   "hours": 1.5,
+   "goals": [
+    "Aktien mit dem Dividendenmodell und Gordon-Growth bewerten",
+    "Wachstum aus Thesaurierung und Investitionsrendite herleiten",
+    "den Unternehmenswert über FCF auf den Aktienkurs überleiten",
+    "den Eigenkapitalkostensatz mit dem CAPM schätzen"
+   ],
+   "nuggets": [
+    {
+     "title": "Gordon-Growth",
+     "text": "P_0 = Div_1/(r_E - g), gültig nur für r_E größer g; Div_1 ist die nächste Dividende, nicht die zuletzt gezahlte."
+    },
+    {
+     "title": "Wachstum",
+     "text": "g = Thesaurierungsquote x Rendite neuer Investitionen, mit Thesaurierungsquote = 1 - Ausschüttungsquote."
+    },
+    {
+     "title": "Entity-to-Equity",
+     "text": "P_0 = (V_0 + liquide Mittel - Fremdkapital)/ausstehende Aktien; FCF werden mit r_WACC diskontiert."
+    },
+    {
+     "title": "CAPM",
+     "text": "E(R_i) = r_f + [E(R_M) - r_f] x β_i mit β_i = Cov(R_i,R_M)/σ_M^2; r_f = 2 %, Prämie 5 %, β = 1,2 ergeben 8 %."
+    }
+   ],
+   "content_md": "## Dividendendiskontierung und Gordon-Wachstum\nP_0 = Summe Div_t/(1+r_E)^t + P_N/(1+r_E)^N. Bei konstantem Wachstum gilt P_0 = Div_1/(r_E - g). Wachstum ist herleitbar: g = Thesaurierungsquote x Rendite neuer Investitionen, mit Thesaurierungsquote = 1 - Ausschüttungsquote.\n\nBeispiel: Div_1 = 2 Euro, r_E = 10 %, g = 4 %, also P_0 = 2/0,06 = 33,33 Euro. Thesaurierung 50 % bei Investitionsrendite 12 % ergibt g = 6 %. Eine höhere Ausschüttung ist nur dann richtig, wenn die Investitionsrendite unter r_E liegt; höheres g bedeutet nicht automatisch mehr Wert.\n\n## Total-Payout und Free-Cashflow-Modell\nTotal-Payout: P_0 = BW(künftige Dividenden und Rückkäufe)/ausstehende Aktien. FCF-Modell: V_0 = Summe FCF_t/(1+r_WACC)^t + V_N/(1+r_WACC)^N mit V_N = FCF_N+1/(r_WACC - g). Danach die Entity-to-Equity-Brücke: P_0 = (V_0 + liquide Mittel - Fremdkapital)/ausstehende Aktien.\n\nBeispiel: FCF_1 = 100, r_WACC = 7 %, g = 2 %, also V_0 = 100/0,05 = 2.000. Mit 100 Mio liquiden Mitteln, 500 Mio Schulden und 100 Mio Aktien ergibt sich P_0 = (2.000 + 100 - 500)/100 = 16 Euro.\n\n## Multiplikatoren, Ereignisse, Eigenkapitalkosten\nKGV = P/EPS = Ausschüttungsquote/(r_E - g), im Beispiel 0,5/(0,10 - 0,06) = 12,5; der Zielkurs folgt aus EPS x KGV des Vergleichsunternehmens. Bei einer öffentlichen Meldung werden nur die Änderungen der FCF mit r_WACC diskontiert, ΔP_0 = ΔV_0/Aktienzahl. In einem informationseffizienten Markt ist der Kurs sofort angepasst, ein Handel danach bringt keinen Gewinn.\n\nDie Eigenkapitalkosten lassen sich mit dem CAPM schätzen: E(R_i) = r_f + [E(R_M) - r_f] x β_i mit β_i = Cov(R_i,R_M)/σ_M^2. Beispiel: r_f = 2 %, E(R_M) = 7 %, β = 1,2, also r_E = 2 % + 5 % x 1,2 = 8 %.\n\n**Klausurfalle.** FCF mit r_WACC, Dividenden mit r_E diskontieren. Div_1 von Div_0 unterscheiden. Bei Delta-Aufgaben nur die Änderungen diskontieren und nicht das ganze Unternehmen neu bewerten. Einheiten konsistent halten (Mio Euro und Mio Aktien).",
+   "check": [
+    {
+     "q": "Div_1 = 2 Euro, r_E = 10 %, g = 4 %. Wie hoch ist der Aktienkurs?",
+     "a": "P_0 = 2/(0,10 - 0,04) = 33,33 Euro."
+    },
+    {
+     "q": "Thesaurierungsquote 50 %, Rendite neuer Investitionen 12 %. Wie hoch ist g?",
+     "a": "g = 0,5 x 0,12 = 6 %."
+    },
+    {
+     "q": "FCF_1 = 100, r_WACC = 7 %, g = 2 %, liquide Mittel 100, Schulden 500, 100 Mio Aktien. Wie hoch ist der Kurs?",
+     "a": "V_0 = 100/0,05 = 2.000; P_0 = (2.000 + 100 - 500)/100 = 16 Euro."
+    },
+    {
+     "q": "Ausschüttungsquote 50 %, r_E = 10 %, g = 6 %. Wie hoch ist das KGV?",
+     "a": "KGV = 0{,}5/(0{,}10 - 0{,}06) = 12{,}5."
+    },
+    {
+     "q": "r_f = 2 %, E(R_M) = 7 %, β = 1,2. Welchen Eigenkapitalkostensatz liefert das CAPM?",
+     "a": "$r_E = 2 \\% + (7 \\% - 2 \\%) \\cdot 1{,}2 = 8 \\%.$"
+    }
+   ],
+   "sources": [
+    "InFi_Lernzusammenfassung.md, Übung 7 (Kap. 9)",
+    "InFi_Uebung_07_2026_Lösung.pdf",
+    "11_Investition_Finanzierung.pdf",
+    "Formelsammlung.pdf S. 2 (Aktienbewertung), S. 1 (Beta und CAPM)"
+   ]
+  },
+  {
+   "id": "infi-u12",
+   "title": "Risiko, Diversifikation und CAPM",
+   "hours": 1.25,
+   "goals": [
+    "Erwartungswert, Varianz, Kovarianz und Korrelation von Renditen berechnen",
+    "das Risiko eines Zwei-Anlagen-Portfolios bestimmen",
+    "Beta, Wertpapiermarktlinie und Kapitalmarktlinie anwenden",
+    "systematisches und unsystematisches Risiko trennen"
+   ],
+   "nuggets": [
+    {
+     "title": "Portfoliorisiko",
+     "text": "$\\text{Var}(Z) = a^2 \\text{Var}(X) + b^2 \\text{Var}(Y) + 2ab \\text{Cov}(X,Y)$; gleichgewichtet mit $\\sigma_A = 20 \\%$, $\\sigma_B = 10 \\%$, $\\rho = 0$ ergibt sich $\\sigma_P = 11{,}18 \\%$."
+    },
+    {
+     "title": "Beta",
+     "text": "$\\beta_i = \\frac{\\text{Cov}(R_i,R_M)}{\\sigma_M^2}$ misst das systematische Risiko; das Portfoliobeta ist die gewichtete Summe der Einzelbetas."
+    },
+    {
+     "title": "CAPM",
+     "text": "$E(R_i) = r_f + \\left[E(R_M) - r_f\\right] \\cdot \\beta_i$; für die Bewertung zählt nur das systematische Risiko, weil unsystematisches diversifizierbar ist."
+    },
+    {
+     "title": "Risikozerlegung",
+     "text": "$\\sigma_i^2 = \\beta_i^2 \\sigma_M^2 + \\sigma_{i,\\text{unsys}}^2$: systematischer Teil bleibt, unsystematischer verschwindet im Diversifikationslimit."
+    }
+   ],
+   "content_md": "## Rendite, Risiko, Portfolio\nErwartungswert E(X) = Summe x_i P(x_i); Varianz Var(X) = Summe (x_i - E(X))^2 P(x_i); Standardabweichung ist die Wurzel daraus. Kovarianz Cov(X,Y) = Summe (x_i - E(X))(y_j - E(Y)) P(x_i,y_j), Korrelation ρ = Cov/(σ_X σ_Y). Für Z = aX + bY gilt E(Z) = aE(X) + bE(Y) und Var(Z) = a^2 Var(X) + b^2 Var(Y) + 2ab Cov(X,Y).\n\nBeispiel: gleichgewichtet, σ_A = 20 %, σ_B = 10 %, ρ = 0. Dann ist Var = 0,25 x 0,04 + 0,25 x 0,01 = 0,0125 und σ_P = 11,18 %. Bei ρ = 1 wären es 15 %; Diversifikation senkt das Risiko, solange ρ kleiner als 1 ist. Die erwartete Portfoliorendite ist das gewichtete Mittel, also 0,5 x 8 % + 0,5 x 2 % = 5 % bei 50 % Aktie und 50 % risikofreier Anlage.\n\n## Beta und CAPM\nβ_i = Cov(R_i,R_M)/σ_M^2 misst das systematische Risiko. Wertpapiermarktlinie (CAPM): E(R_i) = r_f + [E(R_M) - r_f] x β_i. Kapitalmarktlinie für effiziente Portfolios: E(R_P) = r_f + ((E(R_M) - r_f)/σ_M) x σ_P. Risikozerlegung: σ_i^2 = β_i^2 σ_M^2 + σ_i,unsys^2; der unsystematische Teil ist diversifizierbar, der systematische nicht.\n\nBeispiel: r_f = 2 %, E(R_M) = 7 %, β = 1,2, also E(R_i) = 2 % + 5 % x 1,2 = 8 %. Das Beta des Portfolios ist die gewichtete Summe der Einzelbetas, β_P = Summe ω_i β_i.\n\n## Einordnung\nMit risikofreier Anlage besteht das optimale Portfolio aus der risikofreien Anlage und dem Tangentialportfolio; die Kapitalmarktlinie beschreibt die effiziente Grenze. Die Formelsammlung enthält dazu zusätzlich den Markowitz-Lagrange-Ansatz, den effizienten Rand und das Minimum-Varianz-Portfolio für zwei Wertpapiere (S. 1).\n\n**Klausurfalle.** Varianz und Standardabweichung nicht verwechseln (Rendite in Prozent, Varianz in Prozent hoch zwei). In der Portfolioformel den Kovarianzterm mit dem Faktor 2 nicht vergessen. Beta ist nicht die Standardabweichung: unsystematisches Risiko verschwindet im Diversifikationslimit, systematisches bleibt und wird im CAPM vergütet.",
+   "check": [
+    {
+     "q": "Zwei Anlagen gleichgewichtet, σ_A = 20 %, σ_B = 10 %, ρ = 0. Wie hoch ist die Standardabweichung des Portfolios?",
+     "a": "$Var = 0{,}25 \\cdot 0{,}04 + 0{,}25 \\cdot 0{,}01 = 0{,}0125, \\sigma_P = 11{,}18 \\%.$"
+    },
+    {
+     "q": "$r_f = 2 \\%,\\ E(R_M) = 7 \\%,\\ \\beta = 1{,}2$. Wie hoch ist die erwartete Rendite nach CAPM?",
+     "a": "$E(R_i) = 2 \\% + 5 \\% \\cdot 1{,}2 = 8 \\%.$"
+    },
+    {
+     "q": "Wie berechnet sich das Beta einer Aktie?",
+     "a": "$\\beta_i = \\frac{\\text{Cov}(R_i,R_M)}{\\sigma_M^2}$."
+    },
+    {
+     "q": "50 % Aktie mit 8 % erwarteter Rendite, 50 % risikofreie Anlage mit 2 %. Wie hoch ist die Portfoliorendite?",
+     "a": "0,5 x 8 % + 0,5 x 2 % = 5 %."
+    },
+    {
+     "q": "Welcher Teil des Risikos ist diversifizierbar und welcher wird im CAPM vergütet?",
+     "a": "Unsystematisches Risiko ist diversifizierbar; vergütet wird nur das systematische Risiko über $\\beta$."
+    }
+   ],
+   "sources": [
+    "12_Investition_Finanzierung.pdf (Kap. 10)",
+    "Formelsammlung.pdf S. 1 (Beta und CAPM, Statistische Grundlagen)"
+   ]
+  },
+  {
+   "id": "infi-u13",
+   "title": "Klausurvorbereitung: Format, Nord-AG-Aufgaben, Zeitstrategie",
+   "hours": 1.25,
+   "goals": [
+    "das Klausurformat und die Bewertungsregeln kennen",
+    "die drei Aufgabentypen der Übung 8 in der richtigen Reihenfolge rechnen",
+    "Rundung, Einheiten und Zeitbudget einhalten"
+   ],
+   "nuggets": [
+    {
+     "title": "Format",
+     "text": "60 Minuten = 60 Punkte, etwa 1 Punkt je Minute; Lückentext, Rechenaufgaben und Freitextaufgaben, gewertet wird nur das Ergebnis im Kästchen."
+    },
+    {
+     "title": "Rundung",
+     "text": "Ergebnisse 2 Nachkommastellen, Zinssätze 4 (oder 2 in Prozent), immer in der vorgegebenen Einheit."
+    },
+    {
+     "title": "Hilfsmittel",
+     "text": "Nichtprogrammierbarer Taschenrechner und die angeheftete Formelsammlung der Professur; eigene Formelsammlung ist ein Betrugsversuch."
+    }
+   ],
+   "content_md": "## Prüfungsformat\n60 Minuten für 60 Punkte, also etwa ein Punkt je Minute. Aufgabentypen: Lückentextaufgaben zu Fachbegriffen, überwiegend Rechenaufgaben und Freitextaufgaben mit Theorieanteil, für die Stichpunkte genügen. Gewertet wird nur das Ergebnis im vorgesehenen Kästchen; der Rechenweg gibt keine Punkte, hilft aber bei der Folgefehlerregelung und wird deshalb trotzdem aufgeschrieben. Endergebnisse auf 2 Nachkommastellen, Zinssätze auf 4 Nachkommastellen (oder 2 bei Prozentangabe), und immer in der vorgegebenen Einheit (etwa Mio Euro) gerechnet und gerundet.\n\nHilfsmittel: nichtprogrammierbarer Taschenrechner und die angeheftete Formelsammlung der Professur. Eine eigene Formelsammlung oder das Ablösen des Blattes gilt als Betrugsversuch.\n\n## Die drei Aufgaben der Übung 8\n1. Zinsrechnung und Sparplan: Periodenzins q = 1 + r_nom/k und Periodenzahl n x k bilden, dann Endwert-, Barwert- oder Rentenformel. Beispiel: 25.000 Euro in 5 Jahren bei 6 % nominal monatlich ergeben q = 1,005, n = 60 und REF = (1,005^60 - 1)/0,005 = 69,77003, also eine Rate von 25.000/69,77003 = 358,32 Euro je Monat. Die einfache Zinseszinsformel ist hier der klassische Fehler.\n2. Projekt- und Unternehmensbewertung: FCF-Schema aufstellen, ΔNUV als Veränderung (im ersten Jahr Sprung von null), Fortführungswert FCF_N(1+g)/(r-g), KW mit projektspezifischem Zins. Danach die Projekt-FCF zu den Unternehmens-FCF addieren und mit r_WACC (7 %) diskontieren, die Investitionssumme von 80 Mio Euro separat abziehen und den Aktienkurs über (V_0 + liquide Mittel - Schulden)/Aktienzahl bilden.\n3. Anleihen: Spot Rates aus Nullkuponpreisen, Kuponanleihe per Replikation bewerten, fehlende Spot Rate bootstrappen, Kreditspread addieren, Emissionspreis und aufgerundete Stückzahl (700,97 werden zu 701 Anleihen, 70,1 Mio Euro), YTM iterativ bestimmen und die erwartete Rendite argumentativ abgrenzen.\n\n## Lernstrategie\nDie Formelsammlung ist eine Bausteinliste: erst Periodenkonformität und Zinsumrechnung, dann Barwert und Kapitalwert, dann Rentenformeln. Alte Übungsaufgaben unter Zeitdruck rechnen, Rechenweg knapp, aber vollständig.\n\n**Klausurfalle.** Zeitbudget von etwa 20 Minuten je Aufgabe. Einheit und Zeitpunkt der Zahlungen prüfen. Bei Freitextaufgaben die Kette vollständig hinschreiben (Beispiel: YTM unterstellt sichere Zahlungen, es besteht Ausfallrisiko, erwarteter Cashflow kleiner als versprochener, also erwartete Rendite kleiner als YTM).",
+   "check": [
+    {
+     "q": "Wie ist die Klausur aufgebaut und was wird gewertet?",
+     "a": "60 Minuten, 60 Punkte; Lückentext-, Rechen- und Freitextaufgaben; nur das Ergebnis im Kästchen, der Rechenweg hilft bei Folgefehlern."
+    },
+    {
+     "q": "Jemand will 25.000 Euro in 5 Jahren bei 6 % nominal monatlicher Verzinsung ansparen. Wie hoch ist die Monatsrate?",
+     "a": "q = 1,005, n = 60, REF = 69,77003, Rate = 25.000/69,77003 = 358,32 Euro."
+    },
+    {
+     "q": "65 Mio Euro sollen über Anleihen mit einem Preis von 92.728 Euro je Stück beschafft werden. Wie viele Anleihen?",
+     "a": "700,97, aufgerundet 701 Anleihen; Nominal 70,1 Mio Euro."
+    },
+    {
+     "q": "Welche Hilfsmittel sind zugelassen?",
+     "a": "Nichtprogrammierbarer Taschenrechner und die angeheftete Formelsammlung der Professur; eine eigene Formelsammlung ist nicht erlaubt."
+    },
+    {
+     "q": "Wie sind Ergebnisse und Zinssätze zu runden?",
+     "a": "Ergebnisse 2 Nachkommastellen, Zinssätze 4 Nachkommastellen (bzw. 2 bei Prozentangabe), in der vorgegebenen Einheit."
+    }
+   ],
+   "sources": [
+    "InFi_Lernzusammenfassung.md, Übung 8",
+    "InFi_Uebung_08_2026_Lösung.pdf",
+    "InFi_Uebung_08_2026.pdf"
+   ]
+  }
+ ]
+}

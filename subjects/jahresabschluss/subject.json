@@ -1,0 +1,657 @@
+{
+ "id": "jahresabschluss",
+ "name": "Jahresabschluss nach HGB",
+ "short_name": "Jahresabschluss",
+ "exam_date": "2027-02-17",
+ "exam": {
+  "time": "",
+  "duration_min": null,
+  "points": null,
+  "format": "Statements (richtig/falsch mit Begründungspflicht), Rechen- und Buchungsaufgaben, Begründungen mit exaktem Rechtsverweis, Erläutern/Erklären/Nennen (z. B. Funktionen des Anhangs).",
+  "aids": "Nicht programmierbarer Taschenrechner ohne Textspeicher; Gesetzessammlungen (auch Printkopien, keine Internetausdrucke), ohne Reiter, Unterstreichungen, Markierungen oder Anmerkungen.",
+  "notes": "Rechtsstand 1. Januar 2026. Vorlesung und Übungen sind klausurrelevant, einschließlich der Exkurse Bilanzpolitik und Jahresabschlussprüfung. Bei Statements und Begründungen wird durchgehend exakte Rechtsquellenkenntnis (Paragraph, Absatz, Satz, Nummer) verlangt. Uhrzeit, Dauer und Punktzahl sind in den Unterlagen nicht belegt (das Klausurtraining enthält Platzhalter XXX)."
+ },
+ "workload_h": 16.0,
+ "priority": 3,
+ "overview": "Die Vorlesung führt durch das handelsrechtliche Rechnungslegungsrecht vom Ansatzkonzept über Anschaffungs- und Herstellungskosten, die GoB des § 252 HGB und die Bilanzierung von Anlage- und Umlaufvermögen, Schulden und Rechnungsabgrenzungsposten bis zu den ergänzenden Vorschriften für Kapitalgesellschaften und den latenten Steuern nach § 274 HGB. Klausurtaktisch zählt weniger das civilrechtliche Verständnis als die sichere Zuordnung jeder Aussage zu Paragraph, Absatz, Satz und Nummer des HGB. Typische Aufgaben sind Statements mit Begründung, Rechen- und Buchungsaufgaben (Goodwill, Disagio, Abschreibungspläne, latente Steuern) sowie Erläutern und Nennen von Normfunktionen. Die Exkurse Bilanzpolitik und Jahresabschlussprüfung sind ausdrücklich klausurrelevant.",
+ "top_risks": [
+  "Exakte Rechtsquellen: Inhaltlich richtige Begründungen ohne Paragraph, Absatz, Satz und Nummer verlieren Punkte – jede Karte und jeder Merksatz nennt deshalb die Norm.",
+  "Satz- und Absatznummern: § 252 Abs. 1 Nr. 4 HGB trägt Vorsicht, Realisation, Imparität und Wertaufhellung; § 253 Abs. 5 S. 2 HGB (Wertaufholungsverbot Goodwill) wird mit S. 1 verwechselt.",
+  "Wahlrecht gegen Pflicht: Aktive latente Steuern sind Wahlrecht (§ 274 Abs. 1 S. 2 HGB), passive Pflicht (§ 274 Abs. 1 S. 1 HGB); Disagio Wahlrecht (§ 250 Abs. 3 HGB), RAP nach Abs. 1 und 2 Pflicht.",
+  "Drohverlustrückstellung: handelsrechtlich Pflicht (§ 249 Abs. 1 S. 1 HGB), steuerlich verboten (§ 5 Abs. 4a EStG) – sie erzeugt aktive, nicht passive latente Steuern.",
+  "Größenklassen und Fristen: zwei von drei Kriterien an zwei Stichtagen (§ 267 HGB), Offenlegung 12 Monate (§ 325 Abs. 1a S. 1 HGB) bzw. 4 Monate für kapitalmarktorientierte Unternehmen (§ 325 Abs. 4 S. 1 HGB)."
+ ],
+ "units": [
+  {
+   "id": "jahresabschluss-u01",
+   "title": "Bilanz, GuV, Bilanztheorien und Rechnungslegungszwecke",
+   "hours": 1.25,
+   "goals": [
+    "Bilanz und GuV als Bestands- bzw. Stromgrößenrechnung unterscheiden und ihren Zusammenhang erklären",
+    "Statische und dynamische Bilanztheorie vergleichen und die HGB-Konzeption einordnen",
+    "Rechnungslegungszwecke und die Gläubigerschutz-Instrumente des HGB benennen",
+    "Grundpflichten und Aufbau des Dritten Buchs des HGB mit Paragraphen zuordnen"
+   ],
+   "nuggets": [
+    {
+     "title": "Bilanz und GuV",
+     "text": "Bilanz = Bestandsrechnung zu einem Stichtag, GuV = Stromgrößenrechnung einer Periode (§ 242 Abs. 1 S. 1, Abs. 2 HGB); der Jahresüberschuss aus der GuV erhöht das Eigenkapital in der Bilanz (§ 268 Abs. 1 HGB)."
+    },
+    {
+     "title": "HGB-Konzeption",
+     "text": "Das HGB folgt im Kern der Fortführungsstatik zu historischen Kosten (§ 255 Abs. 1 HGB), ergänzt um dynamische Elemente wie Periodisierung und Rechnungsabgrenzung (§ 250 HGB)."
+    },
+    {
+     "title": "Gläubigerschutz",
+     "text": "Vorsichtige Gewinnermittlung nach § 252 Abs. 1 Nr. 4 HGB, Ausschüttungssperren nach § 268 Abs. 8 HGB sowie § 57 Abs. 3 AktG und § 30 Abs. 1 GmbHG."
+    },
+    {
+     "title": "Aufbau Drittes Buch",
+     "text": "Erster Abschnitt §§ 238–263 HGB: alle Kaufleute; zweiter §§ 264–335c HGB: Kapitalgesellschaften; dritter §§ 336–339 HGB: Genossenschaften; vierter §§ 340–342p HGB: Branchen."
+    },
+    {
+     "title": "Stufenkonzept",
+     "text": "Vom Allgemeinen zum Besonderen: Vorschriften für alle Kaufleute (§§ 238–263 HGB) werden für Kapitalgesellschaften (§§ 264–335c HGB) schrittweise ergänzt oder verdrängt."
+    }
+   ],
+   "content_md": "## Zwei Rechnungen, ein Zusammenhang\n\nDer Jahresabschluss gilt für Kaufleute aus **Bilanz** und **Gewinn- und Verlustrechnung** (§ 242 Abs. 1 S. 1, Abs. 2 HGB). Die Bilanz ist eine **Bestandsrechnung**: Sie stellt Vermögen (Aktiva) und Kapital (Passiva) zu einem Stichtag gegenüber. Die GuV ist eine **Stromgrößenrechnung**: Sie erfasst Aufwendungen und Erträge einer Periode. Verbunden sind beide über das Eigenkapital – der Jahresüberschuss der GuV erhöht (bei Verlust: mindert) das Eigenkapital in der Bilanz. Vor Ergebnisverwendung ist der Jahresüberschuss bei Kapitalgesellschaften gesondert auszuweisen (§ 268 Abs. 1 HGB).\n\n## Statische versus dynamische Bilanztheorie\n\n| Merkmal | Statische Bilanztheorie | Dynamische Bilanztheorie |\n|---|---|---|\n| Hauptzweck | Reinvermögensermittlung | Erfolgsermittlung |\n| Erfolg | Nebenzweck (Vermögensdifferenz) | alleiniger Zweck |\n| Ausprägungen | Zerschlagungsstatik; Fortführungsstatik zu Zeitwerten oder historischen Kosten | vergleichbare Periodenerfolge, Konsumindikator |\n\nDas HGB folgt im Kern der **Fortführungsstatik zu historischen Kosten** (Anschaffungskostenprinzip), angereichert um dynamische Elemente: Periodisierung, Rechnungsabgrenzungsposten nach § 250 HGB, planmäßige Abschreibung nach § 253 Abs. 3 S. 1 HGB.\n\n## Rechnungslegungszwecke\n\nDas HGB nennt keinen expliziten Zweck. Ableitbar sind **Information** (Dokumentation, Rechenschaft, Entscheidungsfundierung) und **Zahlungsbemessung** (Ausschüttung, Besteuerung). Der deutsche Gläubigerschutzgedanke wird umgesetzt durch Information, vorsichtige Gewinnermittlung (§ 252 Abs. 1 Nr. 4 HGB), Ausschüttungssperren (§ 268 Abs. 8 HGB) und Kapitalerhaltungsvorschriften (§ 57 Abs. 3 AktG, § 30 Abs. 1 GmbHG).\n\n## Normquellen und Aufbau des Dritten Buchs\n\nNormquellen sind das HGB (3. Buch), weitere Gesetze (PublG, AktG), Verordnungen, DRS des DSR, IDW-Verlautbarungen und Gerichtsentscheidungen. Das Dritte Buch ist nach dem **Stufenkonzept** aufgebaut:\n\n| Abschnitt | §§ | Inhalt |\n|---|---|---|\n| 1 | 238–263 | alle Kaufleute |\n| 2 | 264–335c | Kapitalgesellschaften und atypische Personengesellschaften |\n| 3 | 336–339 | Genossenschaften |\n| 4 | 340–342p | Kreditinstitute, Versicherungen u. a. |\n| 5 | 342q–342r | DRSC, Rechnungslegungsbeirat |\n\n**Mini-Beispiel Eigenkapitalfortschreibung:** EK zu Beginn 1.000 TGE, Jahresüberschuss 120 TGE, Ausschüttung 50 TGE, Kapitalerhöhung 100 TGE. EK am Ende = 1.000 + 120 − 50 + 100 = **1.170 TGE**.\n\n**Klausurfalle:** Jede Aussage braucht die exakte Rechtsquelle. „Der Jahresüberschuss ist ein Ertrag“ genügt nicht – einschlägig ist § 268 Abs. 1 HGB. Und: Das HGB ist keine reine dynamische Bilanztheorie, sondern historische Fortführungsstatik mit dynamischen Ergänzungen.",
+   "check": [
+    {
+     "q": "Welche Vorschrift regelt den gesonderten Ausweis des Jahresüberschusses vor Ergebnisverwendung?",
+     "a": "§ 268 Abs. 1 HGB."
+    },
+    {
+     "q": "Wie hoch ist das Eigenkapital nach folgendem Fall: Anfangs-EK 800 TGE, Jahresfehlbetrag 60 TGE, Ausschüttung 30 TGE, Kapitalerhöhung 50 TGE?",
+     "a": "800 − 60 − 30 + 50 = 760 TGE."
+    },
+    {
+     "q": "In welchem Abschnitt und Paragraphenbereich findet sich die Vorschrift für alle Kaufleute zur Bilanzgliederung?",
+     "a": "Erster Abschnitt, § 247 HGB."
+    },
+    {
+     "q": "Nennen Sie drei Instrumente des Gläubigerschutzes mit Rechtsgrundlage.",
+     "a": "Vorsichtsprinzip § 252 Abs. 1 Nr. 4 HGB, Ausschüttungssperre § 268 Abs. 8 HGB, § 57 Abs. 3 AktG bzw. § 30 Abs. 1 GmbHG."
+    }
+   ],
+   "sources": [
+    "Foliensatz S. 1–21",
+    "Lernzusammenfassung Abschn. 0 und A.1–A.3",
+    "Übung 1"
+   ]
+  },
+  {
+   "id": "jahresabschluss-u02",
+   "title": "Aufstellungspflichten, Größenklassen und IFRS-Anwendungsbereich",
+   "hours": 1.25,
+   "goals": [
+    "Die Grundpflichten der §§ 238, 240 und 242 HGB sowie die Befreiung nach §§ 241a, 242 Abs. 4 HGB wiedergeben",
+    "Gesellschaften mit § 267 HGB und § 1 PublG in die Größenklassen einordnen",
+    "Rechtsfolgen der Größenklasse (Aufstellung, Anhang, Lagebericht, Prüfung, Offenlegung) ableiten",
+    "Den IFRS-Anwendungsbereich für Einzel- und Konzernabschluss bestimmen"
+   ],
+   "nuggets": [
+    {
+     "title": "Grundpflichten",
+     "text": "Bücher § 238 Abs. 1 S. 1 HGB, Inventare § 240 Abs. 1 und Abs. 2 S. 1 HGB, Jahresabschluss § 242 Abs. 1 S. 1 und Abs. 2 HGB."
+    },
+    {
+     "title": "Befreiung Einzelkaufleute",
+     "text": "Keine Umsatzerlöse über 800.000 € und kein Jahresüberschuss über 80.000 € in zwei aufeinanderfolgenden Geschäftsjahren (§§ 241a, 242 Abs. 4 HGB)."
+    },
+    {
+     "title": "Größenklassen",
+     "text": "§ 267 HGB: mindestens zwei von drei Kriterien (Bilanzsumme, Umsatzerlöse, Arbeitnehmer) an zwei aufeinanderfolgenden Abschlussstichtagen; § 267a HGB für Kleinstgesellschaften."
+    },
+    {
+     "title": "Kapitalmarktorientierung",
+     "text": "Kapitalmarktorientierte Kapitalgesellschaften i. S. v. § 264d HGB gelten immer als groß (§ 267 Abs. 3 S. 2 HGB)."
+    },
+    {
+     "title": "Offenlegung",
+     "text": "Alle Kapitalgesellschaften legen im Unternehmensregister offen; Frist grundsätzlich max. 12 Monate (§ 325 Abs. 1a S. 1 HGB), 4 Monate für kapitalmarktorientierte Unternehmen (§ 325 Abs. 4 S. 1 HGB)."
+    }
+   ],
+   "content_md": "## Grundpflichten und Befreiung\n\nAlle Kaufleute trifft die Pflicht zur Führung von Büchern (§ 238 Abs. 1 S. 1 HGB), zur Aufstellung von Inventaren (§ 240 Abs. 1 und Abs. 2 S. 1 HGB) und zur Aufstellung von Jahresabschlüssen (§ 242 Abs. 1 S. 1 und Abs. 2 HGB). **Einzelkaufleute** werden davon befreit, wenn sie in zwei aufeinanderfolgenden Geschäftsjahren weder Umsatzerlöse über 800.000 € noch einen Jahresüberschuss über 80.000 € erzielen (§§ 241a, 242 Abs. 4 HGB); bei Neugründung genügt der erste Abschlussstichtag.\n\n## Größenklassen nach § 267 HGB\n\n| Klasse | Bilanzsumme | Umsatzerlöse | Arbeitnehmer |\n|---|---|---|---|\n| Kleinst (§ 267a HGB) | bis 0,45 Mio. € | bis 0,90 Mio. € | bis 10 |\n| Klein (§ 267 Abs. 1 HGB) | bis 7,50 Mio. € | bis 15,00 Mio. € | bis 50 |\n| Mittelgroß (§ 267 Abs. 2 HGB) | bis 25,00 Mio. € | bis 50,00 Mio. € | bis 250 |\n| Groß (§ 267 Abs. 3 HGB) | über 25,00 Mio. € | über 50,00 Mio. € | über 250 |\n\nMaßgeblich ist kein Durchschnitt, sondern ein Schwellenvergleich: **Mindestens zwei der drei Kriterien** müssen an **zwei aufeinanderfolgenden** Abschlussstichtagen über- bzw. unterschritten werden. Nach **§ 1 Abs. 1 PublG** ist eine kapitalmarktferne Nichtkapitalgesellschaft „sehr groß“ bei Bilanzsumme über 65 Mio. €, Umsatz über 130 Mio. € und über 5.000 Arbeitnehmern – zwei Kriterien an **drei** Stichtagen.\n\n**Mini-Beispiel:** GmbH mit Bilanzsumme 20 Mio. €, Umsatz 60 Mio. €, 200 Arbeitnehmern. Zwei Kriterien (Bilanzsumme, Arbeitnehmer) liegen im mittelgroßen Bereich, eines im großen. Ergebnis: **mittelgroß** nach § 267 Abs. 2 HGB.\n\n## Rechtsfolgen\n\n- **Aufstellung:** Kleinst- und kleine Gesellschaften nur Bilanz und GuV, kleine zusätzlich Anhang; mittelgroße und große zusätzlich **Lagebericht** (§ 264 Abs. 1 S. 1 HGB). Frist: 6 Monate für kleine/kleinst (§ 264 Abs. 1 S. 4 HGB), 3 Monate für mittelgroße/große (§ 264 Abs. 1 S. 3 HGB).\n- **Prüfung:** nur mittelgroße und große Gesellschaften (§ 316 Abs. 1 HGB).\n- **Offenlegung:** alle Kapitalgesellschaften im **Unternehmensregister**, max. 12 Monate (§ 325 Abs. 1a S. 1 HGB), 4 Monate bei Kapitalmarktorientierung (§ 325 Abs. 4 S. 1 HGB).\n- **Kapitalmarktorientierte** Gesellschaften müssen den Jahresabschluss um Kapitalflussrechnung und Eigenkapitalspiegel erweitern und dürfen ihn um eine Segmentberichterstattung erweitern (§ 264 Abs. 1 S. 2 HGB); die Segmentberichterstattung ist ein Wahlrecht.\n\n## IFRS\n\nKonzernabschlüsse kapitalmarktorientierter Kapitalgesellschaften sind nach **§ 315e Abs. 1 HGB** nach IFRS aufzustellen, sonst besteht Wahlrecht. Der Einzelabschluss bleibt HGB-Abschluss; IFRS sind nur wahlweise für Zwecke der Offenlegung zulässig (§ 325 Abs. 2a HGB).\n\n**Klausurfalle:** Die Offenlegungsfrist für kapitalmarktorientierte Unternehmen steht in § 325 Abs. 4 S. 1 HGB, nicht in § 264d HGB. Und die Größenkriterien gelten an zwei Stichtagen – ein einmaliges Überschreiten genügt nicht.",
+   "check": [
+    {
+     "q": "GmbH: Bilanzsumme 8 Mio. €, Umsatz 14 Mio. €, 60 Mitarbeiter. Welche Größenklasse nach § 267 HGB?",
+     "a": "Zwei Kriterien über den Klein-Grenzen (Bilanzsumme 8 Mio. €, 60 Mitarbeiter), keines über den Groß-Grenzen – mittelgroß nach § 267 Abs. 2 HGB."
+    },
+    {
+     "q": "Bis wann muss eine mittelgroße GmbH ihren Jahresabschluss aufstellen, und welche Frist gilt für die Offenlegung?",
+     "a": "Aufstellung 3 Monate (§ 264 Abs. 1 S. 3 HGB); Offenlegung max. 12 Monate (§ 325 Abs. 1a S. 1 HGB)."
+    },
+    {
+     "q": "Welche Bestandteile muss eine kapitalmarktorientierte GmbH ohne Konzernabschlusspflicht zusätzlich erstellen, und welche Rechtsvorschrift gilt?",
+     "a": "Kapitalflussrechnung und Eigenkapitalspiegel nach § 264 Abs. 1 S. 2 HGB; Segmentberichterstattung nur als Wahlrecht."
+    },
+    {
+     "q": "Ab welchen Schwellenwerten ist ein Einzelkaufmann von den Büchern und der Aufstellung befreit?",
+     "a": "Umsatzerlöse max. 800.000 € und Jahresüberschuss max. 80.000 € in zwei aufeinanderfolgenden Geschäftsjahren (§§ 241a, 242 Abs. 4 HGB)."
+    }
+   ],
+   "sources": [
+    "Foliensatz S. 22–27",
+    "Lernzusammenfassung Abschn. A.4",
+    "Übung 1"
+   ]
+  },
+  {
+   "id": "jahresabschluss-u03",
+   "title": "Ansatzkonzept: Vermögensgegenstand, Schuld, Verbote und Wahlrechte",
+   "hours": 1.5,
+   "goals": [
+    "Das dreistufige Prüfschema des Bilanzansatzes anwenden",
+    "Vermögensgegenstand und Schuld anhand ihrer Charakteristika abgrenzen",
+    "Aktivierungs- und Passivierungsverbote, -wahlrechte und -gebote mit Paragraphen benennen",
+    "Vollständigkeitsgebot, Verrechnungsverbot und Bilanzkennzahlen anwenden"
+   ],
+   "nuggets": [
+    {
+     "title": "Prüfschema",
+     "text": "1. abstrakte Bilanzierungsfähigkeit nach § 246 Abs. 1 S. 1 HGB (VG/Schuld?) – sonst RAP (§ 250 HGB) und latente Steuern (§ 274 HGB) prüfen; 2. konkrete Bilanzierungsfähigkeit (Zurechnung, Verbote, Wahlrechte); 3. Pflicht, Wahlrecht oder keine Bilanzierung."
+    },
+    {
+     "title": "Vermögensgegenstand",
+     "text": "Keine Legaldefinition (Prüfmaßstab § 246 Abs. 1 S. 1 HGB): hinreichend konkreter ökonomischer Wert mit zukünftigem Nutzen, selbständige Bewertbarkeit und selbständige Verkehrsfähigkeit."
+    },
+    {
+     "title": "Aktivierungsverbote",
+     "text": "Gründung, Eigenkapitalbeschaffung, Versicherungsabschluss (§ 248 Abs. 1 Nr. 1–3 HGB); selbst geschaffene Marken, Kundenlisten usw. (§ 248 Abs. 2 S. 2 HGB)."
+    },
+    {
+     "title": "Aktivierungswahlrechte",
+     "text": "Entwicklungskosten § 248 Abs. 2 S. 1 HGB, Disagio § 250 Abs. 3 HGB, aktive latente Steuern § 274 Abs. 1 S. 2 HGB."
+    },
+    {
+     "title": "Verrechnungsverbot",
+     "text": "§ 246 Abs. 2 S. 1 HGB; Ausnahme: zweckgebundenes Planvermögen ist mit den Altersversorgungsverpflichtungen zwingend zu verrechnen (§ 246 Abs. 2 S. 2 HGB)."
+    }
+   ],
+   "content_md": "## Prüfschema des Bilanzansatzes\n\n1. **Abstrakte Bilanzierungsfähigkeit:** Liegt ein Vermögensgegenstand oder eine Schuld vor? Wenn nein, sind als Nächstes Rechnungsabgrenzungsposten (§ 250 HGB) und latente Steuern (§ 274 HGB) zu prüfen; sonst keine Bilanzierung.\n2. **Konkrete Bilanzierungsfähigkeit:** Zurechnung zum Betriebsvermögen? Besteht ein gesetzliches Verbot oder ein Wahlrecht?\n3. **Ergebnis:** Bilanzierungspflicht, Wahlrecht oder keine Bilanzierung.\n\n**Vermögensgegenstand** (keine Legaldefinition): bestehender oder hinreichend konkreter ökonomischer Wert mit zukünftigem Nutzen, selbständige Bewertbarkeit (Objektivierbarkeit) und selbständige Verkehrsfähigkeit. **Schuld** (keine Legaldefinition): bestehende oder hinreichend konkrete Leistungsverpflichtung (rechtlich oder faktisch), hinreichend konkretisierte wirtschaftliche Belastung mit künftiger Bruttovermögensänderung und Quantifizierbarkeit.\n\n## Aktivierungen\n\n| Regel | Inhalt | Rechtsquelle |\n|---|---|---|\n| Verbot | Gründung, Eigenkapitalbeschaffung, Versicherungsabschluss | § 248 Abs. 1 Nr. 1–3 HGB |\n| Verbot | selbst geschaffene Marken, Drucktitel, Verlagsrechte, Kundenlisten, originärer Goodwill | § 248 Abs. 2 S. 2 HGB |\n| Wahlrecht | Entwicklungskosten selbst geschaffener immaterieller VG des AV | § 248 Abs. 2 S. 1 HGB |\n| Wahlrecht | Disagio/Damnum | § 250 Abs. 3 HGB |\n| Wahlrecht | aktive latente Steuern | § 274 Abs. 1 S. 2 HGB |\n| Gebot | entgeltlich erworbener (derivativer) Geschäfts- oder Firmenwert | § 246 Abs. 1 S. 4 HGB |\n| Gebot | aktiver RAP | § 250 Abs. 1 S. 1 HGB |\n\n## Passivierungen\n\n**Passivierungsverbot** durch den abschließenden Rückstellungskatalog des § 249 Abs. 2 S. 1 HGB: Aufwandsrückstellungen sind nur in den in § 249 Abs. 1 S. 2 HGB genannten Fällen zulässig (unterlassene Instandhaltung, nachgeholt binnen drei Monaten, Nr. 1; Gewährleistungen ohne rechtliche Verpflichtung, Nr. 2). **Passivierungsgebot für Nicht-Schulden:** Aufwandsrückstellungen nach § 249 Abs. 1 S. 2 HGB, passiver RAP (§ 250 Abs. 2 HGB), passive latente Steuern (§ 274 Abs. 1 S. 1 HGB).\n\n## Übergreifende Grundsätze\n\nDas **relative Vollständigkeitsgebot** (§ 246 Abs. 1 S. 1 HGB) fordert alle VG, Schulden, RAP sowie Aufwendungen und Erträge, soweit gesetzlich nichts anderes bestimmt ist. Nach § 246 Abs. 1 S. 2 HGB sind VG dem wirtschaftlichen Eigentümer zuzurechnen. **Verrechnungsverbot** (§ 246 Abs. 2 S. 1 HGB); zwingende Ausnahme ist die Verrechnung von Planvermögen mit Pensionsverpflichtungen (§ 246 Abs. 2 S. 2 HGB). § 247 HGB verlangt den gesonderten Ausweis von AV, UV, EK, Schulden und RAP.\n\n**Mini-Beispiel Kennzahlen:** AV 600, UV 400, EK 350, Schulden 650 (Bilanzsumme 1.000). Anlagenintensität = 600/1.000 = **60 %**, Eigenkapitalquote = 350/1.000 = **35 %**, Anlagendeckungsgrad = 350/600 = **58,3 %**, Verschuldungsgrad = 650/350 = **185,7 %**.\n\n**Klausurfalle:** „Jede abstrakt bilanzierungsfähige Schuld ist auch konkret bilanzierungsfähig“ ist falsch – § 249 Abs. 2 S. 1 HGB kann die Passivierung verbieten. Und selbst geschaffene Kundenlisten sind nach § 248 Abs. 2 S. 2 HGB verboten, auch wenn sie einen Wert haben.",
+   "check": [
+    {
+     "q": "Welche Rechtsquelle verbietet die Aktivierung selbst geschaffener Marken?",
+     "a": "§ 248 Abs. 2 S. 2 HGB."
+    },
+    {
+     "q": "Bilanzsumme 2.000, AV 1.200, EK 500. Wie hoch sind Anlagenintensität und Anlagendeckungsgrad?",
+     "a": "Anlagenintensität 1.200/2.000 = 60 %; Anlagendeckungsgrad 500/1.200 = 41,7 %."
+    },
+    {
+     "q": "Unter welcher Voraussetzung ist die Verrechnung von Planvermögen mit Pensionsverpflichtungen zulässig?",
+     "a": "Wenn das Vermögen dem Zugriff aller übrigen Gläubiger entzogen ist und ausschließlich der Erfüllung von Altersversorgungsverpflichtungen dient – dann ist die Verrechnung nach § 246 Abs. 2 S. 2 HGB sogar zwingend."
+    },
+    {
+     "q": "Ist der entgeltlich erworbene Geschäfts- oder Firmenwert ein Vermögensgegenstand?",
+     "a": "Ja, kraft gesetzlicher Fiktion gilt er als zeitlich begrenzt nutzbarer Vermögensgegenstand (§ 246 Abs. 1 S. 4 HGB)."
+    }
+   ],
+   "sources": [
+    "Foliensatz S. 28–35",
+    "Lernzusammenfassung Abschn. B.1",
+    "Übung 2"
+   ]
+  },
+  {
+   "id": "jahresabschluss-u04",
+   "title": "Bewertungsmaßstäbe: Anschaffungs-, Herstellungskosten und Folgebewertung",
+   "hours": 1.75,
+   "goals": [
+    "Die Anschaffungskosten nach § 255 Abs. 1 HGB aus einem Sachverhalt berechnen",
+    "Herstellungskosten-Unter- und -Obergrenze nach § 255 Abs. 2 HGB unterscheiden",
+    "Außerplanmäßige Abschreibungen und Wertaufholung nach § 253 Abs. 3–5 HGB fallbezogen entscheiden",
+    "Den beizulegenden Wert vom beizulegenden Zeitwert abgrenzen"
+   ],
+   "nuggets": [
+    {
+     "title": "Anschaffungskosten",
+     "text": "Anschaffungspreis minus Preisminderungen plus Anschaffungsnebenkosten plus Kosten der Betriebsbereitschaft plus nachträgliche Anschaffungskosten (§ 255 Abs. 1 HGB)."
+    },
+    {
+     "title": "HK-Untergrenze",
+     "text": "Material- und Fertigungseinzelkosten, Sondereinzelkosten der Fertigung sowie Material- und Fertigungsgemeinkosten sind zwingend einzubeziehen (§ 255 Abs. 2 S. 2 HGB)."
+    },
+    {
+     "title": "HK-Obergrenze",
+     "text": "Bestimmte Verwaltungskosten und Fremdkapitalzinsen sind Wahlrecht (§ 255 Abs. 2 S. 2 und Abs. 3 HGB); Vertriebskosten und Forschungskosten sind verboten (§ 255 Abs. 2 S. 4 HGB)."
+    },
+    {
+     "title": "Leerkosten",
+     "text": "Bei dauerhafter Unterbeschäftigung unter 70 % der Normalkapazität sind die Leerkosten aus den Herstellungskosten zu eliminieren (§ 255 Abs. 2 S. 3 HGB)."
+    },
+    {
+     "title": "Wertaufholung",
+     "text": "Pflicht zur Zuschreibung nach Wegfall des Grundes bis zu den fortgeführten AK (§ 253 Abs. 5 S. 1 HGB); Verbot beim Geschäfts- oder Firmenwert (§ 253 Abs. 5 S. 2 HGB)."
+    }
+   ],
+   "content_md": "## Anschaffungskosten (§ 255 Abs. 1 HGB)\n\nSchema: Anschaffungspreis (Listenpreis mit Zu- und Abschlägen) − Anschaffungspreisminderungen (Rabatte, Boni, Skonti) + Anschaffungsnebenkosten + Kosten der Herstellung der Betriebsbereitschaft + nachträgliche Anschaffungskosten = **Anschaffungskosten**.\n\n**Mini-Beispiel Bagger:** Listenpreis 120.000 €, Rabatt 5.000 €, Skonto 2.000 €, Transport 3.000 €, Kosten der Inbetriebnahme 2.000 €, nicht rückzahlbarer Investitionszuschuss 10.000 €, Nutzungsausfall während des Umbaus 4.000 €, Umbaukosten nach Erwerb 7.000 €. AK = 120.000 − 5.000 − 2.000 + 3.000 + 2.000 − 10.000 + 7.000 = **115.000 €**. Der Nutzungsausfall ist kein Bestandteil des Vermögensgegenstands und nicht aktivierbar; der Zuschuss mindert die AK; die Umbaukosten sind nachträgliche AK.\n\n## Herstellungskosten (§ 255 Abs. 2, 2a, 3 HGB)\n\n| Kostenart | Ansatz |\n|---|---|\n| Material-/Fertigungseinzelkosten, Sondereinzelkosten der Fertigung, Material-/Fertigungsgemeinkosten | **Pflicht** (Untergrenze) |\n| Bestimmte Verwaltungskosten, bestimmte Fremdkapitalzinsen | **Wahlrecht** (Obergrenze) |\n| Vertriebskosten, Forschungskosten | **Verbot** |\n\nPersonalkosten des Unternehmers/Gesellschafters (reine Gewinnentnahme) und provisionsbasierte Fremdleistungen gehören nicht zu den Herstellungskosten. Für selbst geschaffene immaterielle VG des AV gilt § 255 Abs. 2a HGB: Forschungskosten dürfen nicht einbezogen werden (§ 255 Abs. 2 S. 4 HGB); können Forschung und Entwicklung nicht verlässlich getrennt werden, besteht ein Aktivierungsverbot (§ 255 Abs. 2a S. 4 HGB).\n\n## Beizulegender Wert\n\nDer **beizulegende Wert** (§ 253 Abs. 4, § 255 Abs. 4 HGB) ist ein unbestimmter Rechtsbegriff: Marktpreis, hilfsweise anerkannte Bewertungsmethoden, hilfsweise Fortführung der AHK; Idee eines hypothetischen Verkaufspreises. Er ist **nicht zwingend identisch** mit dem beizulegenden Zeitwert (fair value).\n\n## Folgebewertung (§ 253 Abs. 3–5 HGB)\n\n| Vermögensgegenstand | dauerhafte Wertminderung | nicht dauerhafte Wertminderung |\n|---|---|---|\n| sonstiges Anlagevermögen | Abschreibungspflicht | Abschreibungsverbot |\n| Finanzanlagen | Abschreibungspflicht | Abschreibungswahlrecht (§ 253 Abs. 3 S. 6 HGB) |\n| Umlaufvermögen | — | strenges Niederstwertprinzip (§ 253 Abs. 4 HGB) |\n\nWertaufholung ist bei Wegfall des Grundes Pflicht bis zu den fortgeführten AK (§ 253 Abs. 5 S. 1 HGB); beim derivativen Geschäfts- oder Firmenwert gilt ein **Wertaufholungsverbot** (§ 253 Abs. 5 S. 2 HGB).\n\n**Klausurfalle:** Die HK-Obergrenze ist ein zusätzliches Wahlrecht – die Untergrenze darf nicht unterschritten werden. Finanzanlagen sind die einzige Ausnahme beim Abschreibungswahlrecht bei nicht dauerhafter Wertminderung (§ 253 Abs. 3 S. 6 HGB).",
+   "check": [
+    {
+     "q": "Maschine: Listenpreis 50.000 €, Rabatt 2.000 €, Transport 1.500 €, Montage 1.000 €,Skonto 500 €. Wie hoch sind die Anschaffungskosten?",
+     "a": "50.000 − 2.000 − 500 + 1.500 + 1.000 = 50.000 €."
+    },
+    {
+     "q": "Welche Positionen bilden die Herstellungskosten-Untergrenze nach § 255 Abs. 2 S. 2 HGB?",
+     "a": "Materialeinzelkosten, Fertigungseinzelkosten, Sondereinzelkosten der Fertigung sowie Material- und Fertigungsgemeinkosten."
+    },
+    {
+     "q": "Bei einer Maschine liegt eine voraussichtlich nicht dauerhafte Wertminderung vor. Dürfen die AK außerplanmäßig abgeschrieben werden?",
+     "a": "Nein, bei sonstigem Anlagevermögen ist dies verboten (Umkehrschluss aus § 253 Abs. 3 S. 6 HGB); nur Finanzanlagen haben dort ein Wahlrecht."
+    },
+    {
+     "q": "Der Grund für eine außerplanmäßige Abschreibung eines derivativen Goodwills entfällt. Wie ist zu bilanzieren?",
+     "a": "Keine Wertaufholung – Wertaufholungsverbot nach § 253 Abs. 5 S. 2 HGB."
+    }
+   ],
+   "sources": [
+    "Foliensatz S. 40–50, 60–76",
+    "Lernzusammenfassung Abschn. B.2",
+    "Übung 2"
+   ]
+  },
+  {
+   "id": "jahresabschluss-u05",
+   "title": "Grundsätze ordnungsmäßiger Buchführung (§ 252 HGB)",
+   "hours": 1.25,
+   "goals": [
+    "Charakter und Funktion der GoB (kodifiziert/nicht kodifiziert) erklären",
+    "Die GoB nach § 252 Abs. 1 Nr. 1–6 HGB mit Inhalt und Zweck zuordnen",
+    "Realisations-, Imparitäts- und Wertaufhellungsprinzip auf Sachverhalte anwenden",
+    "Vorsichtsprinzip und Informations-GoB von Gewinnermittlungs-GoB unterscheiden"
+   ],
+   "nuggets": [
+    {
+     "title": "Vorsichtsprinzip",
+     "text": "§ 252 Abs. 1 Nr. 4 HGB: Ansatz und Bewertung sind vorsichtig zu bemessen; Basis für Realisations- und Imparitätsprinzip."
+    },
+    {
+     "title": "Realisationsprinzip",
+     "text": "§ 252 Abs. 1 Nr. 4 HGB: Gewinne nur bei Realisierung durch Umsatzakt (Lieferung/Leistung); unrealisierte Wertsteigerungen bleiben außer Ansatz."
+    },
+    {
+     "title": "Imparitätsprinzip",
+     "text": "§ 252 Abs. 1 Nr. 4 HGB: unrealisierte Verluste sind zu antizipieren (Niederstwert-/Höchstwertprinzip), unrealisierte Gewinne nicht."
+    },
+    {
+     "title": "Wertaufhellung",
+     "text": "§ 252 Abs. 1 Nr. 4 HGB: wertaufhellende Tatsachen (Verhältnis vor dem Stichtag) sind zu berücksichtigen, wertbegründende (Ereignis danach) nicht."
+    },
+    {
+     "title": "Bilanzidentität und Fortführung",
+     "text": "Eröffnungsbilanz = Schlussbilanz des Vorjahres (§ 252 Abs. 1 Nr. 1 HGB); Fortführung der Unternehmenstätigkeit, sofern keine entgegenstehenden Gegebenheiten (§ 252 Abs. 1 Nr. 2 HGB)."
+    },
+    {
+     "title": "Stetigkeit",
+     "text": "Beibehaltung der Ansatz- und Bewertungsmethoden (§§ 246 Abs. 3, 252 Abs. 1 Nr. 6 HGB); Abweichung nur in begründeten Ausnahmefällen."
+    }
+   ],
+   "content_md": "## Charakter der GoB\n\nGoB sind ein **unbestimmter Rechtsbegriff**: überindividuelle Normen, teils kodifiziert (z. B. § 252 HGB), teils nicht kodifiziert; sie dienen als Auslegungshilfe und zur Lückenfüllung. Über das **Maßgeblichkeitsprinzip** (§ 5 Abs. 1 S. 1 EStG) wirken die handelsrechtlichen GoB in die Steuerbilanz. Man trennt **Gewinnermittlungs-GoB** (kodifiziert) und **Informations-GoB** (nicht kodifiziert: Adressatenorientierung, Neutralität, Klarheit, Wesentlichkeit, Verlässlichkeit, Darstellungsstetigkeit).\n\n## Der Katalog des § 252 Abs. 1 HGB\n\n| Nr. | Grundsatz | Kern |\n|---|---|---|\n| 1 | Bilanzidentität | Eröffnungsbilanz = Schlussbilanz des Vorjahres |\n| 2 | Fortführung (going concern) | Fortführung, sofern keine tatsächlichen oder rechtlichen Gegebenheiten entgegenstehen |\n| 3 | Einzelbewertung und Stichtagsprinzip | VG und Schulden einzeln zum Abschlussstichtag bewerten |\n| 4 | Vorsicht | vorsichtige Ansatz- und Bewertungsbemessung |\n| 5 | Periodisierung | Aufwendungen und Erträge unabhängig vom Zahlungszeitpunkt |\n| 6 | Stetigkeit | Beibehaltung der Ansatz- und Bewertungsmethoden |\n\n**Nr. 4 HGB** trägt drei Prinzipien: **Realisationsprinzip** (Gewinne erst mit Umsatzakt), **Imparitätsprinzip** (unrealisierte Verluste antizipieren, unrealisierte Gewinne nicht) und **Wertaufhellungsprinzip**. Nicht kodifiziert sind Ausnahmeregelungen zur Einzelbewertung: Festbewertung (§§ 240 Abs. 3, 256 S. 2 HGB), Durchschnittsbewertung (§§ 240 Abs. 4, 256 S. 2 HGB), Verbrauchsfolgeverfahren (§ 256 S. 1 HGB), Pauschalwertberichtigung und Bewertungseinheiten (§ 254 HGB).\n\nErgänzend: **Vollständigkeitsgebot** (§ 246 Abs. 1 S. 1 HGB), **wirtschaftliche Betrachtungsweise** (§ 246 Abs. 1 S. 2 HGB), **Verrechnungsverbot** (§ 246 Abs. 2 HGB) und **Stetigkeit** auch in § 246 Abs. 3 HGB.\n\n## Mini-Beispiele\n\n**Wertaufhellung:** Ein Kunde, der am 31.12.20X1 noch Forderungen von 20.000 € ausweist, wird im Januar 20X2 zahlungsunfähig; die Insolvenz beruht auf Verhältnissen des Jahres 20X1. Die Information ist **wertaufhellend** und muss bei der Bewertung der Forderung zum 31.12.20X1 berücksichtigt werden (§ 252 Abs. 1 Nr. 4 HGB), z. B. durch Einzelwertberichtigung. Ein Großbrand im Februar 20X2 ist **wertbegründend** und führt nur zu einem Nachtragsbericht (§ 285 Nr. 33 HGB).\n\n**Realisationsprinzip:** Ein Grundstück mit AK 100 hat am Stichtag einen Verkehrswert von 150. Der Wertzuwachs von 50 bleibt außer Ansatz; angesetzt werden die AK von 100 (§ 253 Abs. 1 S. 1 HGB i. V. m. § 252 Abs. 1 Nr. 4 HGB). Sinkt der Wert dagegen auf 80, ist nach dem Imparitätsprinzip und § 253 Abs. 4 HGB abzuschreiben.\n\n**Klausurfalle:** Vorsicht, Realisation und Imparität stehen alle in **§ 252 Abs. 1 Nr. 4 HGB** – nicht in Nr. 3. Und die Bewertungseinheit nach § 254 HGB ist eine **Durchbrechung**, keine Folge des Einzelbewertungsprinzips (§ 252 Abs. 1 Nr. 3 HGB).",
+   "check": [
+    {
+     "q": "In welcher Norm stehen Realisations-, Imparitäts- und Wertaufhellungsprinzip?",
+     "a": "Alle in § 252 Abs. 1 Nr. 4 HGB."
+    },
+    {
+     "q": "Grundstück AK 200, Verkehrswert am Stichtag 260, beabsichtigte kurzfristige Veräußerung. Welcher Wert wird in der Handelsbilanz angesetzt und warum?",
+     "a": "200 (AK) – unrealisierter Gewinn von 60 wird nach § 252 Abs. 1 Nr. 4 HGB nicht erfasst; § 253 Abs. 1 S. 1 HGB ist Obergrenze."
+    },
+    {
+     "q": "Nennen Sie drei Durchbrechungen des Einzelbewertungsprinzips mit Rechtsquelle.",
+     "a": "Festbewertung (§ 240 Abs. 3 HGB), Durchschnittsbewertung (§ 240 Abs. 4 HGB), Verbrauchsfolgeverfahren (§ 256 S. 1 HGB), Pauschalwertberichtigung, Bewertungseinheiten (§ 254 HGB)."
+    },
+    {
+     "q": "Welche Norm verlangt die Beibehaltung der Bilanzierungs- und Bewertungsmethoden?",
+     "a": "§ 252 Abs. 1 Nr. 6 HGB und § 246 Abs. 3 HGB."
+    }
+   ],
+   "sources": [
+    "Foliensatz S. 51–60",
+    "Lernzusammenfassung Abschn. B.3",
+    "Übung 3"
+   ]
+  },
+  {
+   "id": "jahresabschluss-u06",
+   "title": "Anlagevermögen: Abschreibungen, immaterielle VG und Goodwill",
+   "hours": 1.75,
+   "goals": [
+    "Planmäßige Abschreibungsmethoden unterscheiden und Abschreibungsbeträge berechnen",
+    "GWG-Schwellen nach § 6 Abs. 2, 2a EStG zuordnen",
+    "Immaterielle Vermögensgegenstände und den derivativen Goodwill zutreffend bilanzieren",
+    "Die Sonderstellung der Finanzanlagen erklärt wiedergeben"
+   ],
+   "nuggets": [
+    {
+     "title": "Abschreibungsmethoden",
+     "text": "§ 253 Abs. 3 S. 1 HGB: linear a = (AK − RBW_N)/N; arithmetisch-degressiv a_t = [(N−t+1)/(0,5·(N+1)·N)]·(AK − RBW_N); geometrisch-degressiv s = 1 − (RBW_N/AK)^(1/N)."
+    },
+    {
+     "title": "GWG",
+     "text": "§ 6 Abs. 2 EStG: bis 800 € Sofortabschreibung oder Einzel- oder Poolbewertung; § 6 Abs. 2a EStG: 800 € bis 1.000 € nur Einzel- oder Poolbewertung; Sammelposten linear über 5 Jahre."
+    },
+    {
+     "title": "Goodwill",
+     "text": "Derivativer Goodwill: Ansatzpflicht (§ 246 Abs. 1 S. 4 HGB), lineare Abschreibung über die Nutzungsdauer (§ 253 Abs. 3 S. 3–4 HGB), außerplanmäßig nach § 253 Abs. 3 S. 5 HGB, kein Wertaufholungsgebot (§ 253 Abs. 5 S. 2 HGB)."
+    },
+    {
+     "title": "Immaterielle VG",
+     "text": "Entgeltlich erworben: Aktivierungspflicht; selbst geschaffen: Verbot (§ 248 Abs. 2 S. 2 HGB); Entwicklungskosten: Wahlrecht (§ 248 Abs. 2 S. 1 HGB); Forschungskosten: Verbot."
+    },
+    {
+     "title": "Finanzanlagen",
+     "text": "§ 266 Abs. 2 A.III HGB; bei voraussichtlich nicht dauerhafter Wertminderung Abschreibungswahlrecht (§ 253 Abs. 3 S. 6 HGB), Wertaufholungspflicht (§ 253 Abs. 5 S. 1 HGB)."
+    }
+   ],
+   "content_md": "## Sachanlagen und planmäßige Abschreibung\n\nSachanlagen (§ 266 Abs. 2 A.II HGB): Grundstücke und Bauten, technische Anlagen und Maschinen, andere Anlagen, Betriebs- und Geschäftsausstattung, geleistete Anzahlungen und Anlagen im Bau. Zugang zu AHK; planmäßige Abschreibung nur bei **abnutzbaren** Vermögensgegenständen (§ 253 Abs. 3 S. 1 HGB), außerplanmäßig bei jedem Anlagegegenstand (§ 253 Abs. 3 S. 5 HGB).\n\n| Methode | Verlauf | Formel |\n|---|---|---|\n| linear | konstant | a_t = (AK − RBW_N)/N |\n| arithmetisch-degressiv | fallend um festen Betrag | a_t = [(N−t+1)/(0,5·(N+1)·N)]·(AK − RBW_N) |\n| geometrisch-degressiv | fallend um festen Prozentsatz | s = 1 − (RBW_N/AK)^(1/N), a_t = s·RBW_(t−1) |\n\n**Mini-Beispiel:** Maschine, AK 150 TGE, N = 5, Schrottwert 0. Linear: 30 TGE p. a. Arithmetisch-degressiv: a_1 = 5/15·150 = 50, a_2 = 40, a_3 = 30, a_4 = 20, a_5 = 10 TGE. Geometrisch-degressiv mit RBW nach 4 Jahren von 40 TGE: s = 1 − (40/150)^(1/4) = **28,14 %**, a_1 = **42,21 TGE**; das fünfte Jahr wird vollständig abgeschrieben.\n\n## Geringwertige Wirtschaftsgüter (§ 6 Abs. 2, 2a EStG)\n\nAbnutzbar, beweglich, selbständig nutzbar:\n\n| AHK | Wahlrecht |\n|---|---|\n| ≤ 250 € | Sofortabschreibung oder Einzelbewertung |\n| 250 € < AHK ≤ 800 € | Sofortabschreibung, Einzelbewertung oder Poolbewertung (Sammelposten, 5 Jahre linear) |\n| 800 € < AHK ≤ 1.000 € | Einzelbewertung oder Poolbewertung |\n\n## Immaterielle Vermögensgegenstände und Goodwill\n\n- Entgeltlich erworben: Aktivierungspflicht. Selbst geschaffen (Marken, Kundenlisten): **Verbot** nach § 248 Abs. 2 S. 2 HGB. Entwicklungskosten: **Wahlrecht** nach § 248 Abs. 2 S. 1 HGB; Forschungskosten sind verboten.\n- **Derivativer Goodwill** = Kaufpreis minus Substanzwert (Eigenkapital unter Aufdeckung stiller Reserven und stiller Lasten). Ansatzpflicht nach § 246 Abs. 1 S. 4 HGB; planmäßige Abschreibung über die Nutzungsdauer, bei unzuverlässiger Schätzung über zehn Jahre (§ 253 Abs. 3 S. 3–4 HGB); außerplanmäßig nach § 253 Abs. 3 S. 5 HGB; **Wertaufholungsverbot** nach § 253 Abs. 5 S. 2 HGB.\n- **Originärer** Goodwill: Aktivierungsverbot nach § 248 Abs. 2 S. 2 HGB.\n\n**Mini-Beispiel Goodwill:** Kaufpreis 650.000 €, EK der Zielgesellschaft 450.000 €, Kundenliste 50.000 € (nun entgeltlich erworben), stille Lasten 100.000 €. Substanzwert = 450.000 + 50.000 − 100.000 = 400.000 €; Goodwill = 650.000 − 400.000 = **250.000 €**. Lineare Abschreibung bei N = 10: **25.000 € p. a.**\n\n## Finanzanlagen\n\nPosten nach § 266 Abs. 2 A.III HGB: Anteile an verbundenen Unternehmen, Ausleihungen, Beteiligungen, Wertpapiere des AV, sonstige Ausleihungen. Besonderheit: Abschreibungswahlrecht bei voraussichtlich nicht dauerhafter Wertminderung (§ 253 Abs. 3 S. 6 HGB).\n\n**Klausurfalle:** Beim Goodwill gibt es keine Wertaufholung (§ 253 Abs. 5 S. 2 HGB) – beim übrigen Anlagevermögen schon (§ 253 Abs. 5 S. 1 HGB).",
+   "check": [
+    {
+     "q": "Maschine AK 100 TGE, N = 4, Schrottwert 0. Wie hoch ist a_1 bei arithmetisch-degressiver Abschreibung?",
+     "a": "a_1 = 4/10 · 100 = 40 TGE (a_2 = 30, a_3 = 20, a_4 = 10)."
+    },
+    {
+     "q": "Kaufpreis 400, EK 300, stille Reserven 40, stille Lasten 20. Wie hoch ist der derivative Goodwill?",
+     "a": "Substanzwert 300 + 40 − 20 = 320; Goodwill 400 − 320 = 80."
+    },
+    {
+     "q": "Wirtschaftsgut mit AK 600 €: Welche Wahlrechte bestehen nach § 6 Abs. 2 EStG?",
+     "a": "Sofortabschreibung, Einzelbewertung oder Poolbewertung (Sammelposten, linear 5 Jahre)."
+    },
+    {
+     "q": "Darf ein selbst geschaffenes Patent aktiviert werden, und unter welcher Norm?",
+     "a": "Nur die Entwicklungskosten – Wahlrecht nach § 248 Abs. 2 S. 1 HGB; reine Forschungskosten sind nach § 255 Abs. 2 S. 4 HGB verboten."
+    }
+   ],
+   "sources": [
+    "Foliensatz S. 60–76",
+    "Lernzusammenfassung Abschn. B.4 und Übung 3",
+    "Übung 3"
+   ]
+  },
+  {
+   "id": "jahresabschluss-u07",
+   "title": "Umlaufvermögen: Vorräte, Bewertungsvereinfachungen und Forderungen",
+   "hours": 1.25,
+   "goals": [
+    "Das strenge Niederstwertprinzip auf Vorräte und Wertpapiere des UV anwenden",
+    "FiFo, LiFo, Durchschnitts- und Festbewertung unterscheiden und Endbestände berechnen",
+    "Die verlustfreie Bewertung der Vorräte erklären",
+    "Einzel- und Pauschalwertberichtigung auf Forderungen zuordnen"
+   ],
+   "nuggets": [
+    {
+     "title": "Niederstwertprinzip",
+     "text": "§ 253 Abs. 4 HGB: Im Umlaufvermögen ist zwingend der niedrigere Wert aus Börsen-/Marktpreis oder beizulegendem Wert anzusetzen."
+    },
+    {
+     "title": "Verbrauchsfolgeverfahren",
+     "text": "FiFo und LiFo sind nach § 256 S. 1 HGB zulässig; FiFo ist GoB-konform, LiFo erfordert eine tatsächlich andere Verbrauchsfolge (Bewertung zu niedrigeren Werten)."
+    },
+    {
+     "title": "Vereinfachungen",
+     "text": "Festbewertung § 240 Abs. 3 HGB, Durchschnittsbewertung § 240 Abs. 4 HGB, jeweils § 256 S. 2 HGB; alle Durchbrechungen des Einzelbewertungsprinzips (§ 252 Abs. 1 Nr. 3 HGB)."
+    },
+    {
+     "title": "Verlustfreie Bewertung",
+     "text": "Retrograde Methode: Verkaufspreis abzüglich noch anfallender Kosten und Gewinnaufschlag; deckt drohende Verluste aus dem Vorratsbestand ab (§ 253 Abs. 4 HGB)."
+    },
+    {
+     "title": "Forderungen",
+     "text": "Ansatz zum Nennwert (§ 253 Abs. 1 S. 1 HGB); Einzelwertberichtigung bei konkretem Ausfallrisiko, Pauschalwertberichtigung für das allgemeine Kreditrisiko des Restbestands."
+    }
+   ],
+   "content_md": "## Ansatz und Bewertung des Umlaufvermögens\n\nUmlaufvermögen sind Vermögensgegenstände, die nicht dazu bestimmt sind, dauernd dem Geschäftsbetrieb zu dienen (Umkehrschluss aus § 247 Abs. 2 HGB): Vorräte, Forderungen, Wertpapiere des UV, Kassenbestand und Bankguthaben (§ 266 Abs. 2 B HGB). Bewertung zu AHK; Folgebewertung nach dem **strengen Niederstwertprinzip** (§ 253 Abs. 4 HGB): Der niedrigere Wert aus einem Börsen- oder Marktpreis am Abschlussstichtag oder aus einem beizulegenden Wert ist zwingend anzusetzen. AHK sind die Obergrenze (§ 253 Abs. 1 S. 1 HGB). Eine planmäßige Abschreibung findet nicht statt; Wertaufholung ist nach § 253 Abs. 5 S. 1 HGB Pflicht.\n\n## Bewertungsvereinfachungen\n\n- **Festbewertung** (§ 240 Abs. 3 HGB in Verbindung mit § 256 S. 2 HGB)\n- **Durchschnittsbewertung** (§ 240 Abs. 4 HGB in Verbindung mit § 256 S. 2 HGB)\n- **Verbrauchsfolgeverfahren** FiFo und LiFo (§ 256 S. 1 HGB)\n\n**Mini-Beispiel Hopfenbestand:** Zugänge 100 kg zu 10 €, 100 kg zu 12 €, 100 kg zu 14 €; Verbrauch 150 kg, Endbestand 150 kg; Börsenpreis am Stichtag 15 €/kg. LiFo: 100 kg zu 10 € + 50 kg zu 12 € = **1.600 €**. FiFo: 100 kg zu 14 € + 50 kg zu 12 € = **2.000 €**. Durchschnitt: (1.000 + 1.200 + 1.400)/300 = 12 €/kg, also **1.800 €**. Da der Börsenpreis (15 €) über dem Wert liegt, erfolgt keine Abschreibung. Läge der Börsenpreis bei 11 €/kg, müsste nach § 253 Abs. 4 HGB auf 1.650 € (150 × 11) abgeschrieben werden – und zwar unabhängig davon, welche Methode den höheren Wert ergäbe.\n\n## Verlustfreie Bewertung\n\nDie **retrograde Methode** bewertet Vorräte mit dem erzielbaren Verkaufspreis abzüglich noch anfallender Fertigungs-, Vertriebs- und Verwaltungskosten sowie eines angemessenen Gewinnaufschlags. Sie ist eine Ausprägung des Niederstwertprinzips nach § 253 Abs. 4 HGB und verhindert, dass stiller Verlust im Bestand unsichtbar bleibt.\n\n## Forderungen\n\nForderungen werden grundsätzlich zum **Nennwert** angesetzt (§ 253 Abs. 1 S. 1 HGB). Einzelwertberichtigungen erfassen konkrete Ausfallrisiken einzelner Forderungen; Pauschalwertberichtigungen erfassen das allgemeine Kreditrisiko des als einwandfrei verbleibenden Bestands – zulässig als Pauschalbewertung (Durchbrechung des Einzelbewertungsprinzips, § 252 Abs. 1 Nr. 3 HGB).\n\n**Klausurfalle:** Vorräte werden zu AHK angesetzt, nicht zu wechselnden Zeitwerten; das strenge Niederstwertprinzip gilt auch für Wertpapiere des UV. Und die Pauschalwertberichtigung ist kein Verstoß gegen GoB.",
+   "check": [
+    {
+     "q": "Zugänge 50 Stück zu 8 €, 50 Stück zu 10 €; Endbestand 40 Stück. Börsenpreis 9 €. Wie ist der Endbestand nach Durchschnittsmethode zu bewerten?",
+     "a": "Durchschnitt 9 €/Stück, Endbestand 360 € – keine Abschreibung, da der Börsenpreis dem Durchschnitt entspricht."
+    },
+    {
+     "q": "Vorräte: AK 100.000 €, Börsenpreis am Stichtag 90.000 €, beizulegender Wert 95.000 €. Welcher Wert ist anzusetzen?",
+     "a": "90.000 € – der niedrigere Wert aus Börsenpreis oder beizulegendem Wert ist nach § 253 Abs. 4 HGB zwingend anzusetzen."
+    },
+    {
+     "q": "Welche Norm erlaubt das LiFo-Verfahren, und was ist Voraussetzung?",
+     "a": "§ 256 S. 1 HGB; Voraussetzung ist eine tatsächlich andere Verbrauchsfolge, die den niedrigeren Wert ergibt."
+    },
+    {
+     "q": "Wie unterscheidet sich Einzel- von Pauschalwertberichtigung?",
+     "a": "Einzelwertberichtigung: konkretes Ausfallrisiko einer Forderung; Pauschalwertberichtigung: allgemeines Kreditrisiko des Restbestands (§ 252 Abs. 1 Nr. 3 HGB als Durchbrechung der Einzelbewertung)."
+    }
+   ],
+   "sources": [
+    "Foliensatz S. 76–82",
+    "Lernzusammenfassung Abschn. B.4",
+    "Übung 4"
+   ]
+  },
+  {
+   "id": "jahresabschluss-u08",
+   "title": "Schulden: Rückstellungen, schwebende Geschäfte und Pensionen",
+   "hours": 1.5,
+   "goals": [
+    "Die Rückstellungsarten nach § 249 HGB unterscheiden und Ansatzpflichten bestimmen",
+    "Drohverlustrückstellungen handels- und steuerrechtlich einordnen",
+    "Rückstellungen nach § 253 Abs. 1 S. 2 und Abs. 2 HGB abzinsen und fortschreiben",
+    "Planvermögen und Pensionsrückstellungen nach § 246 Abs. 2 S. 2 und § 253 Abs. 1 S. 4 HGB bilanzieren"
+   ],
+   "nuggets": [
+    {
+     "title": "Verbindlichkeitsrückstellung",
+     "text": "Ungewisse, dem Grunde und/oder der Höhe nach unsichere Verbindlichkeit gegenüber Dritten – Ansatzpflicht nach § 249 Abs. 1 S. 1 HGB."
+    },
+    {
+     "title": "Aufwandsrückstellungen",
+     "text": "Nur nach § 249 Abs. 1 S. 2 Nr. 1 HGB (unterlassene Instandhaltung, binnen 3 Monaten nachgeholt) und Nr. 2 HGB (Gewährleistungen ohne rechtliche Verpflichtung); sonst Passivierungsverbot nach § 249 Abs. 2 S. 1 HGB."
+    },
+    {
+     "title": "Drohverlustrückstellung",
+     "text": "Handelsrechtlich Ansatzpflicht bei drohendem Verlust aus einem schwebenden Geschäft (§ 249 Abs. 1 S. 1 HGB, Imparitätsprinzip § 252 Abs. 1 Nr. 4 HGB); steuerlich verboten nach § 5 Abs. 4a EStG."
+    },
+    {
+     "title": "Bewertung",
+     "text": "Ansatz zum notwendigen Erfüllungsbetrag nach vernünftiger kaufmännischer Beurteilung (§ 253 Abs. 1 S. 2 HGB); Abzinsung bei Restlaufzeit über 1 Jahr mit dem 7- bzw. 10-Jahres-Durchschnittszins (§ 253 Abs. 2 S. 1 HGB)."
+    },
+    {
+     "title": "Planvermögen",
+     "text": "Zweckgebundenes, dem Zugriff der Gläubiger entzogenes Vermögen ist zum beizulegenden Zeitwert zu bewerten (§ 253 Abs. 1 S. 4 HGB) und nach § 246 Abs. 2 S. 2 HGB zwingend mit der Pensionsverpflichtung zu verrechnen."
+    }
+   ],
+   "content_md": "## Rückstellungen nach § 249 HGB\n\n**Verbindlichkeitsrückstellungen** sind ungewisse Verbindlichkeiten gegenüber Dritten, die dem Grunde und/oder der Höhe nach unsicher sind – Ansatzpflicht nach § 249 Abs. 1 S. 1 HGB. **Drohverlustrückstellungen** erfassen drohende Verluste aus schwebenden Geschäften, wenn die Erfüllungsverpflichtung den Gegenleistungsanspruch übersteigt; handelsrechtlich Ansatzpflicht (Ausfluss des Imparitätsprinzips, § 252 Abs. 1 Nr. 4 HGB), steuerlich **Verbot** nach § 5 Abs. 4a EStG. **Aufwandsrückstellungen** sind nur in den engen Grenzen des § 249 Abs. 1 S. 2 HGB zulässig: unterlassene Instandhaltung, die binnen drei Monaten nachgeholt wird (Nr. 1), und Gewährleistungen ohne rechtliche Verpflichtung (Nr. 2). Alles andere ist nach dem abschließenden Katalog des § 249 Abs. 2 S. 1 HGB verboten.\n\nSchwebende Geschäfte werden grundsätzlich **nicht** bilanziert, weil ein ausgeglichenes Verhältnis von Leistung und Gegenleistung unterstellt wird; erst der drohende Verlust führt zur Rückstellung.\n\n## Bewertung und Abzinsung\n\nAnsatz zum **notwendigen Erfüllungsbetrag** nach vernünftiger kaufmännischer Beurteilung (§ 253 Abs. 1 S. 2 HGB). Bei einer Restlaufzeit von mehr als einem Jahr ist mit dem von der Bundesbank veröffentlichten durchschnittlichen Marktzins der letzten sieben Jahre (10 Jahre bei Altersversorgungsverpflichtungen) abzuzinsen (§ 253 Abs. 2 S. 1 HGB).\n\n**Mini-Beispiel:** Schadenersatzverpflichtung, voraussichtlich in 3 Jahren fällig 500.000 €, Marktzins 3 %. Wertansatz 31.12.20X0: 500.000/1,03³ = **457.570,83 €**. Buchung: sonstige betriebliche Aufwendungen an Rückstellung 457.570,83 €. In 20X1 wird die Rückstellung um 3 % auf 471.297,95 € fortgeschrieben (Aufwand 13.727,12 €), in 20X2 auf 485.436,89 €, in 20X3 auf 500.000 €.\n\n## Pensionsrückstellungen und Planvermögen\n\nPensionsverpflichtungen werden versicherungsmathematisch (Teilwert-/Gegenwartswertverfahren) bewertet und mit dem 10-Jahres-Durchschnittszins abgezinst (§ 253 Abs. 2 S. 1 HGB). **Planvermögen** ist zweckgebunden, dem Zugriff aller übrigen Gläubiger entzogen und dient ausschließlich der Erfüllung von Altersversorgungsverpflichtungen; es ist mit dem beizulegenden Zeitwert zu bewerten (§ 253 Abs. 1 S. 4 HGB) und **zwingend** mit der Pensionsverpflichtung zu verrechnen (§ 246 Abs. 2 S. 2 HGB) – Ausnahme vom Verrechnungsverbot des § 246 Abs. 2 S. 1 HGB.\n\n## Verbindlichkeiten\n\nBewertung zum Erfüllungsbetrag. Ein **Disagio** (Auszahlungsbetrag unter Nennbetrag) darf nach § 250 Abs. 3 HGB als aktiver RAP angesetzt und linear über die Laufzeit aufgelöst werden.\n\n**Klausurfalle:** Die Dreimonatsfrist des § 249 Abs. 1 S. 2 Nr. 1 HGB gilt nur für unterlassene Instandhaltung – nicht für jede Aufwandsrückstellung. Und die Drohverlustrückstellung ist handelsrechtlich Pflicht, steuerlich verboten (§ 5 Abs. 4a EStG).",
+   "check": [
+    {
+     "q": "Rückstellung für Schadenersatz, fällig in 2 Jahren mit 200.000 €, Marktzins 4 %. Wie hoch ist der Ansatz heute?",
+     "a": "200.000/1,04² = 184.911,24 €."
+    },
+    {
+     "q": "Unter welcher Voraussetzung ist eine Aufwandsrückstellung für unterlassene Instandhaltung zulässig?",
+     "a": "Wenn die Instandhaltung in den ersten drei Monaten des folgenden Geschäftsjahres nachgeholt wird (§ 249 Abs. 1 S. 2 Nr. 1 HGB)."
+    },
+    {
+     "q": "Wie ist die Drohverlustrückstellung in Handels- und Steuerbilanz zu behandeln?",
+     "a": "Handelsbilanz: Ansatzpflicht nach § 249 Abs. 1 S. 1 HGB; Steuerbilanz: Ansatzverbot nach § 5 Abs. 4a EStG."
+    },
+    {
+     "q": "Welche Norm erzwingt die Verrechnung von Planvermögen mit der Pensionsverpflichtung?",
+     "a": "§ 246 Abs. 2 S. 2 HGB."
+    }
+   ],
+   "sources": [
+    "Foliensatz S. 83–89",
+    "Lernzusammenfassung Abschn. B.5",
+    "Übung 4"
+   ]
+  },
+  {
+   "id": "jahresabschluss-u09",
+   "title": "Rechnungsabgrenzungsposten, Disagio und Bilanzpolitik",
+   "hours": 1.25,
+   "goals": [
+    "Aktive und passive RAP nach § 250 Abs. 1 und 2 HGB von sonstigen Forderungen/Verbindlichkeiten abgrenzen",
+    "RAP-Beträge und Disagio-Buchungen über die Laufzeit berechnen",
+    "Bilanzpolitische Instrumente und Ziele unterscheiden",
+    "Die Grenzen der Bilanzpolitik durch das Stetigkeitsprinzip benennen"
+   ],
+   "nuggets": [
+    {
+     "title": "Aktiver RAP",
+     "text": "Ausgaben vor dem Abschlussstichtag, die Aufwand für eine bestimmte Zeit danach darstellen – Aktivierungspflicht nach § 250 Abs. 1 S. 1 HGB."
+    },
+    {
+     "title": "Passiver RAP",
+     "text": "Einnahmen vor dem Abschlussstichtag, die Ertrag für eine bestimmte Zeit danach darstellen – Passivierungspflicht nach § 250 Abs. 2 HGB."
+    },
+    {
+     "title": "Nur transitorisch",
+     "text": "Aktive und passive RAP nach § 250 HGB sind stets transitorische Posten (Zahlung vor Erfolg); antizipative Posten sind sonstige Forderungen oder Verbindlichkeiten."
+    },
+    {
+     "title": "Disagio",
+     "text": "Wahlrecht zum Ansatz als aktiver RAP nach § 250 Abs. 3 HGB; Auflösung durch planmäßige jährliche Abschreibung über die Laufzeit."
+    },
+    {
+     "title": "Bilanzpolitik",
+     "text": "Zielgerichtete Ausnutzung von Ansatz-, Bewertungs- und Ausweiswahlrechten sowie zulässiger Sachverhaltsgestaltung; Grenze sind die GoB, insbesondere die Stetigkeit (§§ 246 Abs. 3, 252 Abs. 1 Nr. 6 HGB)."
+    }
+   ],
+   "content_md": "## Rechnungsabgrenzungsposten (§ 250 HGB)\n\n| Posten | Sachverhalt | Rechtsquelle |\n|---|---|---|\n| aktiver RAP | Ausgabe vor dem Stichtag, Aufwand für eine bestimmte Zeit danach | § 250 Abs. 1 S. 1 HGB, Aktivierungspflicht |\n| passiver RAP | Einnahme vor dem Stichtag, Ertrag für eine bestimmte Zeit danach | § 250 Abs. 2 HGB, Passivierungspflicht |\n| Disagio | Differenz zwischen Auszahlungs- und Erfüllungsbetrag einer Verbindlichkeit | § 250 Abs. 3 HGB, Aktivierungswahlrecht |\n\nRAP nach § 250 HGB sind **immer transitorische Posten** (Zahlung vor Erfolg). Antizipative Posten (Erfolg vor Zahlung) sind dagegen sonstige Forderungen oder sonstige Verbindlichkeiten und gehören nicht zu § 250 HGB.\n\n**Mini-Beispiel Miete:** Mieter M überweist am 01.12.20X1 vorschüssig Miete für Dezember 20X1, Januar und Februar 20X2 von zusammen 5.100 €. Auf 20X2 entfallen 2/3 = **3.400 €**. Buchung 31.12.20X1: aktive RAP an Mietaufwand 3.400 € (§ 250 Abs. 1 S. 1 HGB). Beim Vermieter V: Mietertrag an passive RAP 3.400 € (§ 250 Abs. 2 HGB).\n\n## Disagio\n\n**Mini-Beispiel Klausurtraining:** Darlehen 300.000 €, Disagio 5 %, Laufzeit 3 Jahre, Zins 2 % p. a. auf den Nennbetrag, Fälligkeitsdarlehen. Disagio = 15.000 €, jährliche Abschreibung 5.000 €. Buchungen:\n\n- 01.01.20X1: Bankguthaben 285.000 € und Disagio (aktiver RAP) 15.000 € an Bankverbindlichkeiten 300.000 €\n- 31.12.20X1: Zinsaufwand 6.000 € an Bankguthaben; Zinsaufwand 5.000 € an Disagio\n- 31.12.20X2: dieselben Buchungen\n- 31.12.20X3: Zins 6.000 € und Abschreibung 5.000 €; Tilgung 300.000 € an Bankguthaben\n\n## Exkurs Bilanzpolitik\n\n**Definition:** zielgerichtete Ausnutzung von Ansatz-, Bewertungs- und Ausweiswahlrechten sowie zulässiger Sachverhaltsgestaltung zur Beeinflussung des ausgewiesenen Jahresabschlusses. **Instrumente:** *Sachverhaltsgestaltung* (reale wirtschaftliche Vorgänge, z. B. Zeitpunkt einer Investition) und *Abbildungsgestaltung* (Ausnutzung von Wahlrechten beim bestehenden Sachverhalt). **Ziele:** Ausschüttung, Steuerlast, Rating/Kreditwürdigkeit, managementabhängige Vergütung. **Grenze:** GoB, insbesondere das Stetigkeitsprinzip (§ 246 Abs. 3, § 252 Abs. 1 Nr. 6 HGB) – Wahlrechte dürfen nicht willkürlich periodeweise wechseln.\n\n**Klausurfalle:** Der aktivierte RAP aus § 250 Abs. 3 HGB (Disagio) ist ein **Wahlrecht**, die RAP aus Abs. 1 und 2 sind **Pflicht**. Und eine im Voraus erhaltene Miete führt beim Empfänger zum **passiven**, nicht zum aktiven RAP.",
+   "check": [
+    {
+     "q": "Vermieter erhält am 01.10.20X1 Miete für 6 Monate im Voraus (3.000 € gesamt). Wie ist zum 31.12.20X1 zu bilanzieren?",
+     "a": "Passiver RAP für 3 Monate = 1.500 € (Mietertrag an passive RAP), § 250 Abs. 2 HGB."
+    },
+    {
+     "q": "Darlehen 200.000 €, Disagio 4 %, Laufzeit 4 Jahre. Wie hoch ist die jährliche Abschreibung des Disagios?",
+     "a": "Disagio 8.000 €, p. a. 2.000 € (§ 250 Abs. 3 HGB)."
+    },
+    {
+     "q": "Nennen Sie die zwei Grundinstrumente der Bilanzpolitik.",
+     "a": "Sachverhaltsgestaltung und Abbildungsgestaltung."
+    },
+    {
+     "q": "Welche Norm begrenzt die willkürliche Ausübung von Wahlrechten zwischen Perioden?",
+     "a": "§ 252 Abs. 1 Nr. 6 HGB, ergänzt durch § 246 Abs. 3 HGB (Stetigkeit)."
+    }
+   ],
+   "sources": [
+    "Foliensatz S. 90–92",
+    "Lernzusammenfassung Abschn. B.6 und Exkurs Bilanzpolitik",
+    "Klausurtraining Aufgabe II.2"
+   ]
+  },
+  {
+   "id": "jahresabschluss-u10",
+   "title": "Kapitalgesellschaften: Generalnorm, Gliederung, Anhang und Lagebericht",
+   "hours": 1.5,
+   "goals": [
+    "Die Generalnorm des § 264 Abs. 2 HGB und ihre Durchbrechungsfunktion erklären",
+    "Bilanz- und GuV-Gliederung nach § 266 und § 275 HGB sowie § 268 Abs. 1 HGB anwenden",
+    "Die vier Funktionen des Anhangs benennen und erläutern",
+    "Bestandteile des Lageberichts nach § 289 HGB zuordnen"
+   ],
+   "nuggets": [
+    {
+     "title": "Generalnorm",
+     "text": "§ 264 Abs. 2 S. 1 HGB: Der Jahresabschluss hat ein den tatsächlichen Verhältnissen entsprechendes Bild der Vermögens-, Finanz- und Ertragslage zu vermitteln (true and fair view)."
+    },
+    {
+     "title": "Nachtragsangaben",
+     "text": "Vermittelt der Jahresabschluss das Bild nicht, sind zusätzliche Angaben im Anhang zu machen (§ 264 Abs. 2 S. 2 HGB)."
+    },
+    {
+     "title": "Anhang-Funktionen",
+     "text": "Vier zentrale Funktionen: Erläuterungs-, Entlastungs-, Korrektur- und Ergänzungsfunktion (§§ 284–288 HGB)."
+    },
+    {
+     "title": "GKV vs. UKV",
+     "text": "§ 275 HGB: GKV gliedert Aufwand nach Art und beginnt mit der Gesamtleistung; UKV gliedert nach Funktionsbereichen und beginnt mit den Umsatzerlösen; der Jahresüberschuss ist identisch."
+    },
+    {
+     "title": "Bilanzgewinn",
+     "text": "Bei teilweiser Ergebnisverwendung treten an die Stelle von Gewinnvortrag und Jahresüberschuss der zusammengefasste Posten Bilanzgewinn/-verlust (§ 268 Abs. 1 HGB)."
+    }
+   ],
+   "content_md": "## Generalnorm (§ 264 Abs. 2 HGB)\n\n„Der Jahresabschluss der Kapitalgesellschaft hat unter Beachtung der Grundsätze ordnungsmäßiger Buchführung ein den tatsächlichen Verhältnissen entsprechendes Bild der Vermögens-, Finanz- und Ertragslage der Kapitalgesellschaft zu vermitteln.“ (§ 264 Abs. 2 S. 1 HGB – true and fair view). Führen besondere Umstände dazu, dass dieses Bild nicht vermittelt wird, sind **zusätzliche Angaben im Anhang** zu machen (§ 264 Abs. 2 S. 2 HGB); in begründeten Ausnahmefällen ist ein Abweichen von Einzelvorschriften zulässig.\n\n## Gliederung von Bilanz und GuV\n\n**Bilanz (§ 266 HGB):** Aktiva: A. Anlagevermögen (I. immaterielle VG, II. Sachanlagen, III. Finanzanlagen), B. Umlaufvermögen (I. Vorräte, II. Forderungen und sonstige VG, III. Wertpapiere, IV. Kassenbestand/Bankguthaben), C. RAP, D. aktive latente Steuern, E. aktiver Unterschiedsbetrag aus Vermögensverrechnung. Passiva: A. Eigenkapital (I. gezeichnetes Kapital, II. Kapitalrücklage, III. Gewinnrücklagen, IV. Gewinn-/Verlustvortrag, V. Jahresüberschuss/-fehlbetrag), B. Rückstellungen, C. Verbindlichkeiten, D. RAP, E. passive latente Steuern.\n\n**Ergebnisverwendung (§ 268 Abs. 1 HGB):** Vor Ergebnisverwendung ist der Jahresüberschuss gesondert auszuweisen. Bei **teilweiser** Ergebnisverwendung tritt an die Stelle von Gewinnvortrag und Jahresüberschuss der Posten **Bilanzgewinn/-verlust**.\n\n**Mini-Beispiel:** Gewinnvortrag 20 TGE, Jahresüberschuss 120 TGE, Einstellung in Gewinnrücklagen 40 TGE. Bilanzgewinn = 20 + 120 − 40 = **100 TGE**.\n\n**GuV (§ 275 HGB):** Beim **Gesamtkostenverfahren** (GKV) ist Ausgangsgröße die Gesamtleistung (Umsatzerlöse ± Bestandsveränderungen + aktivierte Eigenleistungen), der Aufwand wird nach **Art** gegliedert. Beim **Umsatzkostenverfahren** (UKV) sind Ausgangsgröße nur die Umsatzerlöse, der Aufwand wird nach **Funktionsbereichen** gegliedert; Bestandsveränderungen werden nicht gesondert ausgewiesen.\n\n**Mini-Beispiel Möbelfabrik:** 1.000 Einheiten produziert, 700 verkauft; HK 100 €/Stück, Verkaufspreis 150 €/Stück. GKV: Umsatz 105.000 € + Bestandserhöhung 30.000 € − Aufwand 100.000 € = **35.000 €**. UKV: Umsatz 105.000 € − HK des Umsatzes 70.000 € = **35.000 €**. Der Jahresüberschuss ist identisch.\n\n## Anhang (§§ 284–288 HGB)\n\nVier Funktionen: **Erläuterungsfunktion** (Erläuterung von Bilanz- und GuV-Posten, z. B. Bilanzierungs- und Bewertungsmethoden), **Entlastungsfunktion** (Verlagerung von Angaben aus Bilanz/GuV, z. B. Haftungsverhältnisse), **Korrekturfunktion** (Korrektur eines unzutreffenden Bildes, Bezug zu § 264 Abs. 2 HGB), **Ergänzungsfunktion** (zusätzliche Informationen, z. B. Arbeitnehmerzahl, Organbezüge, Anteilsbesitz).\n\n## Lagebericht (§ 289 HGB)\n\nWirtschaftsbericht (Geschäftsverlauf und Lage einschließlich Ergebnis), Prognose-, Chancen- und Risikobericht, gegebenenfalls nichtfinanzielle Erklärung sowie übernahmerelevante Angaben für börsennotierte Aktiengesellschaften.\n\n**Klausurfalle:** GKV und UKV führen immer zum selben Jahresüberschuss – nur die Darstellung unterscheidet sich. Und die vier Anhang-Funktionen werden gern als „Nennen Sie …“-Aufgabe abgefragt.",
+   "check": [
+    {
+     "q": "Nennen Sie die vier Funktionen des Anhangs.",
+     "a": "Erläuterungs-, Entlastungs-, Korrektur- und Ergänzungsfunktion."
+    },
+    {
+     "q": "Welcher Posten ersetzt bei teilweiser Ergebnisverwendung den Jahresüberschuss in der Bilanz?",
+     "a": "Der Bilanzgewinn/-verlust (§ 268 Abs. 1 HGB)."
+    },
+    {
+     "q": "Möbelfabrik: 600 produziert, 400 verkauft, HK 50 €/Stück, Preis 80 €/Stück. Wie hoch ist der Jahresüberschuss in GKV und UKV?",
+     "a": "GKV: 400·80 + 200·50 − 600·50 = 32.000 + 10.000 − 30.000 = 12.000 €; UKV: 32.000 − 400·50 = 12.000 € – identisch."
+    },
+    {
+     "q": "Welche Angabe ist bei Anwendung des Umsatzkostenverfahrens nicht gesondert auszuweisen?",
+     "a": "Die Bestandsveränderung (§ 275 Abs. 3 HGB)."
+    }
+   ],
+   "sources": [
+    "Foliensatz S. 93–112",
+    "Lernzusammenfassung Abschn. C.1–C.4",
+    "Übung 5"
+   ]
+  },
+  {
+   "id": "jahresabschluss-u11",
+   "title": "Handels- vs. Steuerbilanz, latente Steuern und Abschlussprüfung",
+   "hours": 1.75,
+   "goals": [
+    "Das Maßgeblichkeitsprinzip und seine Durchbrechungen erklären",
+    "Latente Steuern aus Differenzen berechnen und die Ansatzregeln des § 274 HGB anwenden",
+    "Die wichtigsten HB/StB-Unterschiede mit Normen benennen",
+    "Prüfungspflicht, Prüfungsgegenstand und Bestätigungsvermerk der Jahresabschlussprüfung zuordnen"
+   ],
+   "nuggets": [
+    {
+     "title": "Maßgeblichkeit",
+     "text": "§ 5 Abs. 1 S. 1 EStG: Das Betriebsvermögen wird nach den handelsrechtlichen GoB angesetzt; Durchbrechungen durch steuerliche Vorbehalte, z. B. § 5 Abs. 4a EStG."
+    },
+    {
+     "title": "Latente Steuern",
+     "text": "Aktivum HB > StB oder Passivum HB < StB: künftige Mehrbelastung, passive latente Steuer, Pflicht (§ 274 Abs. 1 S. 1 HGB); umgekehrt: aktive latente Steuer, Wahlrecht (§ 274 Abs. 1 S. 2 HGB)."
+    },
+    {
+     "title": "Bewertung",
+     "text": "Latente Steuern werden mit dem unternehmensindividuellen Steuersatz im Zeitpunkt der Umkehrung bewertet (§ 274 Abs. 2 S. 1 HGB) und nicht abgezinst."
+    },
+    {
+     "title": "Ausschüttungssperre",
+     "text": "Für einen Aktivüberhang aus latenten Steuern besteht eine Ausschüttungssperre nach § 268 Abs. 8 S. 2 HGB; Angaben nach § 285 Nr. 28 und 29 HGB."
+    },
+    {
+     "title": "Prüfung",
+     "text": "Prüfungspflicht für mindestens mittelgroße Kapitalgesellschaften (§ 316 Abs. 1 HGB); Abschlussprüfer nach § 319 Abs. 1 HGB; Prüfungsgegenstand § 317 HGB; Bestätigungsvermerk § 322 HGB."
+    }
+   ],
+   "content_md": "## Maßgeblichkeitsprinzip (§ 5 Abs. 1 S. 1 EStG)\n\n„…ist für den Schluss des Wirtschaftsjahres das Betriebsvermögen anzusetzen, das nach den handelsrechtlichen Grundsätzen ordnungsmäßiger Buchführung auszuweisen ist.“ Die Steuerbilanz übernimmt grundsätzlich Ansatz und Bewertung der Handelsbilanz (**materielle Maßgeblichkeit**), jedoch nicht uneingeschränkt: Steuerliche Ansatz- und Bewertungsvorbehalte durchbrechen das Prinzip. Die **umgekehrte Maßgeblichkeit** wurde mit dem BilMoG (2009) abgeschafft.\n\n| Sachverhalt | Handelsbilanz | Steuerbilanz |\n|---|---|---|\n| Entwicklungskosten selbst geschaffener immaterieller VG | Wahlrecht § 248 Abs. 2 S. 1 HGB | Verbot § 5 Abs. 2 EStG |\n| Disagio | Wahlrecht § 250 Abs. 3 HGB | Aktivierungspflicht |\n| Drohverlustrückstellung | Pflicht § 249 Abs. 1 S. 1 HGB | Verbot § 5 Abs. 4a EStG |\n| Pensionsrückstellungen | versicherungsmathematisch, Marktzins | Teilwertverfahren, 6 % (§ 6a EStG) |\n\n## Latente Steuern (§ 274 HGB)\n\n**Grundidee:** Zeitliche Differenzen zwischen handels- und steuerrechtlichem Wertansatz führen zu künftigen Steuerbe- oder -entlastungen (bilanzorientiertes Temporary-Konzept).\n\n| Vergleich | Folge | Ansatz |\n|---|---|---|\n| Aktivum HB > StB (oder Passivum HB < StB) | künftige Mehrbelastung | passive latente Steuer – **Pflicht** § 274 Abs. 1 S. 1 HGB |\n| Aktivum HB < StB (oder Passivum HB > StB) | künftige Entlastung | aktive latente Steuer – **Wahlrecht** § 274 Abs. 1 S. 2 HGB |\n\nSaldierung ist möglich, aber nicht zwingend (§ 274 Abs. 1 S. 3 HGB); Bewertung mit dem unternehmensindividuellen Steuersatz (§ 274 Abs. 2 S. 1 HGB), keine Abzinsung. Ausschüttungssperre für aktive latente Steuern nach § 268 Abs. 8 S. 2 HGB.\n\n**Mini-Beispiel Software:** Aktivierte Softwareentwicklung 100 TGE (HB), in der StB sofort Aufwand; Steuersatz 25 %. Differenz 100 → **passive latente Steuer 25 TGE**. In den Folgejahren kehrt sie sich durch die HB-Abschreibung um (50 → 12,5 TGE; 0 → 0).\n\n**Mini-Beispiel Drohverlust:** Handelsrechtliche Drohverlustrückstellung 20 TGE, steuerlich verboten; Steuersatz 25 %. Passivum HB > StB → **aktive latente Steuer 5 TGE** (Wahlrecht).\n\n## Exkurs Abschlussprüfung\n\nPrüfungspflicht für mindestens mittelgroße Kapitalgesellschaften und atypische Personengesellschaften (§ 316 Abs. 1 HGB) sowie „sehr große“ Unternehmen nach § 1 PublG. Zweck: vertrauenswürdiges Urteil über die Ordnungsmäßigkeit von Abschluss und Lagebericht mit hinreichender Sicherheit; veröffentlicht als **Bestätigungsvermerk** (§ 322 HGB); in der Praxis risikoorientierter Prüfungsansatz. **Abschlussprüfer** nach § 319 Abs. 1 HGB: Wirtschaftsprüfer/Wirtschaftsprüfungsgesellschaften, bei mittelgroßen GmbH und GmbH & Co. KG auch vereidigte Buchprüfer; Ausschlussgründe nach §§ 319 Abs. 2–5, 319b HGB. **Prüfungsgegenstand § 317 HGB:** Abs. 1 Buchführung und Abschluss, Abs. 2 Lagebericht, Abs. 3 Konzernabschluss, Abs. 4 Risikofrüherkennungssystem nach § 91 Abs. 2 AktG nur bei börsennotierten Gesellschaften.\n\n**Klausurfalle:** Aktive latente Steuern sind ein **Wahlrecht**, passive eine **Pflicht**. Eine handelsrechtliche Drohverlustrückstellung führt nicht zu passiven, sondern zu **aktiven** latenten Steuern.",
+   "check": [
+    {
+     "q": "Buchwert HB 80.000 €, StB 50.000 €, Steuersatz 30 %. Welche latenten Steuern und in welcher Höhe?",
+     "a": "Aktivum HB > StB → passive latente Steuer 30 % von 30.000 € = 9.000 € (Pflicht, § 274 Abs. 1 S. 1 HGB)."
+    },
+    {
+     "q": "Welche Norm verankert das Maßgeblichkeitsprinzip, und welches Beispiel durchbricht es?",
+     "a": "§ 5 Abs. 1 S. 1 EStG; z. B. § 5 Abs. 4a EStG (Verbot der Drohverlustrückstellung) oder § 5 Abs. 2 EStG (Aktivierungsverbot)."
+    },
+    {
+     "q": "Wer ist prüfungspflichtig nach § 316 Abs. 1 HGB?",
+     "a": "Mindestens mittelgroße Kapitalgesellschaften und diesen gleichgestellte atypische Personengesellschaften."
+    },
+    {
+     "q": "Welche Aussage prüft der Abschlussprüfer nach § 317 Abs. 2 HGB?",
+     "a": "Ob der Lagebericht mit dem Abschluss im Einklang steht und die Lage sowie Chancen und Risiken zutreffend darstellt."
+    }
+   ],
+   "sources": [
+    "Foliensatz S. 118–136",
+    "Lernzusammenfassung Abschn. D und Exkurs Jahresabschlussprüfung",
+    "Übung 6"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2781 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Lernarena API",
+  "version": "1.0.0",
+  "description": "HTTP-API der Lernarena (Web-App + native Swift-App). Basis: http://100.69.66.54:8770 (Tailnet) bzw. http://127.0.0.1:8770. Bei Accept-Encoding: gzip werden Antworten komprimiert; GET-Antworten mit ETag unterstützen If-None-Match (304)."
+ },
+ "servers": [
+  {
+   "url": "http://100.69.66.54:8770",
+   "description": "Tailnet"
+  },
+  {
+   "url": "http://127.0.0.1:8770",
+   "description": "Lokal"
+  }
+ ],
+ "paths": {
+  "/api/v1/health": {
+   "get": {
+    "summary": "Health & Zähler",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          },
+          "service": {
+           "type": "string"
+          },
+          "api": {
+           "type": "string"
+          },
+          "time": {
+           "type": "string"
+          },
+          "uptime_s": {
+           "type": "integer"
+          },
+          "ai": {
+           "type": "object"
+          },
+          "counts": {
+           "$ref": "#/components/schemas/Counts"
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/meta": {
+   "get": {
+    "summary": "App-Metadaten",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Meta"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/catalog": {
+   "get": {
+    "summary": "Kompletter Inhalt",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "apiVersion": {
+           "type": "string"
+          },
+          "subjects": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/Subject"
+           }
+          },
+          "plan": {
+           "type": "object"
+          },
+          "slides": {
+           "type": "object"
+          },
+          "visuals": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/Visual"
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/subjects": {
+   "get": {
+    "summary": "Fächerliste",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "subjects": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/SubjectSummary"
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/subjects/{subjectId}": {
+   "get": {
+    "summary": "Fach komplett",
+    "parameters": [
+     {
+      "name": "subjectId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "subject": {
+           "$ref": "#/components/schemas/Subject"
+          },
+          "summary": {
+           "$ref": "#/components/schemas/SubjectSummary"
+          }
+         }
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "const": false
+          },
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/units/{unitId}": {
+   "get": {
+    "summary": "Einheit inkl. md, nuggets, qs, cards, Glossar, Visuals",
+    "parameters": [
+     {
+      "name": "unitId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "subject": {
+           "$ref": "#/components/schemas/SubjectSummary"
+          },
+          "unit": {
+           "$ref": "#/components/schemas/Unit"
+          },
+          "glossary": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/GlossaryEntry"
+           }
+          },
+          "visuals": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/Visual"
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "const": false
+          },
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/questions": {
+   "get": {
+    "summary": "Fragenbank",
+    "parameters": [
+     {
+      "name": "subject",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "unit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "difficulty",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "src",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "total": {
+           "type": "integer"
+          },
+          "offset": {
+           "type": "integer"
+          },
+          "questions": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/Question"
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/cards": {
+   "get": {
+    "summary": "Karteikarten",
+    "parameters": [
+     {
+      "name": "subject",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "unit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "total": {
+           "type": "integer"
+          },
+          "cards": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/Card"
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/clozes": {
+   "get": {
+    "summary": "Lückentexte",
+    "parameters": [
+     {
+      "name": "subject",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "total": {
+           "type": "integer"
+          },
+          "clozes": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/Cloze"
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/glossary": {
+   "get": {
+    "summary": "Glossar",
+    "parameters": [
+     {
+      "name": "subject",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "total": {
+           "type": "integer"
+          },
+          "entries": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/GlossaryEntry"
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/plan": {
+   "get": {
+    "summary": "Lernplan",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "plan": {
+           "type": "object"
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/slides": {
+   "get": {
+    "summary": "Foliensätze",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "decks": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/Deck"
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/slides/search": {
+   "get": {
+    "summary": "Volltextsuche Folien",
+    "parameters": [
+     {
+      "name": "q",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "q": {
+           "type": "string"
+          },
+          "hits": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/SlideHit"
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/slides/{deckId}": {
+   "get": {
+    "summary": "Deck + Seitentexte",
+    "parameters": [
+     {
+      "name": "deckId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "deck": {
+           "$ref": "#/components/schemas/Deck"
+          },
+          "pages": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/SlidePage"
+           }
+          },
+          "imageBase": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "const": false
+          },
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/slides/{deckId}/pages/{page}/text": {
+   "get": {
+    "summary": "Folientext einer Seite",
+    "parameters": [
+     {
+      "name": "deckId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "page",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "text": {
+           "type": "string"
+          },
+          "page": {
+           "type": "integer"
+          },
+          "deck": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/slides/{deckId}/pages/{page}/image": {
+   "get": {
+    "summary": "Folie als JPEG",
+    "parameters": [
+     {
+      "name": "deckId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "page",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "dpi",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "JPEG",
+      "content": {
+       "image/jpeg": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "const": false
+          },
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/visuals": {
+   "get": {
+    "summary": "Visuals (Metadaten)",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "visuals": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/Visual"
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/visuals/{visualId}": {
+   "get": {
+    "summary": "Ein Visual",
+    "parameters": [
+     {
+      "name": "visualId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "visual": {
+           "$ref": "#/components/schemas/Visual"
+          }
+         }
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "const": false
+          },
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/render/unit/{unitId}": {
+   "get": {
+    "summary": "Einheit als fertiges HTML (WKWebView)",
+    "parameters": [
+     {
+      "name": "unitId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "theme",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "fontSize",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "HTML-Dokument",
+      "content": {
+       "text/html": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "const": false
+          },
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/render/visual/{visualId}": {
+   "get": {
+    "summary": "Visual-Widget als fertiges HTML (WKWebView)",
+    "parameters": [
+     {
+      "name": "visualId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "theme",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "fontSize",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "HTML-Dokument",
+      "content": {
+       "text/html": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "const": false
+          },
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/render/conceptmap/{unitId}": {
+   "get": {
+    "summary": "Konzeptkarte als fertiges HTML (WKWebView)",
+    "parameters": [
+     {
+      "name": "unitId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "theme",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "fontSize",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "HTML-Dokument",
+      "content": {
+       "text/html": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "const": false
+          },
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/state": {
+   "get": {
+    "summary": "Lernstand",
+    "responses": {
+     "200": {
+      "description": "OK (ETag im Header)",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/StateEnvelope"
+        }
+       }
+      }
+     },
+     "304": {
+      "description": "Not Modified"
+     }
+    }
+   },
+   "put": {
+    "summary": "Lernstand speichern",
+    "parameters": [
+     {
+      "name": "If-Match",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/StateWrite"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/StateWriteResult"
+        }
+       }
+      }
+     },
+     "412": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "type": "object",
+           "properties": {
+            "ok": {
+             "const": false
+            },
+            "error": {
+             "type": "object",
+             "properties": {
+              "code": {
+               "type": "string"
+              },
+              "message": {
+               "type": "string"
+              }
+             }
+            }
+           }
+          },
+          {
+           "type": "object",
+           "properties": {
+            "updated": {
+             "type": "string"
+            },
+            "etag": {
+             "type": "string"
+            },
+            "state": {
+             "type": "object"
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "summary": "Alias für PUT",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/StateWrite"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/StateWriteResult"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/ai/status": {
+   "get": {
+    "summary": "AI-Status",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          },
+          "model": {
+           "type": "string"
+          },
+          "genModel": {
+           "type": "string"
+          },
+          "tasks": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/ai/chat": {
+   "post": {
+    "summary": "Freier Tutor-Chat",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "messages": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "role": {
+             "type": "string"
+            },
+            "content": {
+             "type": "string"
+            }
+           }
+          }
+         },
+         "unit_id": {
+          "type": "string"
+         },
+         "subject_id": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": true
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "const": true
+          },
+          "text": {
+           "type": "string"
+          }
+         },
+         "additionalProperties": true
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "const": false
+          },
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "502": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "const": false
+          },
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "const": false
+          },
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/ai/hint": {
+   "post": {
+    "summary": "Denkanstoß",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "unit_id": {
+          "type": "string"
+         },
+         "q": {
+          "type": "string"
+         },
+         "a": {
+          "type": "string"
+         },
+         "user_answer": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": true
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "const": true
+          },
+          "text": {
+           "type": "string"
+          }
+         },
+         "additionalProperties": true
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "const": false
+          },
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "502": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "const": false
+          },
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "const": false
+          },
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/ai/grade": {
+   "post": {
+    "summary": "Antwort bewerten",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "unit_id": {
+          "type": "string"
+         },
+         "q": {
+          "type": "string"
+         },
+         "a": {
+          "type": "string"
+         },
+         "user_answer": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": true
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "const": true
+          },
+          "verdict": {
+           "type": "string",
+           "enum": [
+            "correct",
+            "partial",
+            "wrong"
+           ]
+          },
+          "score": {
+           "type": "number"
+          },
+          "feedback": {
+           "type": "string"
+          }
+         },
+         "additionalProperties": true
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "const": false
+          },
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "502": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "const": false
+          },
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "const": false
+          },
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/ai/explain": {
+   "post": {
+    "summary": "Thema erklären",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "unit_id": {
+          "type": "string"
+         },
+         "topic": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": true
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "const": true
+          },
+          "text": {
+           "type": "string"
+          }
+         },
+         "additionalProperties": true
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "const": false
+          },
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "502": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "const": false
+          },
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "const": false
+          },
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/ai/feynman": {
+   "post": {
+    "summary": "Feynman-Bewertung",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "unit_id": {
+          "type": "string"
+         },
+         "text": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": true
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "const": true
+          },
+          "score": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "feedback": {
+           "type": "string"
+          },
+          "missing": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           }
+          }
+         },
+         "additionalProperties": true
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "const": false
+          },
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "502": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "const": false
+          },
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "const": false
+          },
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/ai/slide": {
+   "post": {
+    "summary": "Folie erklären",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "string"
+         },
+         "page": {
+          "type": "integer"
+         },
+         "question": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": true
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "const": true
+          },
+          "text": {
+           "type": "string"
+          }
+         },
+         "additionalProperties": true
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "const": false
+          },
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "502": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "const": false
+          },
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "const": false
+          },
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/ai/generate": {
+   "post": {
+    "summary": "Neue Aufgabe",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "unit_id": {
+          "type": "string"
+         },
+         "difficulty": {
+          "type": "string"
+         },
+         "nonce": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": true
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "const": true
+          },
+          "q": {
+           "type": "string"
+          },
+          "a": {
+           "type": "string"
+          },
+          "difficulty": {
+           "type": "string"
+          }
+         },
+         "additionalProperties": true
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "const": false
+          },
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "502": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "const": false
+          },
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "const": false
+          },
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/ai/mockgen": {
+   "post": {
+    "summary": "Probeklausur generieren",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "subject": {
+          "type": "string"
+         },
+         "n": {
+          "type": "integer"
+         },
+         "nonce": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": true
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "const": true
+          },
+          "items": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "u": {
+              "type": "integer"
+             },
+             "d": {
+              "type": "string"
+             },
+             "p": {
+              "type": "number"
+             },
+             "q": {
+              "type": "string"
+             },
+             "a": {
+              "type": "string"
+             }
+            }
+           }
+          },
+          "subject": {
+           "type": "string"
+          }
+         },
+         "additionalProperties": true
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "const": false
+          },
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "502": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "const": false
+          },
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "const": false
+          },
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "Counts": {
+    "type": "object",
+    "properties": {
+     "subjects": {
+      "type": "integer"
+     },
+     "units": {
+      "type": "integer"
+     },
+     "questions": {
+      "type": "integer"
+     },
+     "cards": {
+      "type": "integer"
+     },
+     "clozes": {
+      "type": "integer"
+     },
+     "glossary": {
+      "type": "integer"
+     },
+     "decks": {
+      "type": "integer"
+     },
+     "visuals": {
+      "type": "integer"
+     }
+    },
+    "additionalProperties": true
+   },
+   "SubjectSummary": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "short": {
+      "type": "string"
+     },
+     "color": {
+      "type": "string"
+     },
+     "exam_date": {
+      "type": "string"
+     },
+     "exam": {
+      "type": "object"
+     },
+     "unitCount": {
+      "type": "integer"
+     },
+     "questionCount": {
+      "type": "integer"
+     },
+     "cardCount": {
+      "type": "integer"
+     },
+     "clozeCount": {
+      "type": "integer"
+     },
+     "glossaryCount": {
+      "type": "integer"
+     },
+     "hours": {
+      "type": "number"
+     }
+    },
+    "additionalProperties": true
+   },
+   "Question": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "d": {
+      "type": "string",
+      "enum": [
+       "leicht",
+       "mittel",
+       "schwer"
+      ]
+     },
+     "q": {
+      "type": "string"
+     },
+     "a": {
+      "type": "string"
+     },
+     "src": {
+      "type": "string"
+     },
+     "unit": {
+      "type": "string"
+     },
+     "sub": {
+      "type": "string"
+     },
+     "unitTitle": {
+      "type": "string"
+     }
+    },
+    "additionalProperties": true
+   },
+   "Card": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "f": {
+      "type": "string"
+     },
+     "b": {
+      "type": "string"
+     },
+     "unit": {
+      "type": "string"
+     },
+     "sub": {
+      "type": "string"
+     },
+     "unitTitle": {
+      "type": "string"
+     }
+    },
+    "additionalProperties": true
+   },
+   "Cloze": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "q": {
+      "type": "string"
+     },
+     "a": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "sub": {
+      "type": "string"
+     }
+    },
+    "additionalProperties": true
+   },
+   "GlossaryEntry": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "t": {
+      "type": "string"
+     },
+     "d": {
+      "type": "string"
+     },
+     "u": {
+      "type": "string"
+     },
+     "sub": {
+      "type": "string"
+     }
+    },
+    "additionalProperties": true
+   },
+   "Unit": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "index": {
+      "type": "integer"
+     },
+     "title": {
+      "type": "string"
+     },
+     "hours": {
+      "type": "number"
+     },
+     "goals": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "nuggets": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "md": {
+      "type": "string"
+     },
+     "risks": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "cards": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Card"
+      }
+     },
+     "qs": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Question"
+      }
+     },
+     "slides": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "additionalProperties": true
+   },
+   "Subject": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "short": {
+      "type": "string"
+     },
+     "color": {
+      "type": "string"
+     },
+     "exam_date": {
+      "type": "string"
+     },
+     "exam": {
+      "type": "object"
+     },
+     "overview": {
+      "type": "string"
+     },
+     "risks": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "units": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Unit"
+      }
+     },
+     "glossary": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/GlossaryEntry"
+      }
+     },
+     "clozes": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Cloze"
+      }
+     }
+    },
+    "additionalProperties": true
+   },
+   "Deck": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "subject": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "kind": {
+      "type": "string"
+     },
+     "pages": {
+      "type": "integer"
+     },
+     "path": {
+      "type": "string"
+     },
+     "textpages": {
+      "type": "integer"
+     }
+    },
+    "additionalProperties": true
+   },
+   "SlidePage": {
+    "type": "object",
+    "properties": {
+     "page": {
+      "type": "integer"
+     },
+     "text": {
+      "type": "string"
+     }
+    },
+    "additionalProperties": true
+   },
+   "SlideHit": {
+    "type": "object",
+    "properties": {
+     "deck": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "sub": {
+      "type": "string"
+     },
+     "kind": {
+      "type": "string"
+     },
+     "page": {
+      "type": "integer"
+     },
+     "snippet": {
+      "type": "string"
+     }
+    },
+    "additionalProperties": true
+   },
+   "Visual": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "sub": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "blurb": {
+      "type": "string"
+     },
+     "match": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "tex": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "units": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "renderHtml": {
+      "type": "string"
+     }
+    },
+    "additionalProperties": true
+   },
+   "Meta": {
+    "type": "object",
+    "properties": {
+     "apiVersion": {
+      "type": "string"
+     },
+     "app": {
+      "type": "string"
+     },
+     "serverTime": {
+      "type": "string"
+     },
+     "generated": {
+      "type": "string"
+     },
+     "counts": {
+      "$ref": "#/components/schemas/Counts"
+     },
+     "subjects": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/SubjectSummary"
+      }
+     },
+     "plan": {
+      "type": "object"
+     },
+     "decks": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Deck"
+      }
+     },
+     "visuals": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Visual"
+      }
+     },
+     "ai": {
+      "type": "object"
+     },
+     "assets": {
+      "type": "object"
+     },
+     "endpoints": {
+      "type": "object"
+     }
+    },
+    "additionalProperties": true
+   },
+   "StateEnvelope": {
+    "type": "object",
+    "required": [
+     "updated",
+     "state"
+    ],
+    "properties": {
+     "updated": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "state": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "additionalProperties": true
+     }
+    }
+   },
+   "StateWrite": {
+    "type": "object",
+    "required": [
+     "state"
+    ],
+    "properties": {
+     "state": {
+      "type": "object",
+      "additionalProperties": true
+     },
+     "base_updated": {
+      "type": "string"
+     }
+    }
+   },
+   "StateWriteResult": {
+    "type": "object",
+    "properties": {
+     "ok": {
+      "const": true
+     },
+     "updated": {
+      "type": "string"
+     },
+     "etag": {
+      "type": "string"
+     },
+     "bytes": {
+      "type": "integer"
+     }
+    },
+    "additionalProperties": true
+   },
+   "Error": {
+    "type": "object",
+    "properties": {
+     "ok": {
+      "const": false
+     },
+     "error": {
+      "type": "object",
+      "properties": {
+       "code": {
+        "type": "string"
+       },
+       "message": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

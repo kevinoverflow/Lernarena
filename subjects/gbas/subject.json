@@ -1,0 +1,599 @@
+{
+ "id": "gbas",
+ "name": "Grundlagen Betrieblicher Anwendungssysteme (GBAS/GBAWS)",
+ "short_name": "GBAS",
+ "exam_date": "2027-03-01",
+ "exam": {
+  "time": "",
+  "duration_min": null,
+  "points": null,
+  "format": "Nicht dokumentiert. Die Unterlagen bestehen aus Fallstudien mit Klickanleitungen zu SAP S/4HANA (Global Bike: FI-AP, CO-CCA, PP, MM, SD), Einführungsfolien zu FI/CO/MM/PP/SD sowie Gastvortrag und Infor-LN-Klickanleitung.",
+  "aids": "",
+  "notes": "In den Unterlagen sind weder Uhrzeit noch Dauer, Punktzahl oder Hilfsmittel belegt. Klausurtermin Mo 01.03.2027. Prüfungsrelevant ist vor allem das Zusammenspiel der Module: welche Organisationseinheit, welches Stammdatenobjekt, welcher Belegschritt und welche automatische Buchung."
+ },
+ "workload_h": 12.0,
+ "priority": 5,
+ "overview": "GBAS zeigt, wie ein ERP-System (SAP S/4HANA am Modellunternehmen Global Bike) Geschäftsprozesse abbildet: Organisationseinheiten (Mandant, Buchungskreis, Werk, Lagerort, Verkaufsorganisation, Kostenrechnungskreis), Stammdaten (Material, Kunde/Debitor, Lieferant/Kreditor, Sachkonten, Kostenstellen) und Belegprinzip. Inhaltlich laufen die fünf großen Ketten FI (Kreditoren-/Debitorenbuchhaltung), CO (Kostenstellenrechnung mit Umlage und Tarif), MM (Procure-to-Pay), SD (Kundenauftrag bis Zahlungseingang) und PP (MRP, Fertigungsauftrag, Abrechnung) jeweils vom Stammdatum über den Beleg bis zur automatischen Buchung. Klausurtaktisch zählt, Belegflüsse lückenlos und in der richtigen Reihenfolge zu erzählen und die Buchungen (Soll/Haben, Kostenträger, Abstimmkonto) sowie einfache Rechnungen (Umlage, Tarif, Rabatt, Nettobedarf) sicher anzuwenden; reines Aufzählen von Menüpunkten reicht nicht.",
+ "top_risks": [
+  "Organisationseinheiten verwechseln: Buchungskreis ist die kleinste Einheit mit vollständiger Buchhaltung, der Kostenrechnungskreis umfasst einen oder mehrere Buchungskreise mit demselben operationalen Kontenplan.",
+  "Abstimmkonten dürfen nicht direkt bebucht werden; Debitor/Kreditor bucht immer automatisch über das Abstimmkonto ins Hauptbuch.",
+  "Aufwandskonten verlangen im CO ein Kontierungsobjekt (Kostenstelle) – sonst bricht die Kreditorenrechnung mit einer Fehlermeldung ab.",
+  "Bei der Umlage den Empfänger Kreis nicht vergessen: die Kantine wird zu 20 % auf sich selbst umgelegt, deshalb werden von 150.000 nicht 150.000, sondern nur 120.000 weitergereicht.",
+  "Wareneingang, Rechnungsprüfung und Zahlung sind drei getrennte Belege: die Rechnung bucht Aufwand an Kreditor, erst die Zahlung bucht Kreditor an Bank.",
+  "MRP-Ergebnis ist ein Planauftrag – erst die Umwandlung macht daraus einen Fertigungsauftrag (intern) oder eine Bestellung (extern)."
+ ],
+ "units": [
+  {
+   "id": "gbas-u01",
+   "title": "ERP-Landschaft: S/4HANA, Cloud-Modelle, BPMN und Infor LN",
+   "hours": 1.0,
+   "goals": [
+    "Aufbau von SAP S/4HANA mit Fiori Launchpad, Rollen und Apps beschreiben",
+    "Cloud-Modelle (On-Premise, Single Tenant, Multi Tenant, IaaS/PaaS/SaaS) unterscheiden",
+    "Ein BPMN-Modell mit Ereignissen, Aktivitäten, Gateways, Verbindungen und Pool lesen",
+    "Den Serviceprozess in Infor LN in seinen neun Prozessschritten skizzieren"
+   ],
+   "nuggets": [
+    {
+     "title": "Modellunternehmen",
+     "text": "Global Bike besteht aus Global Bike Inc. (Buchungskreis US00, Werk Dallas) und Global Bike Germany GmbH (Buchungskreis DE00, Werk Heidelberg); mehrere Studierende arbeiten mit ihrer eigenen Nummer ###."
+    },
+    {
+     "title": "Fiori",
+     "text": "Bedienung über das SAP Fiori Launchpad: Rollen bestimmen die sichtbaren Apps (z. B. Kreditorenbuchhalter sieht \"Lieferantenrechnung anlegen\")."
+    },
+    {
+     "title": "Cloud",
+     "text": "Cloud stellt Speicherplatz, Rechenleistung und ausführbare Software im entfernten Rechenzentrum bereit; Multi-Tenant-Cloud (SaaS) teilt die Basisinstallation, On-Premise bleibt beim Kunden."
+    },
+    {
+     "title": "BPMN",
+     "text": "BPMN ist eine standardisierte grafische Notation aus Ereignissen, Aktivitäten, Gateways und Verbindungen (Sequenz- und Nachrichtenfluss), ein Pool fasst einen Prozessbeteiligten zusammen."
+    },
+    {
+     "title": "Infor LN Serviceprozess",
+     "text": "Neun Schritte: Problemmeldung, Auswertung, Überführen in Service-Auftrag, Einsatzmittelplanung, Planung Außendienstmitarbeiter, Anreise/Ausführen, Erfassen Material und Stunden, Besuchsbericht, Prüfung – optional Rechnungsstellung."
+    }
+   ],
+   "content_md": "## Das System und das Modellunternehmen\n\nGBAS arbeitet mit **SAP S/4HANA** in einem Schulungssystem, das über das **SAP Fiori Launchpad** bedient wird. Nicht Menüpfade, sondern **Rollen und Apps** strukturieren die Arbeit: Der Kreditorenbuchhalter startet \"Lieferantenrechnung anlegen\", die Buchhaltungsleitung \"Sachkontenstammdaten verwalten\", der Fertigungsleiter \"Planprimärbedarfe pflegen\". Jede Rolle sieht nur die Apps ihrer Berechtigung. Modellunternehmen ist **Global Bike**, bestehend aus **Global Bike Inc.** (Buchungskreis US00, Werk Dallas DL00) und **Global Bike Germany GmbH** (Buchungskreis DE00, Werk Heidelberg). Alle Konten, Materialien und Belege tragen zusätzlich die individuelle dreistellige Nummer (###) der bearbeitenden Person.\n\n## Cloud-Modelle\n\nDer Gastvortrag von Infor ordnet ERP-Betriebsformen ein: Die **Cloud** stellt Speicherplatz, Rechenleistung und ausführbare Software in einem räumlich entfernten Rechenzentrum zur Verfügung; der Server ist für Nutzer nicht sichtbar. Verglichen werden **On-Premise/Hosting** (eigene Hardware, eigenes Tuning, eigene Updates, Lizenzgebühr), **Single Tenant** (Basisinstallation individuell) und **Multi Tenant** (gemeinsame Basisinstallation, individuelle Ausprägung, Subscription Fee). Die Service-Modelle **IaaS**, **PaaS** und **SaaS** werden im Bild der Pizza erklärt: Esstisch, Getränke, Ofen und Pizzateig liegen jeweils beim Kunden oder beim Dienstleister. Infor ist Anbieter branchenspezifischer Cloud-Suiten mit den Produkten **Infor LN** (Fertigung, Aerospace/Defence), **Infor M3**, **Infor Birst** (BI) und **Infor EPM**.\n\n## Prozessmodellierung mit BPMN\n\n**BPMN** (Business Process Model and Notation) ist eine standardisierte grafische Notation für Geschäftsprozesse mit vier Elementgruppen: **Ereignisse** (Start, Zwischen, Ende), **Aktivitäten** (Aufgaben, Subprozesse), **Gateways** (Entscheidungspunkte, z. B. erfolgreicher QR-Scan ja/nein) und **Verbindungen** (Sequenzfluss, Nachrichtenfluss). Ein **Pool** trennt Verantwortungsbereiche. Best Practices sind Klarheit und Einfachheit (klare Sprache, keine Überkomplizierung), Konsistenz (gleiche Symbole und Struktur), Wiederverwendbarkeit (Module, Vorlagen) sowie der Umgang mit Komplexität durch Hierarchien und Zerlegung in Teilprozesse.\n\n## Infor LN: Serviceprozess\n\nDie LN-Klickanleitung beschreibt einen Servicefall in neun Schritten: 1. **Problemmeldung** anlegen, 2. Problemmeldung **auswerten**, 3. in einen **Service-Auftrag** überführen, 4. **Einsatzmittelplanung**, 5. **Außendienstmitarbeiter** planen (abhängen vom Service-Gebiet), 6. Anreise und **Ausführen** des Auftrags (mit oder ohne Mobile Service App), 7. **Material und Stunden** erfassen, 8. **Besuchsbericht** erstellen, 9. Auftrag im System **prüfen**; optional folgt die Rechnungsstellung aus den fakturierbaren Positionen.\n\n## Klausurfalle\n\nCloud-Modelle nicht mit den ERP-Modulen verwechseln: SaaS sagt nichts über FI, CO oder MM aus. Bei BPMN wird häufig das **Gateway** vergessen, obwohl der Fall (erfolgreicher Scan / nicht erfolgreicher Scan) genau danach verlangt. Und im LN-Prozess ist die **Problemmeldung** noch kein Service-Auftrag – Schritt 2 wertet aus, Schritt 3 überführt erst.",
+   "check": [
+    {
+     "q": "Welche vier Elementgruppen enthält ein BPMN-Diagramm?",
+     "a": "Ereignisse, Aktivitäten, Gateways, Verbindungen (Sequenz- und Nachrichtenfluss)."
+    },
+    {
+     "q": "Worin unterscheiden sich Single-Tenant- und Multi-Tenant-Cloud?",
+     "a": "Single Tenant: Basisinstallation individuell; Multi Tenant: Basisinstallation gemeinsam genutzt, Ausprägung individuell, Abrechnung als Subscription (SaaS)."
+    },
+    {
+     "q": "Nennen Sie die ersten drei Schritte des LN-Serviceprozesses.",
+     "a": "Problemmeldung anlegen, Problemmeldung auswerten, in Service-Auftrag überführen."
+    },
+    {
+     "q": "Welche zwei Buchungskreise hat Global Bike?",
+     "a": "US00 (Global Bike Inc., Werk Dallas) und DE00 (Global Bike Germany GmbH, Werk Heidelberg)."
+    }
+   ],
+   "sources": [
+    "Gastvortrag_GBAWS_2025_07.pdf, Abschnitte \"Cloud\", \"Prozessmodellierung (BPMN)\", \"Wer ist Infor?\"",
+    "Klickanleitung_LN_Serviceprozess_040725_SoSe25.pdf S. 2 (Inhaltsverzeichnis), S. 9–11",
+    "Intro_S4HANA_Using_Global_Bike_Case_Study_FI-AP_de_v4.3.pdf S. 2"
+   ]
+  },
+  {
+   "id": "gbas-u02",
+   "title": "Organisationseinheiten, Stammdaten und Belegprinzip in S/4HANA",
+   "hours": 1.25,
+   "goals": [
+    "Mandant, Buchungskreis, Werk, Lagerort, Kostenrechnungskreis und Vertriebseinheiten abgrenzen",
+    "Die drei Stammdatenarten Kunde, Lieferant und Material mit ihren Datenbereichen erklären",
+    "Das SAP-Belegprinzip und seine Kontrollfunktion begründen",
+    "Die Global-Bike-Struktur den Modulen FI, CO, MM, PP und SD zuordnen"
+   ],
+   "nuggets": [
+    {
+     "title": "Mandant",
+     "text": "Betriebswirtschaftlich größte organisatorische Einheit in einem SAP-System."
+    },
+    {
+     "title": "Buchungskreis",
+     "text": "Kleinste Einheit, für die eine vollständige, in sich abgeschlossene Buchhaltung (Bilanz, GuV) abgebildet werden kann – bei Global Bike US00 und DE00."
+    },
+    {
+     "title": "Lagerort",
+     "text": "Organisatorische Einheit, die Bestände innerhalb eines Werkes unterscheidet (RM00 Rohstoff, SF00 Halbfabrikate, FG00 Fertigerzeugnisse, TG00 Trading Goods)."
+    },
+    {
+     "title": "Kostenrechnungskreis",
+     "text": "Einheit für eine vollständige, geschlossene Kostenrechnung; kann mehrere Buchungskreise umfassen, die alle denselben operationalen Kontenplan nutzen müssen (NA00, EU00)."
+    },
+    {
+     "title": "Belegprinzip",
+     "text": "Jeder FI-wirksame Geschäftsvorfall erzeugt einen eindeutig nummerierten elektronischen Beleg; gespeicherte Finanzbelege sind nicht löschbar und nur begrenzt änderbar."
+    },
+    {
+     "title": "Stammdatensichten",
+     "text": "Materialstammdaten liegen in Sichten (Einkauf, Disposition, Bestand, Lagerverwaltung, Buchhaltung, Kalkulation); Kundenstamm hat allgemeine, buchungskreis- und vertriebsbereichsspezifische Daten."
+    }
+   ],
+   "content_md": "## Organisationseinheiten\n\nEin SAP-System ordnet jeden Geschäftsvorfall einer Organisationseinheit zu. **Mandant** ist die größte Einheit (Global Bike). Der **Buchungskreis** ist die kleinste Einheit, für die eine vollständige Buchhaltung mit Bilanz und GuV abbildbar ist; Global Bike hat **US00** und **DE00**. Das **Werk** ist eine Betriebsstätte oder ein Tätigkeitsbereich für Produktion, Distribution, Beschaffung und/oder Instandhaltung (Dallas **DL00**, Heidelberg); der **Lagerort** unterscheidet Bestände innerhalb eines Werkes (**RM00** Rohstoff, **SF00** Halbfabrikate, **FG00** Fertigerzeugnisse, **TG00** Trading Goods).\n\nFür das Rechnungswesen kommt der **Kontenplan** hinzu: Bei Global Bike gilt der globale Kontenplan **GL00**, der von allen Buchungskreisen verwendet wird. Der **Kostenrechnungskreis** ist die Einheit, für die eine vollständige, in sich geschlossene Kostenrechnung durchgeführt wird; er kann einen oder mehrere Buchungskreise umfassen, die dann alle denselben operationalen Kontenplan nutzen müssen (Global Bike: **NA00** Nordamerika, **EU00** Europa). Der **Ergebnisbereich** ist Auswertungsebene der Ergebnis- und Marktsegmentrechnung; der **Geschäftsbereich BI00** (Fahrräder) kann selbst Ergebnisbereich sein. Der **Kreditkontrollbereich** überwacht Kreditlinien der Kunden und kann buchungskreisübergreifend definiert sein (bei Global Bike global **GL00**).\n\nIm Vertrieb kommen **Verkaufsorganisation** (z. B. UW00 US West, UE00 US Ost, DN00, DS00), **Vertriebsweg** (WH Großhandel, IN Internet) und **Sparte** (BI Fahrräder) hinzu; der **Vertriebsbereich** ist deren Kombination und definiert Konditionen. Das **Auslieferungswerk** liefert zum Kunden, dazu treten Versandstelle, Ladestelle, Verkaufsbüro, Verkaufsgruppe und Verkaufsperson. In PP ist der **Arbeitsplatz** Stammdatum: er hat eine Kapazität und wird über Verrechnungssätze bewertet, die aus Kostenstellen und Leistungsarten stammen.\n\n## Stammdaten\n\n**Kundenstamm**: drei Bereiche – allgemeine Daten (Name, Adresse, Kommunikation, gelten konzernweit), buchungskreisspezifische Daten (Abstimmkonto, Zahlungsbedingungen, Bank, Sortierschlüssel) und vertriebsbereichsspezifische Daten (Verkaufsbüro, Währung, Kontierungsgruppe). Jeder Kunde muss einen Kundenstamm haben; in S/4HANA ist er ein Geschäftspartner mit Rollen **FLCU00 (Debitor)** und **FLCU01 (Kunde)**.\n\n**Lieferantenstamm**: ebenfalls Geschäftspartner, Rollen **FLVN00 (Kreditor)** und **FLVN01 (Lieferant)**, gegliedert in allgemeine, buchungskreisspezifische (Abstimmkonto, Zahlungsbedingungen) und einkaufsorganisationsspezifische Daten (Währung, Incoterms, Ansprechpartner).\n\n**Materialstamm** ist die zentrale Quelle materialspezifischer Daten für Vertrieb, Materialwirtschaft, Produktion, Instandhaltung, Rechnungswesen und QM. Die Daten liegen in funktionalen **Sichten**: Grunddaten, Einkauf, Disposition, Bestand im Werk/Lagerort, Prognose, Lagerverwaltung, QM, Buchhaltung, Kalkulation. Dazu kommen Lieferant-Einkaufsinfosatz, Konditionsstammsatz und Nachrichtenstammsatz.\n\n## Belegprinzip\n\nBei jedem Geschäftsvorfall mit FI-Wirkung wird ein **eindeutig nummerierter elektronischer Beleg** erstellt; über die Belegnummer lässt sich der Vorgang später wieder anzeigen. Der Beleg enthält verantwortliche Person, Datum und Uhrzeit sowie die betriebswirtschaftlichen Daten. Ein gespeicherter Finanzbeleg kann **nicht gelöscht** und nur begrenzt geändert werden. Damit ist das Belegprinzip die Grundlage eines internen Kontrollsystems – in den meisten Ländern eine Gesetzesanforderung.\n\n## Klausurfalle\n\nBuchungskreis (kaufmännische Einheit) und Kostenrechnungskreis (Kostenrechnung) werden oft gleichgesetzt: Ein KRK kann mehrere Buchungskreise umfassen, und die zugehörigen Buchungskreise brauchen denselben Kontenplan. Ebenso ist der Kreditkontrollbereich kein Buchungskreis – er kann global definiert sein. Bei Stammdaten zählt die Reichweite: allgemeine Daten gelten für den ganzen Konzern, Buchungskreisdaten nur für einen Buchungskreis, Vertriebsbereichsdaten nur für Verkaufsorg + Vertriebsweg + Sparte.",
+   "check": [
+    {
+     "q": "Wie verhält sich der Kostenrechnungskreis zum Buchungskreis?",
+     "a": "Ein Kostenrechnungskreis kann einen oder mehrere Buchungskreise umfassen; diese müssen denselben operationalen Kontenplan nutzen."
+    },
+    {
+     "q": "Welche drei Datenbereiche hat der Kundenstamm?",
+     "a": "Allgemeine Daten, Buchungskreisdaten, Vertriebsbereichsdaten."
+    },
+    {
+     "q": "Welche Geschäftspartnerrollen hat ein Lieferant in S/4HANA?",
+     "a": "FLVN00 (Kreditor) und FLVN01 (Lieferant)."
+    },
+    {
+     "q": "Was passiert mit einem gespeicherten Finanzbeleg?",
+     "a": "Er kann nicht gelöscht und nur begrenzt geändert werden; die Belegnummer erlaubt das erneute Anzeigen."
+    },
+    {
+     "q": "Welche Lagerorte nutzt Global Bike und wofür stehen sie?",
+     "a": "RM00 Rohstoff, SF00 Halbfabrikate, FG00 Fertigerzeugnisse, TG00 Trading Goods."
+    }
+   ],
+   "sources": [
+    "Intro_FI.pdf S. 3–8",
+    "Intro_PP.pdf S. 2–3",
+    "Intro_SD.pdf S. 2–11",
+    "MM_Foliensatz.pdf S. 4–12",
+    "Intro_CO.pdf S. 3–4"
+   ]
+  },
+  {
+   "id": "gbas-u03",
+   "title": "FI: Hauptbuch, Nebenbücher und Kreditorenprozess (FI-AP)",
+   "hours": 1.75,
+   "goals": [
+    "Aufgaben des Finanzwesens und seine Berichte (Bilanz, GuV, Cashflow) erklären",
+    "Hauptbuch und Nebenbücher mit Abstimmkonten auseinanderhalten",
+    "Sachkonten, Abstimmkonto und Kreditorenstamm anlegen",
+    "Kreditorenrechnung und Zahlung buchen und die Salden prüfen"
+   ],
+   "nuggets": [
+    {
+     "title": "FI-Aufgabe",
+     "text": "Transaktionsdaten sammeln als Basis für Standardberichte: Bilanz, Gewinn- und Verlustrechnung, Kapitalflussrechnung – intern und extern berichtet."
+    },
+    {
+     "title": "Abstimmkonten",
+     "text": "Ein Abstimmkonto verbindet Hauptbuch und Nebenbücher und darf nicht direkt bebucht werden; für Kreditoren gilt Kontoart K, Feldstatusgruppe ZRAA."
+    },
+    {
+     "title": "FI-AP Buchung",
+     "text": "Kreditorenrechnung 1.500 USD: Soll Aufwandskonto 631###5 (Mietaufwand), Haben Kreditor/Abstimmkonto; zusätzlich ist eine Kostenstelle (NAAD1000) anzugeben."
+    },
+    {
+     "title": "Zahlung",
+     "text": "Auszahlung mit Belegart KZ: Kreditor im Soll, Bank 180###5 im Haben; der offene Posten wird ausgeglichen, Saldo 0."
+    },
+    {
+     "title": "Cashflow",
+     "text": "Indirekt: Gewinn + Abschreibungen + Rückstellungen; direkt: Einzahlungen minus Auszahlungen."
+    },
+    {
+     "title": "Bilanz und GuV",
+     "text": "Bilanz: Aktiva (Anlage-, Umlaufvermögen) gegen Passiva (Eigen-, Fremdkapital) zu einem Zeitpunkt; GuV: Erlöse minus Aufwendungen = Gewinn oder Verlust für einen Zeitraum."
+    }
+   ],
+   "content_md": "## Wozu Finanzwesen (FI)\n\nDas Finanzwesen sammelt Transaktionsdaten, die Grundlage für **Standardberichte** sind: **Bilanz** (Vermögen, Verbindlichkeiten, Eigenkapital zu einem Zeitpunkt; Aktiva = Mittelverwendung, Passiva = Mittelherkunft), **Gewinn- und Verlustrechnung** (Erlöse minus Aufwendungen eines Zeitraums) und **Kapitalflussrechnung** (Cashflow). Berichtsadressaten sind extern Justizbehörden, Banken, Wirtschaftsprüfer, Aktionäre, Versicherungen, Steuerbehörden, Medien und Finanzanalysten, intern Führungskräfte, Senior Management, Verwaltung und Mitarbeiter.\n\n## Hauptbuch und Nebenbücher\n\nJede Kombination aus **Buchungskreis** und **Kontenplan** ist ein Speicherort für Finanztransaktionen, das **Hauptbuch (G/L)**. Es enthält alle Buchungen auf den Konten des Kontenplans. **Debitoren- und Kreditorenkonten** werden dagegen in integrierten **Nebenbüchern** geführt; finanzrelevante Buchungen laufen direkt ins jeweilige Einzelkonto und werden über **Abstimmkonten** automatisch ins Hauptbuch geleitet. In der Kreditorenbuchhaltung (FI-AP) stehen z. B. vier Lieferanten mit 200, 250, 100 und 300 in den Nebenbüchern; das Abstimmkonto Verbindlichkeiten im Hauptbuch zeigt die Summe 850. **Abstimmkonten dürfen nicht direkt bebucht werden**; gepflegt wird die Kontoart (K für Kreditoren) am Sachkonto, bei Global Bike mit Feldstatusgruppe **ZRAA**.\n\n## Fallstudie FI-AP: vom Stammdatum zur Buchung\n\nGlobal Bike bucht die Monatsmiete von **1.500,00 USD** an Cardinal Properties. Zuerst entstehen drei Stammsätze im Kontenplan **GL00**, Buchungskreis **US00**:\n\n| Konto | Inhalt | Kontoart / Besonderheit |\n|---|---|---|\n| 180###5 | Bank ### (Umlaufvermögen, Kontogruppe 01) | Bestandskonto, Währung USD, Sortierschlüssel 001 |\n| 330###5 | Verbindlichkeiten sonstige ### | Abstimmkonto, Kontoart K, Feldstatusgruppe ZRAA |\n| 631###5 | Mietaufwand | Aufwandskonto, Kontogruppe 01 |\n\nDazu kommt der **Kreditorenstammsatz** des Vermieters. Die Rechnung wird in der App \"Lieferantenrechnung anlegen\" mit Buchungskreis US00, Bruttobetrag 1500, Währung USD und Rechnungssteller Cardinal erfasst. In der Sachkontoposition steht **Soll 631###5, Betrag 1500**. Das System meldet eine Fehlermeldung: Zu einem Aufwandskonto muss im internen Rechnungswesen ein **Kontierungsobjekt** angegeben werden – hier die **Kostenstelle NAAD1000** (Verwaltungskosten). Danach lautet der Beleg: **Soll 631###5 / Haben Kreditor (Abstimmkonto 330###5) 1.500 USD**, erfolgswirksam. Der Kreditorensaldo zeigt den Posten als **offen**.\n\nDie Zahlung bucht die App \"Ausgangszahlungen buchen\" mit Belegart **KZ**: Sachkonto **180###5**, Betrag 1.500 USD, offener Posten Kreditor. Buchung: **Soll Kreditor / Haben Bank 180###5**, der Posten ist ausgeglichen. Geprüft wird über \"Sachkontensalden anzeigen\" (Ledger **0L**, Buchungskreis US00, KRK **NA00**) und \"Kreditorensalden anzeigen\".\n\n## Klausurfalle\n\nDrei typische Punkte: (1) Das **Abstimmkonto** wird nie direkt bebucht – die Buchung läuft über den Debitor/Kreditor und wird automatisch fortgeschrieben. (2) Ohne **Kostenstelle** keine Aufwandsbuchung: die Fehlermeldung ist kein Bedienfehler, sondern die FI-CO-Integration. (3) Aufwandskonto (631###5) und Abstimmkonto (330###5) werden verwechselt: Aufwand ist erfolgswirksam, das Abstimmkonto zeigt nur die Verbindlichkeit. Der Zahlungsbeleg tilgt die Verbindlichkeit, er ändert den Aufwand nicht mehr.",
+   "check": [
+    {
+     "q": "Buchen Sie die Kreditorenrechnung über 1.500 USD für Miete: Soll und Haben?",
+     "a": "Soll Aufwandskonto 631###5 (Mietaufwand) 1.500 USD, Haben Kreditor (Abstimmkonto 330###5) 1.500 USD."
+    },
+    {
+     "q": "Warum muss bei der Aufwandsposition die Kostenstelle NAAD1000 eingetragen werden?",
+     "a": "Weil im CO ein Kontierungsobjekt verlangt wird: das Aufwandskonto wird parallel zur FI-Buchung mit einer Kostenstelle belegt."
+    },
+    {
+     "q": "Wie lautet die Buchung der Ausgangszahlung mit Belegart KZ?",
+     "a": "Soll Kreditor, Haben Bank 180###5; der offene Posten wird ausgeglichen."
+    },
+    {
+     "q": "Wie hoch ist der Kreditorensaldo im Hauptbuch, wenn vier Lieferanten 200, 250, 100 und 300 offen haben?",
+     "a": "850 auf dem Abstimmkonto Verbindlichkeiten."
+    },
+    {
+     "q": "Wie berechnet sich der indirekte Cashflow?",
+     "a": "Gewinn + Abschreibungen + Rückstellungen."
+    }
+   ],
+   "sources": [
+    "Intro_FI.pdf S. 2–11",
+    "Intro_S4HANA_Using_Global_Bike_Case_Study_FI-AP_de_v4.3.pdf S. 2–3, Schritte 1–12 (S. 4–32)"
+   ]
+  },
+  {
+   "id": "gbas-u04",
+   "title": "CO: CO-Objekte, Kostenarten und Verrechnungsarten",
+   "hours": 1.0,
+   "goals": [
+    "Das interne Rechnungswesen von FI abgrenzen",
+    "Kostenstelle, Profit Center und Innenauftrag als CO-Objekte unterscheiden",
+    "Primär-, Sekundärkostenarten und Erlösarten erklären",
+    "Statistische Kennzahlen und die Verrechnungsarten Verteilung und Umlage anwenden"
+   ],
+   "nuggets": [
+    {
+     "title": "CO-Aufgabe",
+     "text": "Internes Rechnungswesen: Berichte nur für den internen Gebrauch – Bewertung von Kostenstellen und Profit Centers, Budgetanalysen."
+    },
+    {
+     "title": "Kostenstelle",
+     "text": "Selbstverantwortlich für Kosten, nicht für Erlöse; innerhalb einer Kostenstelle werden eine oder mehrere wertschöpfende Aktivitäten erbracht."
+    },
+    {
+     "title": "Primärkostenart",
+     "text": "Hat ihren Ursprung im Hauptbuch (Aufwandskonten) und wird automatisch ins CO übertragen, sobald eine FI-Transaktion im Hauptbuch erfasst wird."
+    },
+    {
+     "title": "Sekundärkostenart",
+     "text": "Wird im CO ausschließlich für Verrechnungen und Umlagen zwischen Kostenstellen benötigt – für intern verursachte Kosten."
+    },
+    {
+     "title": "Statistische Kennzahl",
+     "text": "Grundlage für präzise Umlagen (Anzahl Beschäftigte, Raumfläche, Minuten der Computernutzung): 20 Stunden 3D-Drucker werden auf Geschäftsleitung (6 h), Instandhaltung (10 h) und IT (4 h) verteilt."
+    },
+    {
+     "title": "Verteilung vs. Umlage",
+     "text": "Verteilung: regelmäßige Weitergabe von Primärkostenarten, die ihre Identität behalten. Umlage: Primär- und/oder Sekundärkosten werden gruppiert und über eine Sekundärkostenart auf Empfänger übertragen."
+    }
+   ],
+   "content_md": "## Internes Rechnungswesen\n\n**Controlling (CO)** sammelt Daten von Geschäftsvorfällen als Basis für **interne Berichte**, die ausschließlich innerhalb des Unternehmens genutzt werden: Bewertung von **Kostenstellen**, Bewertung von **Profit Centers**, **Budgetanalysen**. Zielgruppen sind Führungskräfte, Senior Management, Abteilungsleiter, Controller und Personen der Kostenbuchhaltung.\n\nOrganisatorisch steht über dem CO der **Kostenrechnungskreis** als Einheit einer vollständigen, geschlossenen Kostenrechnung (Global Bike: NA00 Nordamerika, EU00 Europa); die zugehörigen Buchungskreise müssen denselben operationalen Kontenplan nutzen. Auf Ebene des Mandanten liegt der **Ergebnisbereich** als Auswertungsebene der Ergebnis- und Marktsegmentrechnung (global GL00). Der **Geschäftsbereich BI00 (Fahrräder)** kann Ergebnisbereich sein, weil er einen abgegrenzten Tätigkeitsbereich darstellt und Kosten und Umsätze für interne Auswertungen erfasst.\n\n## CO-Objekt: Wo fallen Kosten an?\n\nCO-Objekte bilden **Empfänger von Kosten und Erlösen** ab:\n\n| Objekt | Verantwortung | Beispiel |\n|---|---|---|\n| **Kostenstelle** | nur Kosten, keine Erlöse | Kopierer, Sicherheitsdienst, Instandhaltungsabteilung |\n| **Profit Center** | Erlöse und Kosten; greift für Berichte auf Kostenstellen oder Kostenarten zurück | Gliederung nach Regionen, Funktionen, Produkten |\n| **Innenauftrag** | kurz- bis mittelfristige Erfassung und Abrechnung von Kosten für Projekte/Maßnahmen | Messeauftritt, Betriebsjubiläum, Reparatur |\n\n## Kostenarten und statistische Kennzahlen\n\nDie **Kostenart** beschreibt, welche Art von Kosten angefallen ist. **Primärkostenarten** stammen aus dem Hauptbuch (Aufwandskonten) und werden bei jeder FI-Buchung automatisch ins CO übertragen; aus dem FI-Beleg wird ein CO-Kostenbeleg mit Kostenstelle und Kostenart. **Sekundärkostenarten** entstehen ausschließlich für Verrechnungen und Umlagen zwischen Kostenstellen. **Erlösarten** verbinden Ertragskonten im Hauptbuch 1:1 mit einem CO-Objekt; der Kontenschlüssel dafür wird in der Preisfindung des Vertriebs (SD) definiert, z. B. Umsatzerlös, Zinsen, Zuschläge.\n\n**Statistische Kennzahlen** (Anzahl Beschäftigte, Raumfläche, Minuten der Computernutzung) machen Umlagen rechenbar. Beispiel: Ein 3D-Drucker mit **20 Stunden** Aktivität wird von der Kostenstelle auf Geschäftsleitung (6 h), Instandhaltung (10 h) und IT (4 h) verteilt – 30 %, 50 %, 20 % der Kosten.\n\n## Verteilungsarten\n\n**Verteilung** ist die regelmäßige Verteilung von **Primärkostenarten**; die Primärkostenart behält ihre Identität in sendendem und empfangendem Objekt, Sender und Empfänger stehen in einem einheitlichen CO-Beleg. **Umlage** ist eine Methode der Zuteilung von **Primär- und/oder Sekundärkostenarten**: Kostenarten werden gruppiert und über eine Sekundärkostenart an Empfängerkostenstellen übertragen, ebenfalls dokumentiert in einem einheitlichen CO-Beleg.\n\n## Klausurfalle\n\nDie Sekundärkostenart ist **kein** FI-Konto mit Außenwirkung – sie existiert nur im CO für interne Verrechnung; als Sachkonto geführt hat sie die Sachkontenart \"Sekundärkosten\". Zweite Falle: Die Kostenstelle ist **nicht** für Erlöse verantwortlich, das ist das Profit Center. Dritte Falle: Umlage und Verteilung werden vertauscht – bei der Umlage bleibt die ursprüngliche Kostenart nicht erhalten, bei der Verteilung schon.",
+   "check": [
+    {
+     "q": "Woran erkennt man im CO eine Primärkostenart?",
+     "a": "Ihr Ursprung liegt im Hauptbuch (Aufwandskonto); sie wird bei jeder FI-Buchung automatisch ins CO übertragen."
+    },
+    {
+     "q": "Ein 3D-Drucker läuft 20 h: 6 h Geschäftsleitung, 10 h Instandhaltung, 4 h IT. Wie verteilen sich die Kosten prozentual?",
+     "a": "30 % Geschäftsleitung, 50 % Instandhaltung, 20 % IT."
+    },
+    {
+     "q": "Worin unterscheidet sich die Umlage von der Verteilung?",
+     "a": "Umlage: Kostenarten werden gruppiert und über eine Sekundärkostenart auf Empfänger übertragen; Verteilung: Primärkostenarten werden regelmäßig weitergegeben und behalten ihre Identität."
+    },
+    {
+     "q": "Welche drei CO-Objekte bilden Empfänger von Kosten und Erlösen?",
+     "a": "Kostenstelle, Profit Center, Innenauftrag."
+    },
+    {
+     "q": "Wie wird die Erlösart ins CO übertragen?",
+     "a": "Über eine 1:1-Verbindung zwischen Ertragskonto im Hauptbuch und CO-Objekt; der Kontenschlüssel wird in der Preisfindung im SD definiert."
+    }
+   ],
+   "sources": [
+    "Intro_CO.pdf S. 2–7, S. 10"
+   ]
+  },
+  {
+   "id": "gbas-u05",
+   "title": "CO-CCA: Kantinenumlage, Planung und Tarifermittlung",
+   "hours": 1.5,
+   "goals": [
+    "Kostenstellen, statistische Kennzahl und sekundäre Kostenarten in der Fallstudie anlegen",
+    "Planprimärkosten und innerbetriebliche Leistungen planen",
+    "Eine Verrechnungsumlage mit Zyklus, Sender und Empfängergruppe durchführen",
+    "Umlageergebnis und Tarif prüfen und nachrechnen"
+   ],
+   "nuggets": [
+    {
+     "title": "Daten der Fallstudie",
+     "text": "Kostenrechnungskreis NA00, Buchungskreise US00, Geschäftsbereich BI00, Währung USD; Kostenstellen KANT1### (Kantine), WART1### (Wartung), MONT1### (Montage)."
+    },
+    {
+     "title": "Statistische Kennzahl",
+     "text": "MA### (Anzahl der Mitarbeiter, Mengeneinheit PRS) mit Planwerten MONT1### 15, WART1### 5, KANT1### 5 – zusammen 25 Beschäftigte."
+    },
+    {
+     "title": "Umlageergebnis",
+     "text": "Von 150.000 geplanten Kantinenkosten werden 120.000 umgelegt: 90.000 an MONT1###, 30.000 an WART1###; 30.000 bleiben bei KANT1### (5 von 25 Mitarbeitern = 20 %)."
+    },
+    {
+     "title": "Kostenartentyp",
+     "text": "Die Umlagekostenart 803###1 hat Typ 42 (Umlage), die Verrechnungskostenarten 803###2 und 803###3 haben Typ 43 (Verrechnung)."
+    },
+    {
+     "title": "Tarif Montage",
+     "text": "Montage: 150.000 Fertigungslöhne + 90.000 Kantine + 30.000 Wartung = 270.000 bei 6.000 h Planleistung, also 45,00 pro Montagestunde."
+    },
+    {
+     "title": "Tarif Wartung",
+     "text": "Wartung: 60.000 + 30.000 = 90.000 bei 1.800 h, also 50,00 pro Wartungsstunde; die 600 h, die die Montage bezieht, kosten 30.000."
+    }
+   ],
+   "content_md": "## Szenario\n\nGlobal Bike legt die Kosten der **Kantine** auf zwei weitere Kostenstellen (**Wartung**, **Montage**) und sich selbst um. Da noch keine Ist-Kosten vorliegen, wird mit **geplanten** Kosten gearbeitet. Alle Objekte liegen im Kostenrechnungskreis **NA00**, Buchungskreis **US00**, Geschäftsbereich **BI00**, Währung **USD**; Kostenstellen heißen **KANT1###**, **WART1###**, **MONT1###** (gültig ab 01.01. des laufenden Jahres, Standardhierarchieknoten N1200, N4300, N4200).\n\n## Stammdaten und Planung\n\nAngesetzt werden die **statistische Kennzahl** MA### \"Anzahl der Mitarbeiter\" (Mengeneinheit PRS) und **sekundäre Kostenarten** im Kontenplan GL00: 803###1 \"Umlage KANT1###\" (Kostenartentyp **42** Umlage), 803###2 \"Verrechnung WART1###\" und 803###3 \"Verrechnung MONT1###\" (Typ **43**). Dazu **Leistungsarten** W### (Wartungsstunden, Planleistung **1.800 h**) und M### (Montage, **6.000 h**).\n\nDie Planung umfasst drei Blöcke:\n\n1. **Mitarbeiter** (statistische Kennzahl MA###): MONT1### 15, WART1### 5, KANT1### 5 → 25 Personen.\n2. **Primärkosten** (Layout 1-101): Kantine 60.000 Arbeitskosten (6991000) + 90.000 Fremdleistungen (5900000), Wartung 60.000 (6991000), Montage 150.000 (6991000, leistungsabhängig variabel geplant).\n3. **Innerbetriebliche Leistung**: Die Montage plant **600 Stunden** Wartungsleistung als Verbrauch von WART1###.\n\n## Umlage und Ergebnis\n\nDer Zyklus **Z1###** (Text \"Umlage-Zyklus KANT1###\") hat die Umlagekostenart **803###1**, Sender **KANT1###**, Empfänger die Kostenstellengruppe **GRUPPE1###** (Kantine, Wartung, Montage), Perioden 1–12. Ergebnis:\n\n| Empfänger | Anteil (5/5/15 von 25) | Belastung |\n|---|---|---|\n| WART1### | 20 % | 30.000 |\n| MONT1### | 60 % | 90.000 |\n| KANT1### | 20 % | 30.000 |\n| Summe | 100 % | 150.000 |\n\nDie Kantine wird also mit **120.000 entlastet** und trägt **30.000** weiter (Selbstverrechnung). Die Montage erhält danach 90.000 Kantine und – nach Tarifermittlung – 30.000 von der Wartung. Zusammen mit 150.000 Fertigungslöhnen sind das **270.000 bei 6.000 Stunden = 45,00 je Montagestunde**. Die Wartung selbst rechnet 60.000 + 30.000 = 90.000 auf 1.800 h ab, also **50,00 je Wartungsstunde**; 600 h × 50,00 = 30.000. Die Tarife werden mit der App \"Plantarif-Ermittlung ausführen\" über die Kostenstellengruppe GRUPPE1### berechnet.\n\n## Challenge: Energiekosten\n\nIn der eigenständigen Aufgabe werden **Stromkosten von 45.000 USD** auf einer Hilfskostenstelle **ENER1###** (Hierarchiebereich N4000, Kostenart 6325000, sekundäre Kostenart 803###4 \"Umlage ENER1###\") gesammelt. Die 3.000 qm große Fläche wird im Verhältnis **4 (Montage) : 1 (Wartung)** geteilt: **36.000** an die Montage, **9.000** an die Wartung.\n\n## Klausurfalle\n\nErste Falle: Die Umlage entlastet die Kantine nur um **120.000**, nicht um 150.000 – der eigene Anteil bleibt stehen. Zweite Falle: der Tarif wird auf **alle** von der Kostenstelle verursachten Kosten gebildet, nicht nur auf die Primärkosten (Montage: 270.000, nicht 150.000). Dritte Falle: die 600 h Wartung sind eine **Leistungsverrechnung**, keine Umlage – sie läuft über Tarif, nicht über den Zyklus.",
+   "check": [
+    {
+     "q": "Wie viel der 150.000 Kantinenkosten entfallen auf die Montage und wie viel bleibt in der Kantine?",
+     "a": "90.000 (15 von 25 Mitarbeitern) an die Montage; 30.000 bleiben in KANT1###."
+    },
+    {
+     "q": "Wie hoch ist der Tarif der Montagestunde?",
+     "a": "45,00: (150.000 Löhne + 90.000 Kantine + 30.000 Wartung) / 6.000 h = 270.000 / 6.000."
+    },
+    {
+     "q": "Welchen Kostenartentyp haben Umlage- und Verrechnungskostenarten?",
+     "a": "Umlage 42 (803###1), Verrechnung 43 (803###2, 803###3)."
+    },
+    {
+     "q": "Wie werden 45.000 USD Stromkosten bei 4:1 auf Montage und Wartung verteilt?",
+     "a": "36.000 an die Montage, 9.000 an die Wartung."
+    },
+    {
+     "q": "Welchen Zweck hat die statistische Kennzahl MA###?",
+     "a": "Sie liefert den Verteilungsschlüssel (Anzahl Mitarbeiter je Kostenstelle) für Umlagen."
+    }
+   ],
+   "sources": [
+    "Intro_S4HANA_Using_Global_Bike_Case_Study_CO-CCA_de_v4.3.pdf S. 2, Schritte 1–14 (S. 4–33), Herausforderung (S. 34)",
+    "Intro_CO.pdf S. 6–7, S. 10"
+   ]
+  },
+  {
+   "id": "gbas-u06",
+   "title": "MM: Stammdaten und Procure-to-Pay bis zur Bestellung",
+   "hours": 1.25,
+   "goals": [
+    "Die Funktionen der Materialwirtschaft und ihre Organisationseinheiten nennen",
+    "Lieferanten-, Material- und Konditionsstamm mit ihren Datenbereichen erklären",
+    "Den Procure-to-Pay-Prozess von der Bestellanforderung bis zur Bestellung schildern",
+    "Angebote preisbezogen bewerten und den Zuschlag begründen"
+   ],
+   "nuggets": [
+    {
+     "title": "MM-Funktionen",
+     "text": "Bestandsführung, Einkaufsabwicklung, Materialbedarfsplanung, körperliche Inventur, Materialbewertung, Rechnungsprüfung, Produktkatalog."
+    },
+    {
+     "title": "Lieferantenstamm",
+     "text": "In S/4HANA ein zentraler Geschäftspartner mit Rollen FLVN00 (Kreditor) und FLVN01 (Lieferant); Daten in allgemein, Buchungskreis (Abstimmkonten, Zahlungsbedingungen) und Einkaufsorganisation (Währung, Ansprechpartner, Incoterms)."
+    },
+    {
+     "title": "Materialstamm",
+     "text": "Zentrale Quelle materialspezifischer Daten, in Sichten gespeichert: Einkauf, Disposition, Bestand im Werk/Lagerort, Prognose, Lagerverwaltung, QM, Buchhaltung, Kalkulation."
+    },
+    {
+     "title": "Procure-to-Pay",
+     "text": "Bestellanforderung → Lieferantenauswahl/Anfrage → Bestellung → Benachrichtigung und Versand → Wareneingang → Rechnungsprüfung → Zahlungsabwicklung."
+    },
+    {
+     "title": "Bestellanforderung",
+     "text": "Material CHLK1###, Bewertungspreis 32,00 USD, Anforderungsmenge 200; daraus entsteht eine Ausschreibung (Lieferantenanfrage) an mehrere Lieferanten."
+    },
+    {
+     "title": "Zuschlag",
+     "text": "Angebote: Mid-West Supply 32,00 USD, Spy Gear 35,00 USD, Dallas Bike Basics 36,50 USD – der niedrigste Gesamtnettowert (Mid-West) erhält den Zuschlag, die anderen werden abgelehnt."
+    }
+   ],
+   "content_md": "## Funktionen und Organisation\n\nDie **Materialwirtschaft (MM)** umfasst Bestandsführung, Einkaufsabwicklung, Materialbedarfsplanung, körperliche Inventur, Materialbewertung, Rechnungsprüfung und Produktkatalog. Ihre Organisationseinheiten sind **Mandant**, **Buchungskreis**, **Werk** (Produktion, Distribution, Beschaffung und/oder Instandhaltung) und **Lagerort**. Global Bike hat Werke in Dallas, San Diego und Miami (Buchungskreis US00) sowie Heidelberg und Hamburg (DE00); die Lagertypen heißen Rohstoff, Halbfabrikat, Fertigerzeugnis, Handelsware und Sonstige.\n\n## Stammdaten\n\n**Lieferantenstamm**: Jeder Lieferant muss einen Stammsatz haben; er wird von Buchhaltung und Einkauf gepflegt und in S/4HANA als zentraler Geschäftspartner mit Rollen angelegt – üblich sind **FLVN00 (Kreditor)** und **FLVN01 (Lieferant)**. Die Daten gliedern sich in **allgemeine Daten** (Adresse, Lieferantennummer, Kommunikationswege), **Buchungskreisdaten** (Abstimmkonten, Zahlungsbedingungen, Kontendaten; FI) und **Einkaufsorganisationsdaten** (Einkaufswährung, Ansprechpartner, Incoterms; MM).\n\n**Materialstamm** (auch Produktstammsatz) ist die zentrale Quelle für Vertrieb, Materialwirtschaft, Produktion, Instandhaltung, Rechnungswesen und Qualitätsmanagement. Die Daten stehen in **Sichten**: Grunddaten (Bezeichnung, Basismengeneinheit, Gewichte, Volumina – gelten konzernweit), Einkauf, Disposition, Bestand im Werk/Lagerort, Prognose, Lagerverwaltung, Qualitätsmanagement, Buchhaltung und Kalkulation; vertriebsspezifische Daten hängen an der Verkaufsorganisation, lagerortsspezifische am Lagerort. Dazu kommen **Einkaufsinfosatz** (Konditionen eines Lieferanten für ein Material), **Konditionsstammsatz** und **Nachrichtenstammsatz**.\n\n## Procure-to-Pay\n\nDer Prozess läuft: **Bestellanforderung** → **Lieferantenauswahl** (Anfrage/Ausschreibung) → **Bestellung** → Benachrichtigung des Lieferanten und Versand der Waren → **Wareneingang** → **Rechnungsprüfung** → **Zahlungsabwicklung**. Die Bestellanforderung ist ein interner Bedarf, die Bestellung ein rechtsverbindlicher Auftrag an den Lieferanten.\n\n## Fallstudie: von der Anforderung zur Bestellung\n\nGlobal Bike braucht **Kettenschlösser (CHLK1###)**. Die Bestellanforderung nennt Bewertungspreis **32,00 USD** und Anforderungsmenge **200**. Aus ihr wird eine **Lieferantenanfrage** (Ausschreibungsart) an drei Lieferanten erzeugt. Die Angebote werden in der App \"Lieferantenangebote vergleichen\" preisbezogen bewertet:\n\n| Lieferant | Bestellnettopreis |\n|---|---|\n| Mid-West Supply ### | 32,00 USD |\n| Spy Gear | 35,00 USD |\n| Dallas Bike Basics | 36,50 USD |\n\nDas günstigste Angebot wird grün als **Gesamtnettowert** markiert und erhält per \"Zuschlag erteilen\" den Auftrag; die beiden anderen Angebote werden abgelehnt. Aus dem Zuschlag entsteht mit Bezug zur Anfrage die **Bestellung** (Folgebelegart Normalbestellung **NB**). Angebotsabgabedatum und Angebotsfrist müssen zusammenpassen: Das Abgabedatum darf nicht nach dem Ende der Angebotsfrist liegen.\n\n## Klausurfalle\n\nDie Bestellanforderung ist **noch kein** Vertrag mit einem Lieferanten – erst die Bestellung ist die Anforderung an einen Lieferanten, ein Material oder eine Dienstleistung zu einem bestimmten Zeitpunkt zu liefern. Zweite Falle: Der Bewertungspreis in der Anforderung (32,00 USD) ist ein Schätzwert, die Bestellung enthält den tatsächlichen Bestellnettopreis. Dritte Falle: Beim Vergleich zählt der **Gesamtnettowert** der Position, nicht der Stückpreis allein; bei gleicher Menge ist die Reihenfolge hier identisch, bei unterschiedlichen Mengen nicht.",
+   "check": [
+    {
+     "q": "Welche sieben Funktionen hat die Materialwirtschaft?",
+     "a": "Bestandsführung, Einkaufsabwicklung, Materialbedarfsplanung, körperliche Inventur, Materialbewertung, Rechnungsprüfung, Produktkatalog."
+    },
+    {
+     "q": "Welche drei Datenbereiche hat der Lieferantenstamm?",
+     "a": "Allgemeine Daten, Buchungskreisdaten (FI), Einkaufsorganisationsdaten (MM)."
+    },
+    {
+     "q": "Welches Angebot erhält den Zuschlag und warum?",
+     "a": "Mid-West Supply mit 32,00 USD Bestellnettopreis – niedrigster Gesamtnettowert im Angebotsvergleich."
+    },
+    {
+     "q": "Wie lautet der Procure-to-Pay-Prozess?",
+     "a": "Bestellanforderung, Lieferantenauswahl/Anfrage, Bestellung, Benachrichtigung/Versand, Wareneingang, Rechnungsprüfung, Zahlungsabwicklung."
+    },
+    {
+     "q": "Wo stehen die Incoterms im Lieferantenstamm?",
+     "a": "In den Einkaufsorganisationsdaten (MM)."
+    }
+   ],
+   "sources": [
+    "MM_Foliensatz.pdf S. 2–13",
+    "MM_Fallstudie.pdf Schritte 1–9 (S. 4–23)"
+   ]
+  },
+  {
+   "id": "gbas-u07",
+   "title": "MM-Fallstudie: Wareneingang, Rechnungsprüfung und Zahlung",
+   "hours": 1.25,
+   "goals": [
+    "Wareneingänge zur Bestellung mit Teillieferungen buchen",
+    "Qualitätsprüfbestand in frei verwendbaren Bestand umbuchen",
+    "Lieferantenrechnungen mit Belegbezug prüfen und buchen",
+    "Die Buchungen des Procure-to-Pay-Prozesses nachvollziehen"
+   ],
+   "nuggets": [
+    {
+     "title": "Wareneingang",
+     "text": "Wareneingang zur Bestellung: System übernimmt die Daten aus der Bestellung; Teillieferung Position 1, Werk Miami, Lagerort TG00, Bestandsart Qualitätsprüfung, endgeliefert."
+    },
+    {
+     "title": "Umbuchung",
+     "text": "Nach der Prüfung wird der Bestand aus Qualitätsprüfung in frei verwendbarer Bestand umgebucht (hier 100 Stück); erst danach ist das Material für den Verbrauch verfügbar."
+    },
+    {
+     "title": "Rechnung",
+     "text": "Lieferantenrechnung 3.200,00 USD je Teillieferung (100 Stück): Soll Sachkonto 9100000 Wareneingang, Haben Kreditorenkonto 3300000 (Mid-West Supply ###)."
+    },
+    {
+     "title": "Zahlung",
+     "text": "Zwei Rechnungen über je 3.200,00 USD werden zusammen mit 6.400,00 USD bezahlt, Belegart KZ: Soll Kreditor, Haben Bank 1810000."
+    },
+    {
+     "title": "Belegbezug",
+     "text": "Jede Rechnung referenziert die Bestellung; die Rechnungsposition wird aus der Einkaufsbelegreferenz gewählt, damit die Zuordnung zur Bestellung erhalten bleibt."
+    },
+    {
+     "title": "Drei Belege",
+     "text": "Bestellung, Wareneingang und Rechnung sind drei getrennte Belege – geprüft wird, ob Menge und Preis übereinstimmen (Rechnungsprüfung)."
+    }
+   ],
+   "content_md": "## Wareneingang zur Bestellung\n\nDie Bestellung enthält **zwei Positionen** über je 100 Kettenschlösser (200 Stück zu 32,00 USD). Die erste Lieferung ist eine **Teillieferung**: In der App \"Wareneingang zu Einkaufsbeleg buchen\" wird nur Position 1 bearbeitet, **Lagerort TG00** (Trading Goods), **Bestandsart Qualitätsprüfung**, Häkchen **endgeliefert**. Das System übernimmt die Daten aus der Bestellung, der Buchungsbeleg entsteht mit Bestellbezug.\n\n## Qualitätsprüfung und Umbuchung\n\nDer Zugang landet zuerst im **Qualitätsprüfbestand** und ist damit nicht konsumierbar. In der App \"Bestand – Einzelmaterial\" wird die Zeile des Lagerorts TG00 im Werk Miami gewählt und **werksintern umgebucht**: Menge **100** wird aus \"Bestand in Qualitätsprüfung\" in \"Frei verwendbarer Bestand\" verschoben. Erst danach stehen die Kettenschlösser für die Marketing-Aktion zur Verfügung.\n\n## Rechnungsprüfung und Buchung\n\nDie Lieferantenrechnung wird mit **Einkaufsbelegreferenz** auf die Bestellung erfasst:\n\n| Schritt | Betrag | Buchung |\n|---|---|---|\n| 1. Teillieferung | 3.200,00 USD | Soll 9100000 Wareneingang / Haben 3300000 Kreditor |\n| 2. Teillieferung | 3.200,00 USD | Soll 9100000 Wareneingang / Haben 3300000 Kreditor |\n| Zahlung | 6.400,00 USD | Soll 3300000 Kreditor / Haben 1810000 Bank |\n\nVor dem Buchen wird mit **Simulieren** geprüft, ob der Betrag auf dem richtigen Aufwandskonto im Soll und dem Kreditorenkonto im Haben steht. Beide Rechnungen werden mit derselben Bestellung referenziert; die **zweite** Rechnung bezieht sich auf die zweite Position. Nach dem zweiten Wareneingang zeigt der Bestand **200 Kettenschlösser** als frei verfügbar.\n\nDie Zahlung bucht die App \"Ausgangszahlungen buchen\" mit Belegart **KZ**, Referenz \"RECHNUNGEN ###\", Betrag **6.400,00 USD**, Kontoart Kreditor, Konto-ID Mid-West Supply. Beide offenen Posten werden ausgeglichen, der Saldo beträgt **0,00 USD**.\n\n## Integration\n\nDer Prozess zeigt die Kette MM → FI: Einkaufs- und Wareneingangsaktivitäten im MM generieren Hauptbuchbelege im FI. Der Wareneingang wird an der Bestellung geprüft, die Rechnung ebenso; die Rechnungsprüfung vergleicht Bestellmenge und -preis, Wareneingangsmenge und Rechnungsbetrag. Weicht etwas ab, ist der Posten blockiert, bis geklärt ist (Rechnungsprüfung als MM-Funktion).\n\n## Klausurfalle\n\nDrei Fehlerquellen: (1) Die **Rechnung** bucht den Aufwand, nicht die Zahlung – die Zahlung tauscht nur Kreditor gegen Bank. (2) Der Wareneingang ohne Bestellbezug wäre ein anonymer Zugang; die Fallstudie arbeitet durchgehend **mit Belegbezug**, damit die Rechnung später zugeordnet werden kann. (3) Die **Qualitätsprüfung** ist kein eigener Buchungskreis, sondern eine Bestandsart innerhalb des Lagerorts; die Freigabe ist eine Umbuchung, kein neuer Wareneingang.",
+   "check": [
+    {
+     "q": "Wie wird der erste Wareneingang gebucht und wo liegt die Ware zunächst?",
+     "a": "Zur Bestellung, Position 1, Werk Miami, Lagerort TG00, Bestandsart Qualitätsprüfung, endgeliefert – also zunächst im Qualitätsprüfbestand."
+    },
+    {
+     "q": "Welche Buchung erzeugt die erste Lieferantenrechnung über 3.200,00 USD?",
+     "a": "Soll 9100000 Wareneingang, Haben 3300000 Kreditor (Mid-West Supply ###)."
+    },
+    {
+     "q": "Wie hoch ist der Zahlbetrag und welche Konten werden bebucht?",
+     "a": "6.400,00 USD (zwei Rechnungen à 3.200,00); Soll 3300000 Kreditor, Haben 1810000 Bank, Belegart KZ."
+    },
+    {
+     "q": "Wozu dient die Umbuchung von Qualitätsprüfbestand in frei verwendbaren Bestand?",
+     "a": "Erst damit ist die Ware für den Verbrauch freigegeben; im Beispiel 100 Stück."
+    },
+    {
+     "q": "Wie viel Bestand ist nach der zweiten Lieferung frei verfügbar?",
+     "a": "200 Kettenschlösser."
+    }
+   ],
+   "sources": [
+    "MM_Fallstudie.pdf Schritte 10–15 (S. 24–33)",
+    "MM_Foliensatz.pdf S. 2, 13",
+    "Intro_FI.pdf S. 6"
+   ]
+  },
+  {
+   "id": "gbas-u08",
+   "title": "SD: Kundenauftragsprozess, Lieferung und Fakturierung",
+   "hours": 1.5,
+   "goals": [
+    "Die SD-Organisationseinheiten und den Vertriebsbereich erklären",
+    "Kundenstamm, Materialstamm und Konditionsstamm unterscheiden",
+    "Von der Anfrage über Angebot und Auftrag bis zur Fakturierung durchrechnen",
+    "Warenausgang und Zahlungseingang buchhalterisch einordnen"
+   ],
+   "nuggets": [
+    {
+     "title": "Vertriebsbereich",
+     "text": "Kombination aus Verkaufsorganisation, Vertriebsweg und Sparte; er definiert die Konditionen (z. B. Preisfindung) für Verkaufsaktivitäten."
+    },
+    {
+     "title": "Kundenstamm",
+     "text": "Allgemeine, Buchungskreis- und Vertriebsbereichsdaten; GP-Rollen FLCU00 (Debitor) und FLCU01 (Kunde); Abstimmkonto 1200000 Forderungen aus Lieferungen und Leistungen."
+    },
+    {
+     "title": "Konditionsstamm",
+     "text": "Enthält Preise, Zuschläge, Rabatte, Frachten und Steuern; Konditionen können material- und kundenspezifisch sein (Konditionsart K004 = Material)."
+    },
+    {
+     "title": "Kundenauftragsprozess",
+     "text": "Vorverkaufsaktivitäten, Kundenauftrag, Verfügbarkeit prüfen, Materialbereitstellung, Verpacken/Verladen, Warenausgang, Rechnung, Zahlungsbestätigung (Zahlungseingang)."
+    },
+    {
+     "title": "Auftragsart",
+     "text": "Der Kunde akzeptiert das Angebot: Daraus wird ein Terminauftrag (TA) mit Bezug zum Angebot; das Wunschlieferdatum wird aus dem Angebot kopiert."
+    },
+    {
+     "title": "Fakturierung",
+     "text": "Die Faktura entsteht aus dem Auslieferungsbeleg (Fakturen anlegen), wird gesichert und im Anschluss gebucht (Fakturen verwalten, Status abgeschlossen)."
+    }
+   ],
+   "content_md": "## Organisation und Stammdaten\n\nIm Vertrieb (SD) kommen zum Mandanten und Buchungskreis die **Verkaufsorganisation** (US West UW00, US Ost UE00, DE Nord DN00, DE Süd DS00), der **Vertriebsweg** (WH Großhandel, IN Internet), die **Sparte** (BI Fahrräder) und der **Kreditkontrollbereich** (global GL00) hinzu. Der **Vertriebsbereich** = Verkaufsorganisation + Vertriebsweg + Sparte; er definiert die Konditionen. Geliefert wird aus dem **Auslieferungswerk**; weitere Einheiten sind Versandstelle, Ladestelle, Verkaufsbüro, Verkaufsgruppe und Verkaufsperson.\n\n**Kundenstamm**: allgemeine Daten (Name, Adresse, Kommunikation), Buchungskreisdaten (Abstimmkonto, Zahlungsbedingungen, Sortierschlüssel, Bank) und Vertriebsbereichsdaten (Verkaufsbüro, Währung, Kontierungsgruppe, Teillieferung, Preisgruppe). **Materialstamm**: allgemeine Daten, vertriebsspezifische Daten je Verkaufsorganisation, lagerortspezifische Daten (Bestand). **Konditionsstamm** (Preisfindung) enthält Preise, Zuschläge, Rabatte, Frachten und Steuern, abhängig von Material und Kunde.\n\n## Fallstudie: The Bike Zone\n\nFür den Neukunden **The Bike Zone** werden zwei Geschäftspartnerrollen gepflegt: **FLCU00 (Debitor)** mit Buchungskreis US00, Abstimmkonto **1200000** (Forderungen aus Lieferungen und Leistungen), Sortierschlüssel 001, Zahlungsbedingungen **0001** (sofort zahlbar ohne Abzug), und **FLCU01 (Kunde)** mit Verkaufsorganisation **UE00**, Sparte **BI**, Vertriebsweg **WH**, Währung USD, Kontierungsgruppe Erlöse Inland, Teillieferung erlaubt.\n\nDer Belegfluss: **Kundenanfrage** über 5 Deluxe Touring Bikes und 2 Profi Touring Bikes = **21.400,00 USD** (Auftragswahrscheinlichkeit 70 %, erwarteter Auftragswert 14.980,00 USD) → **Angebot** → **Terminauftrag (TA)** → **Auslieferung** → Kommissionieren und **Warenausgang** → **Fakturierung** → **Zahlungseingang**.\n\nIm Angebot gibt Global Bike zwei Nachlässe: **50,00 USD Rabatt je Deluxe Touring Bike** (Konditionsart Material K004) und **5 % Rabatt auf den gesamten Auftrag**. Rechnung: 5 × 50,00 = 250,00; 21.400,00 − 250,00 = 21.150,00; × 0,95 = **20.092,50 USD**.\n\n## Warenausgang, Faktura, Zahlung\n\nDer **Warenausgang** (App \"Auslieferungen\" → \"WA buchen\") pflegt den Bestand und meldet der Debitorenbuchhaltung den Rechnungsbedarf. Die **Faktura** wird aus dem Auslieferungsbeleg erzeugt (Preiselemente sind sichtbar, aber nicht mehr änderbar, weil die Ware zum vereinbarten Preis ausgeliefert ist) und danach gebucht; damit ist die **Forderung** gegenüber dem Kunden erfasst. Der **Zahlungseingang** (Belegart **DZ** Debitorenzahlung) bucht Buchungskreis US00, Bank **1810000**, **20.092,50 USD**, Kontoart Debitor; der offene Posten wird ausgeglichen, Saldo 0,00 USD. Buchung: **Soll Bank / Haben Forderungen aus Lieferungen und Leistungen**.\n\n## Klausurfalle\n\nDer Rabatt wird **vor** dem prozentualen Nachlass abgezogen (21.400 − 250 = 21.150, dann 5 % = 20.092,50); wer die 5 % zuerst rechnet, erhält 20.330 − 250 = 20.080 und verliert Punkte. Zweite Falle: Fakturierung ist **kein** eigener Verkaufsschritt – die Rechnung entsteht aus der Lieferung, der Auftrag bleibt die Grundlage. Dritte Falle: Der Warenausgang reduziert den Bestand und erzeugt noch keine Forderung; erst das Buchen der Faktura bringt den Debitor ins Spiel.",
+   "check": [
+    {
+     "q": "Wie hoch ist der Angebotspreis nach 50 USD Rabatt je Deluxe-Bike und 5 % Gesamtrabatt?",
+     "a": "21.400,00 − 250,00 = 21.150,00; minus 5 % = 20.092,50 USD."
+    },
+    {
+     "q": "Aus welchen drei Elementen besteht der Vertriebsbereich?",
+     "a": "Verkaufsorganisation, Vertriebsweg, Sparte."
+    },
+    {
+     "q": "Welche Buchung entsteht beim Zahlungseingang (Belegart DZ)?",
+     "a": "Soll Bank 1810000, Haben Forderungen aus Lieferungen und Leistungen; 20.092,50 USD."
+    },
+    {
+     "q": "Welche GP-Rollen hat The Bike Zone?",
+     "a": "FLCU00 (Debitor) und FLCU01 (Kunde)."
+    },
+    {
+     "q": "Aus welchem Beleg wird die Faktura erzeugt?",
+     "a": "Aus dem Auslieferungsbeleg (Lieferung), nach dem Warenausgang."
+    }
+   ],
+   "sources": [
+    "Intro_SD.pdf S. 2–12",
+    "SD_Fallstudie.pdf Schritte 1–9 (S. 4–26)"
+   ]
+  },
+  {
+   "id": "gbas-u09",
+   "title": "PP: Stückliste, Arbeitsplan, MRP und Fertigungsauftrag",
+   "hours": 1.5,
+   "goals": [
+    "Stückliste (einstufig/mehrstufig), Arbeitsplan und Produktgruppe erklären",
+    "Die MRP-Rechnung mit Bruttobedarf, Bestand und Nettobedarf durchführen",
+    "Planauftrag in Fertigungsauftrag umwandeln und die Fertigungsschritte buchen",
+    "Kosten des Fertigungsauftrags anzeigen und per Ist-Abrechnung abrechnen"
+   ],
+   "nuggets": [
+    {
+     "title": "Arbeitsplan",
+     "text": "Beschreibt die Reihenfolge der Vorgänge zur Produktion; enthält Arbeitsplatz, Ressourcen und Zeiten und dient als Vorlage für Fertigungsaufträge, Terminierung und Erzeugniskalkulation."
+    },
+    {
+     "title": "Stückliste",
+     "text": "Enthält alle Komponenten eines Produkts oder einer Baugruppe; einstufig oder mehrstufig; das Komplettrad ist eine Baugruppe aus Eigenfertigung."
+    },
+    {
+     "title": "MRP-Formel",
+     "text": "Bruttobedarf + Sicherheitsbestand − Lagerbestand − feststehende Zugänge = Nettobedarf; geplant werden alle Ebenen der Stückliste."
+    },
+    {
+     "title": "Planauftrag",
+     "text": "Ergebnis des MRP-Laufs für den Nettobedarf; er wird manuell in eine Bestellung (externe Beschaffung) oder einen Fertigungsauftrag (interne Beschaffung) umgewandelt."
+    },
+    {
+     "title": "Warenausgang 261",
+     "text": "Der Warenausgang zum Fertigungsauftrag wird über Bewegungsart 261 (Verbrauch für Auftrag) gesteuert; er erstellt einen Kostenrechnungsbeleg."
+    },
+    {
+     "title": "Ist-Abrechnung",
+     "text": "Nach Rückmeldung und Wareneingang zum Auftrag werden Soll- und Ist-Kosten verglichen; die Ist-Abrechnung (KRK NA00, erst Testlauf, dann scharf) rechnet den Auftrag ab."
+    }
+   ],
+   "content_md": "## Stammdaten der Produktion\n\n**Arbeitsplan**: Reihenfolge der **Vorgänge**, die zur Herstellung eines Produkts nötig sind; er nennt den Arbeitsplatz und die in Anspruch genommenen Ressourcen und Zeiten und dient als Vorlage für Fertigungsaufträge, Terminierung und Erzeugniskalkulation. **Stückliste**: alle Komponenten eines Produkts oder einer Baugruppe; **einstufig** (Fertiges Fahrrad → Rad, Rahmen, Schaltung, Sitz, Lenker, Pedal, Kette, Bremse, Doku, Verpackung) oder **mehrstufig** (Rad → Reifen, Schlauch, Felge, Mutter, Scheibe, Schraube). Ein Komplettrad ist eine **Baugruppe** in Eigenfertigung. Die **Produktgruppe** fasst Materialien zusammen (Deluxe Touring Bike schwarz, rot, silber → PG-DXTR###) und erleichtert übergreifende Planungs-, Produktions- und Lageraufgaben. **Arbeitsplatz** ist Stammdatum mit Kapazität; seine Aktivitäten werden über Verrechnungssätze aus Kostenstellen und Leistungsarten bewertet.\n\n## Planung: Programmplanung und MRP\n\nDie **Programmplanung** verbindet strategische Planung (SOP) mit der Feinplanung (MPS/MRP) und erzeugt aus Prognose und Kundenbestandsabgleich den **Planprimärbedarf**. Im Beispiel werden für DXTR1###, DXTR2###, DXTR3### im Werk **DL00** über **12 Monate** je **100 Stück** als Planprimärbedarf gepflegt. Die **Materialbedarfsplanung (MRP)** berechnet je Ebene der Stückliste:\n\n**Bruttobedarf + Sicherheitsbestand − Lagerbestand − feststehende Zugänge = Nettobedarf**\n\nBei Unterdeckung entsteht ein **Planauftrag**; er wird manuell in eine **Bestellung** (extern) oder einen **Fertigungsauftrag** (intern) umgewandelt. Bei Überdeckung gibt es keinen Auftrag. Der Fertigungsauftrag ist die interne Anweisung, ein Produkt zu einem bestimmten Zeitpunkt zu produzieren.\n\n## Fertigungsprozess in der Fallstudie\n\nFür das rote Deluxe Touring Bike (**DXTR3###**) wird der dritte Planauftrag in einen Fertigungsauftrag umgewandelt; beim Sichern berechnet das System automatisch die **Plankosten**. Da der Bestand leer war, werden die Komponenten mit je **500 EA** ins Werk DL00 zugebucht – Lagertypen: **SF00** (Halbfabrikate, z. B. TRWA1### Aluminiumrad) und **RM00** (Rohmaterial, z. B. TRFR3### Rahmen, Kette, Bremsanlage, Verpackung). Der **Warenausgang zum Auftrag** läuft mit Bewegungsart **261** (Verbrauch für Auftrag) und reserviert die Komponentenmengen aus Stückliste und Arbeitsplan. Arbeitsplätze im Werk sind DL Fertigung (**ASSY1000**), DL Endkontrolle (**INSP1000**) und DL Verpackung (**PACK1000**).\n\nDanach folgen **Rückmeldung** der Fertigstellung (Gutmenge), **Wareneingang zum Fertigungsauftrag** (Fertigerzeugnis ins Lager), die Anzeige der Soll- und Ist-Kosten und die **Ist-Abrechnung** im Kostenrechnungskreis **NA00** – zuerst als **Testlauf**, dann ohne Testlauf scharf. Die Abrechnung rechnet die Auftragskosten auf den Kostenträger ab und ermittelt Abweichungen.\n\n## Klausurfalle\n\n(1) Der **Planauftrag** ist noch kein Fertigungsauftrag – erst die Umwandlung löst die Bedarfsdeckung und die Plankostenberechnung aus. (2) Die MRP-Formel wird oft mit \"+ Lagerbestand\" falsch aufgesagt: Bestand und feststehende Zugänge **mindern**, Sicherheitsbestand **erhöht** den Bedarf. (3) Die 500 EA sind nicht die benötigte Menge der Stückliste, sondern der Zubuchungslagerzugang vor der Fertigung; die tatsächlich verbrauchte Menge kommt aus Stückliste und Auftrag (Bewegungsart 261).",
+   "check": [
+    {
+     "q": "Wie lautet die MRP-Formel?",
+     "a": "Nettobedarf = Bruttobedarf + Sicherheitsbestand − Lagerbestand − feststehende Zugänge."
+    },
+    {
+     "q": "Was entsteht bei Unterdeckung und wie wird daraus ein Fertigungsauftrag?",
+     "a": "Ein Planauftrag; er wird manuell in einen Fertigungsauftrag (intern) oder eine Bestellung (extern) umgewandelt."
+    },
+    {
+     "q": "Mit welcher Bewegungsart wird der Warenausgang zum Fertigungsauftrag gebucht und was bewirkt er?",
+     "a": "Bewegungsart 261 (Verbrauch für Auftrag): Komponentenverbrauch, Bestandsfortschreibung, Kostenrechnungsbeleg."
+    },
+    {
+     "q": "Welche Stücklistenarten unterscheidet man und was ist das Komplettrad?",
+     "a": "Einstufig und mehrstufig; das Komplettrad ist eine Baugruppe aus Eigenfertigung."
+    },
+    {
+     "q": "Wie rechnet die Fallstudie den Fertigungsauftrag ab?",
+     "a": "Ist-Abrechnung im Kostenrechnungskreis NA00, zuerst Testlauf, dann scharf; vorher Rückmeldung und Wareneingang zum Auftrag."
+    }
+   ],
+   "sources": [
+    "Intro_PP.pdf S. 2–14",
+    "Intro_S4HANA_Using_Global_Bike_Case_Study_PP_de_v4.3.pdf S. 2, Schritte 1–15 (S. 4–46)"
+   ]
+  }
+ ]
+}

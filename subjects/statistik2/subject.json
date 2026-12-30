@@ -1,0 +1,824 @@
+{
+ "id": "statistik2",
+ "name": "Statistik II (Induktive Statistik)",
+ "short_name": "Statistik II",
+ "exam_date": "2027-03-02",
+ "exam": {
+  "time": "",
+  "duration_min": 120,
+  "points": null,
+  "format": "Präsenzklausur, 2-stündig; Rechenaufgaben zu Schätzern, Konfidenzintervallen, Tests und Regression sowie Verständnis-/Zuordnungsfragen",
+  "aids": "nichtprogrammierbarer Taschenrechner und unbeschriebene Formelsammlungen",
+  "notes": "Hilfsmittel und 2-stündige Dauer laut Stat2_0_Intro S. 2. Keine Stoffeingrenzung bekannt: alle Vorlesungen Stat2_0 bis Stat2_9 (inkl. Wiederholung) sowie Kap. 1 (Verteilungen) sind Grundlage. Übungsblätter blatt_01 bis blatt_13 und blatt_w liegen nur als Aufgabentypen vor (keine Lösungen in den Unterlagen). Kritische Werte nur mit α und df angeben; wo kein Tabellenwert belegt ist, 'aus Tabelle' schreiben."
+ },
+ "workload_h": 19.0,
+ "priority": 6,
+ "overview": "Statistik II ist die induktive Statistik: aus einer Stichprobe werden Schätzer, Konfidenzintervalle und Tests für Erwartungswert, Varianz, Anteile, Varianzverhältnisse, Korrelation, Unabhängigkeit, Verteilungsannahmen und lineare Regression gewonnen. Der Stoff baut streng aufeinander auf: Tschebyscheff/ZGWS liefern die Verteilungen der Teststatistiken, ML/KQ die Schätzer, und jeder Test ist im Kern die Frage, ob eine Prüfgröße außerhalb ihres kritischen Bereichs liegt. Klausurtaktisch zählt das Erkennungsmerkmal: welcher Test, welche Verteilung, welche Freiheitsgrade, welcher α-Wert – und ein sauber durchgerechnetes Zahlenbeispiel mit Entscheidung. Die Regression (einfach und multipl in Matrixform) ist der schwerste Block und liefert die meisten Punkte.",
+ "top_risks": [
+  "Falsche Verteilung oder falsche Freiheitsgrade wählen (z statt t, t_{n−2} statt t_{n−p−1}, χ²_{r−1} statt χ²_{r−1−l}).",
+  "σ² bekannt und σ² unbekannt verwechseln: Gauß-Test vs. t-Test, exaktes vs. asymptotisches KI.",
+  "Kritische Werte ohne α und df notieren oder auswendig raten – in der Klausur muss das Quantil benannt und tabelliert belegt werden.",
+  "Bei der multiplen Regression n−2 statt n−p−1 verwenden und bii aus X'X statt aus (X'X)⁻¹ ablesen.",
+  "Richtung der Hypothese (rechts/links/zweiseitig) mit dem Vorzeichen der Teststatistik nicht abgleichen; p-Wert < α wird mit 'H0 ist wahr' verwechselt."
+ ],
+ "units": [
+  {
+   "id": "statistik2-u01",
+   "title": "Verteilungen, Quantile, Tschebyscheff und ZGWS",
+   "hours": 1.5,
+   "goals": [
+    "p-Quantil als Umkehrfunktion der Verteilungsfunktion berechnen",
+    "Tschebyscheff-Schranken für Intervalle um den Erwartungswert angeben",
+    "Erkennen, wann der Zentrale Grenzwertsatz eine Wahrscheinlichkeit für X̄ liefert",
+    "Die Verteilungsinvarianz der KS-Statistik und die Rolle der emp. Verteilungsfunktion erklären"
+   ],
+   "nuggets": [
+    {
+     "title": "Quantil",
+     "text": "xp löst F(xp) = p, also xp = F⁻¹(p); das p-Quantil ist die Umkehrfunktion der Verteilungsfunktion."
+    },
+    {
+     "title": "Tschebyscheff",
+     "text": "P(|X − µ| < ε) ≥ 1 − σ²/ε²; mit ε = kσ gilt ≥ 1 − 1/k², z. B. k = 2: 0.75 (normalverteilt exakt 0.9545)."
+    },
+    {
+     "title": "SGGZ",
+     "text": "Für i.i.d. Variablen mit E(Xi) = µ gilt X̄ → µ in Wahrscheinlichkeit, also P(|X̄n − µ| > ε) → 0."
+    },
+    {
+     "title": "ZGWS",
+     "text": "√n·(X̄ − µ)/σ konvergiert in Verteilung gegen N(0,1) – ohne Normalverteilungsannahme an X."
+    },
+    {
+     "title": "Anwendung",
+     "text": "Wahrscheinlichkeit für einen Mittelwert bei großem n: standardisieren mit σ/√n und dann Φ-Differenz bilden."
+    }
+   ],
+   "content_md": "## Erkennungsmerkmal\nNennt die Aufgabe keine Verteilung, aber ein großes n (`100 Würfe`, `n = 1000`) und fragt nach einer Wahrscheinlichkeit für einen Mittelwert oder eine relative Häufigkeit → ZGWS. Ist nur µ und σ² bekannt und die Verteilung beliebig, gefragt ist eine garantierte Schranke → Tschebyscheff. Ist eine Verteilungsfunktion vorgegeben und das p-Quantil gesucht → Umkehrfunktion F⁻¹.\n\n## Kern\n- p-Quantil: xp löst F(xp) = p, also xp = F⁻¹(p).\n- Tschebyscheff: P(|X − µ| < ε) ≥ 1 − σ²/ε², äquivalent P(|X − µ| ≥ ε) ≤ σ²/ε². Mit ε = kσ: ≥ 1 − 1/k² (k = 2: 0.7500; k = 3: 0.8889; k = 4: 0.9375; k = 5: 0.9600). Für die Normalverteilung sind die exakten Werte 0.9545, 0.9973, 0.9999.\n- Schwaches Gesetz der großen Zahlen (SGGZ): X1, X2, … i.i.d. mit E(Xi) = µ ⇒ P(|X̄n − µ| > ε) → 0 für alle ε > 0 (stochastische Konvergenz).\n- ZGWS: X1, X2, … i.i.d. mit E(Xi) = µ, Var(Xi) = σ² ⇒ √n·(X̄ − µ)/σ → N(0,1). Daraus folgt P(a < √n(X̄−µ)/σ ≤ b) → Φ(b) − Φ(a), also X̄ ≈ N(µ, σ²/n).\n- Empirische Verteilungsfunktion F̂n(x) = (1/n)·#(xi ≤ x); sie ist nach SGGZ konsistent für F(x) und nach ZGWS approximativ N(F(x), F(x)(1−F(x))/n).\n\n## Rechenbeispiel (Würfel, n = 100)\nX = Anzahl der Sechsen, Xi ~ B(1, 1/6), also µ = 1/6 und σ² = 5/36. Gesucht: P(10 < X ≤ 20) = P(0.1 < X̄ ≤ 0.2).\nStandardisieren mit √n/σ = 10/0.37268: untere Grenze (0.1 − 1/6)·10/0.37268 = −1.7888, obere Grenze (0.2 − 1/6)·10/0.37268 = 0.8944.\nP ≈ Φ(0.8944) − Φ(−1.7888) = 0.8143 − 0.0369 = 0.7774. Der exakte Binomialwert ist 0.8054 – die Näherung ist brauchbar, weil n = 100 groß ist.\nDasselbe Experiment mit Tschebyscheff: P(|X̄ − 1/6| ≥ 0.01) ≤ 5/(36·n·0.0001), für n = 10⁴ also ≤ 0.139, für n = 10⁶ ≤ 0.0014.\n\n## Klausurfalle\nTschebyscheff liefert nur eine Schranke, nie den exakten Wert; die Schranke wird schnell größer als 1 und damit unbrauchbar. Beim ZGWS den Faktor √n nicht vergessen und die Standardabweichung sauber wählen: Var(X) = n·p(1−p), aber Var(X̄) = p(1−p)/n. Bei der KS-Statistik ist die Verteilung unter H0 unabhängig von F0, solange F0 stetig ist (verteilungsinvariant) – deshalb genügt eine Tabelle für alle stetigen F0.",
+   "check": [
+    {
+     "q": "P(|X − µ| < ε) mit Var(X) = 9: untere Schranke für ε = 6?",
+     "a": "1 − 9/36 = 0.75; mit k = ε/σ = 2 also 1 − 1/4."
+    },
+    {
+     "q": "X ~ B(1, 1/6), n = 100. Wie lautet die ZGWS-Standardisierung für P(X̄ ≤ 0.2)?",
+     "a": "$(0{,}2 - \\frac{1}{6}) \\cdot \\frac{10}{0{,}37268} = 0{,}8944, also \\Phi(0{,}8944) = 0{,}8143.$"
+    },
+    {
+     "q": "Welche Verteilung hat F̂n(x) asymptotisch?",
+     "a": "N(F(x), F(x)(1−F(x))/n) – aus Y = 1{X ≤ x} ~ B(1, F(x)) und dem ZGWS."
+    },
+    {
+     "q": "Warum ist die KS-Statistik D verteilungsinvariant?",
+     "a": "F0(Xi) ist U(0,1)-verteilt; D hängt unter H0 nur von den Ui ab, nicht von F0."
+    },
+    {
+     "q": "Nennen Sie die Tschebyscheff-Schranke für P(|X̄ − µ| ≥ 0.01) bei n = 10⁶, σ² = 5/36.",
+     "a": "5/(36·10⁶·10⁻⁴) = 0.0014."
+    }
+   ],
+   "sources": [
+    "Stat2_1_Tschebyscheff_GWS.pdf S. 2–21",
+    "Stat_II_Kap1.pdf S. 1–34",
+    "Stat2_9_w.pdf S. 3–10",
+    "blätter 01–02 (Aufgabentypen, ohne Lösung)"
+   ]
+  },
+  {
+   "id": "statistik2-u02",
+   "title": "Parameterschätzung: ML, KQ, Erwartungstreue und MSE",
+   "hours": 1.5,
+   "goals": [
+    "ML-Schätzer für Bernoulli und Exponential von Hand herleiten",
+    "KQ-Schätzer für Erwartungswert und Regressionsgerade aufstellen",
+    "Erwartungstreue, Bias, MSE und Konsistenz prüfen und Schätzer vergleichen",
+    "Die Verzerrung der empirischen Varianz (Faktor (n−1)/n) erklären"
+   ],
+   "nuggets": [
+    {
+     "title": "Likelihood",
+     "text": "L(ϑ) = Π fϑ(xi), maximiert über log L; l'(ϑ) = 0 und l''(ϑ̂) < 0 sichern das Maximum."
+    },
+    {
+     "title": "ML-Resultate",
+     "text": "$B(1,p): \\hat{p} = \\bar{x}; Exp(\\lambda): \\hat{\\lambda} = \\frac{1}{\\bar{x}}; X \\sim N(\\mu,\\sigma^2): \\hat{\\mu} = \\bar{x}.$"
+    },
+    {
+     "title": "KQ",
+     "text": "Q(ϑ) = Σ{h(xi,ϑ) − yi}² minimieren; für h = µ ergibt sich µ̂ = ȳ, für die Gerade β̂1 = s̃xy/s̃x² und β̂0 = ȳ − β̂1·x̄."
+    },
+    {
+     "title": "MSE",
+     "text": "MSE(ϑ̂) = E[(ϑ̂ − ϑ)²] = Var(ϑ̂) + Bias²; bei Erwartungstreue ist MSE = Var."
+    },
+    {
+     "title": "Varianzschätzer",
+     "text": "E(σ̂²) = (n−1)/n·σ² (verzerrt); unverzerrt ist S² = (1/(n−1))·Σ(Xi − X̄)²."
+    },
+    {
+     "title": "Konsistenz",
+     "text": "P(|ϑ̂ − ϑ| ≥ ε) → 0; hinreichend ist MSE(ϑ̂) → 0, z. B. MSE(X̄) = σ²/n."
+    }
+   ],
+   "content_md": "## Erkennungsmerkmal\n`Bestimmen Sie den ML-Schätzer` → Likelihood aufstellen, logarithmieren, ableiten, null setzen, zweite Ableitung prüfen. `KQ-Schätzer für µ` oder `Regressionsgerade aus den Daten` → Q(ϑ) = Σ(yi − h(xi,ϑ))² minimieren. `Ist der Schätzer erwartungstreu?` → E(ϑ̂) ausrechnen und mit ϑ vergleichen. `Welcher Schätzer ist besser?` → MSE = Var + Bias² vergleichen.\n\n## Kern\n- Statistik = Funktion der Stichprobenvariablen; eine Statistik, die ϑ schätzt, heißt Schätzfunktion ϑ̂; der eingesetzte Zahlenwert ist die Schätzung.\n- ML: L(ϑ) = Π fϑ(xi) (diskret: Wahrscheinlichkeiten, stetig: Dichten), l(ϑ) = log L(ϑ) = Σ log fϑ(xi); l'(ϑ) = 0, l''(ϑ̂) < 0. Wegen der Monotonie des Logarithmus liegt das Maximum an derselben Stelle.\n- ML-Beispiele: B(1,p) ⇒ p̂ = x̄; Exp(λ) ⇒ λ̂ = 1/x̄.\n- KQ: Q(ϑ) = Σ{h(xi,ϑ) − yi}², Q' = 0, Q'' > 0. KQ braucht keine Verteilungsannahme.\n- Einfache Gerade: β̂1 = s̃xy/s̃x², β̂0 = ȳ − β̂1·x̄ mit s̃xy = (1/n)Σxiyi − x̄ȳ und s̃x² = (1/n)Σxi² − x̄².\n- Erwartungstreue: E(ϑ̂) = ϑ für alle ϑ; Verzerrung (Bias) = E(ϑ̂) − ϑ. Havariebeispiel: (1/(n+1))ΣXi hat Bias = −µ/(n+1).\n- MSE = E[(ϑ̂ − ϑ)²] = Var(ϑ̂) + Bias². MSE(X̄) = σ²/n < σ² = MSE(X1), also ist X̄ besser.\n- Konsistenz: P(|ϑ̂ − ϑ| ≥ ε) → 0. Nach Tschebyscheff gilt P(|ϑ̂ − ϑ| ≥ ε) ≤ MSE/ε², also genügt MSE → 0.\n\n## Rechenbeispiel\nGebrauchtwagen, n = 10: x̄ = 7 (Alter in Jahren), ȳ = 9 (Preis in T€), s̃xy = −5.9, s̃x² = 7.2.\nβ̂1 = −5.9/7.2 = −0.819; β̂0 = 9 − (−0.819)·7 = 14.733 ⇒ Gerade 14.733 − 0.819·x. Ein 4 Jahre alter Wagen kostet danach etwa 14.733 − 3.277 = 11.46 T€.\nML-Gegenprobe Bernoulli: L(p) = p^(n x̄)·(1−p)^(n−n x̄); l'(p) = n x̄/p − n(1−x̄)/(1−p) = 0 ⇒ p̂ = x̄.\nVerzerrung: bei n = 10 ist E(σ̂²) = 0.9·σ², der Bias beträgt −0.1·σ²; S² korrigiert genau mit dem Faktor n/(n−1).\n\n## Klausurfalle\nOhne Logarithmus wird die Ableitung von L unhandlich – und das Maximum bleibt dasselbe. Bei σ̂² wird der Nenner n mit n−1 verwechselt; die Verzerrung (n−1)/n·σ² ist genau der Grund für S². Ein erwartungstreuer Schätzer muss nicht den kleinsten MSE haben (σ̂² kann bei Normalverteilung trotz Bias einen kleineren MSE als S² haben). Konsistenz ist eine Aussage für n → ∞, nicht für die vorliegende Stichprobe.",
+   "check": [
+    {
+     "q": "X ~ Exp(λ), Stichprobe mit x̄ = 4. Wie lautet der ML-Schätzer für λ?",
+     "a": "λ̂ = 1/x̄ = 0.25."
+    },
+    {
+     "q": "Ist σ̂² = (1/n)Σ(Xi − X̄)² erwartungstreu für σ²?",
+     "a": "Nein, E(σ̂²) = (n−1)/n·σ²; der Bias ist −σ²/n. Erwartungstreu ist S² mit Nenner n−1."
+    },
+    {
+     "q": "n = 10, s̃xy = −5.9, s̃x² = 7.2, ȳ = 9, x̄ = 7. Bestimme die Regressionsgerade.",
+     "a": "β̂1 = −5.9/7.2 = −0.819; β̂0 = 9 + 0.819·7 = 14.733 ⇒ ŷ = 14.733 − 0.819x."
+    },
+    {
+     "q": "Warum ist X̄ besser für µ als X1, gemessen am MSE?",
+     "a": "MSE(X̄) = σ²/n, MSE(X1) = σ²; für jedes n > 1 ist σ²/n kleiner."
+    },
+    {
+     "q": "Was ist der MSE eines erwartungstreuen Schätzers?",
+     "a": "MSE = Var(ϑ̂), weil der Bias-Term entfällt."
+    }
+   ],
+   "sources": [
+    "Stat2_2_Parameterschaetzung.pdf S. 2–35",
+    "Stat2_9_w.pdf S. 11–15",
+    "blätter 03–04 (Aufgabentypen, ohne Lösung)"
+   ]
+  },
+  {
+   "id": "statistik2-u03",
+   "title": "Konfidenzintervalle für µ, σ² und p",
+   "hours": 2.0,
+   "goals": [
+    "Das zur Fragestellung passende KI (z, t, χ², asymptotisch) auswählen",
+    "KI für µ, σ² und einen Anteil p mit Zahlenwerten berechnen",
+    "Länge, Niveau und Stichprobenumfang zusammenbringen",
+    "Den Zusammenhang zwischen KI und Testentscheidung nutzen"
+   ],
+   "nuggets": [
+    {
+     "title": "σ² bekannt",
+     "text": "KI für µ: x̄ ± z_{1−α/2}·σ/√n (Normalverteilung, exakt)."
+    },
+    {
+     "title": "σ² unbekannt",
+     "text": "KI für µ: x̄ ± t_{n−1;1−α/2}·S/√n; t-Quantil immer größer als z, das KI also breiter."
+    },
+    {
+     "title": "Asymptotisch",
+     "text": "Beliebige Verteilung, n ≥ 30: x̄ ± z_{1−α/2}·S/√n."
+    },
+    {
+     "title": "Varianz",
+     "text": "KI für σ²: [(n−1)S²/χ²_{n−1;1−α/2}; (n−1)S²/χ²_{n−1;α/2}] – Quantile über Kreuz."
+    },
+    {
+     "title": "Anteil",
+     "text": "KI für p: p̂ ± z_{1−α/2}·√(p̂(1−p̂)/n)."
+    },
+    {
+     "title": "Länge",
+     "text": "Länge = 2·c·σ/√n, Schätzfehler ε = halbe Länge ⇒ n = (c·σ/ε)², aufrunden."
+    }
+   ],
+   "content_md": "## Erkennungsmerkmal\n`Konfidenzintervall für µ` → erst prüfen: ist σ² bekannt? Gilt Normalverteilung? Ist n groß? Daraus folgt z, t oder asymptotischer z-Wert. `KI für σ²` → χ² mit n−1 df. `KI für einen Anteil` → p̂ ± z·√(p̂(1−p̂)/n). `Wie groß muss n sein?` → Länge des KI nach n auflösen.\n\n## Kern\n- Definition: KI = [Vu; Vo] mit P(ϑ ∈ KI) = 1 − α; je größer α, desto kürzer das KI. Üblich sind 90 %, 95 %, 99 %.\n- (a) X ~ N(µ,σ²), σ² bekannt: x̄ ± z_{1−α/2}·σ/√n.\n- (b) X ~ N(µ,σ²), σ² unbekannt: S²(n−1)/σ² ~ χ²_{n−1} und (X̄−µ)√n/S ~ t_{n−1}, also x̄ ± t_{n−1;1−α/2}·S/√n.\n- (c) Varianz: [(n−1)S²/χ²_{n−1;1−α/2}; (n−1)S²/χ²_{n−1;α/2}].\n- (d)/(e) i.i.d., beliebige Verteilung, σ² bekannt oder unbekannt: x̄ ± z_{1−α/2}·(σ oder S)/√n; Faustregel n ≥ 30.\n- Anteil: p̂ = x̄, σ̂² = p̂(1−p̂)/n, also p̂ ± z_{1−α/2}·√(p̂(1−p̂)/n).\n- Die Grenzen hängen ab von der Stichprobe, der Standardabweichung des Schätzers, dem Niveau, der Verteilung des Schätzers und n.\n- KI und Test: H0: µ = µ0 wird zum Niveau α nicht abgelehnt ⇔ µ0 liegt im KI_{1−α}.\n\n## Rechenbeispiel\n1) X ~ N(µ,16), x̄ = 1, n = 4, 95 %: 1 ± 1.96·4/2 = 1 ± 3.92 ⇒ [−2.92; 4.92]. Mit n = 16: 1 ± 1.96·4/4 = 1 ± 1.96 ⇒ [−0.96; 2.96].\n2) Schrauben: n = 125, x̄ = 10.25, s = 0.3, α = 0.1 (z0.95 = 1.645): 10.25 ± 1.645·0.3/√125 = 10.25 ± 0.044 ⇒ [10.206; 10.294].\n3) Therapie: n = 60, 48 Erfolge, p̂ = 0.8, α = 0.1: 0.8 ± 1.645·√(0.16/60) = 0.8 ± 0.085 ⇒ [0.715; 0.885].\n4) σ²-KI: n = 15, S² = 4, α = 0.05, χ²14;0.975 = 26.119, χ²14;0.025 = 5.629 ⇒ [56/26.119; 56/5.629] = [2.144; 9.949].\n\n## Klausurfalle\nDer kritische Wert muss zur Verteilung und zum df passen: z bei bekanntem σ, t_{n−1} bei unbekanntem σ und Normalverteilung, χ² bei der Varianz. Beim χ²-KI stehen die Quantile über Kreuz (das große Quantil im Nenner des unteren Randes) – wer sie vertauscht, bekommt ein unsinniges Intervall. Für Anteile keine t-Verteilung verwenden; bei kleinen n und p nahe 0 oder 1 ist die Normalapproximation unzuverlässig (die Vorlesung zeigt für den Würfel: nominal 90 %, exakt nur 86 %).",
+   "check": [
+    {
+     "q": "X ~ N(µ,16), x̄ = 1, n = 4. Geben Sie das 95%-KI für µ an.",
+     "a": "$1 \\pm 1{,}96 \\cdot \\frac{4}{2} = 1 \\pm 3{,}92 \\Rightarrow [-2{,}92; 4{,}92].$"
+    },
+    {
+     "q": "n = 125, x̄ = 10.25, s = 0.3, α = 0.1. Wie lautet das asymptotische KI?",
+     "a": "10.25 ± 1.645·0.3/√125 = 10.25 ± 0.044 ⇒ [10.206; 10.294]."
+    },
+    {
+     "q": "n = 60, 48 Erfolge, α = 0.1. KI für p?",
+     "a": "p̂ = 0.8; 0.8 ± 1.645·√(0.16/60) = 0.8 ± 0.085 ⇒ [0.715; 0.885]."
+    },
+    {
+     "q": "n = 15, S² = 4, α = 0.05. KI für σ² (χ²14;0.975 = 26.119, χ²14;0.025 = 5.629)?",
+     "a": "[56/26{,}119; 56/5{,}629] = [2{,}144; 9{,}949]."
+    },
+    {
+     "q": "Welches KI ist breiter: mit $t_{n-1}$ oder mit z bei sonst gleichen Werten?",
+     "a": "Das t-Intervall, denn t_{n−1;1−α/2} > z_{1−α/2}."
+    }
+   ],
+   "sources": [
+    "Stat2_3_Konfidenzintervalle.pdf S. 2–22",
+    "Stat2_9_w.pdf S. 16",
+    "blätter 05–06 (Aufgabentypen, ohne Lösung)"
+   ]
+  },
+  {
+   "id": "statistik2-u04",
+   "title": "Testgrundlagen: Fehler 1./2. Art, Gütefunktion, p-Wert",
+   "hours": 1.5,
+   "goals": [
+    "Hypothesen, Niveau und Ablehnungsbereich eines Tests formulieren",
+    "Fehler 1. und 2. Art unterscheiden und die Gütefunktion berechnen",
+    "p-Wert aus der Teststatistik bestimmen und interpretieren",
+    "Stichprobenumfang für eine vorgegebene Fehler-2-Schranke dimensionieren"
+   ],
+   "nuggets": [
+    {
+     "title": "Fehlerarten",
+     "text": "Fehler 1. Art: H0 wird abgelehnt, obwohl sie wahr ist (α). Fehler 2. Art: H0 wird nicht abgelehnt, obwohl sie falsch ist (β). Macht = 1 − β."
+    },
+    {
+     "title": "Ablehnungsbereiche",
+     "text": "zweiseitig |t| > q_{1−α/2}; rechtsseitig t > q_{1−α}; linksseitig t < −q_{1−α}."
+    },
+    {
+     "title": "p-Wert",
+     "text": "$\\alpha^* < \\alpha \\Rightarrow H_0 \\text{ ablehnen. Gau\\ss: zweiseitig } 2(1-\\Phi(|t|)), \\text{ rechts } 1-\\Phi(t), \\text{ links } \\Phi(t).$"
+    },
+    {
+     "title": "Gütefunktion",
+     "text": "L(ϑ) = P_ϑ(H0 nicht ablehnen); G(ϑ) = 1 − L(ϑ) = P_ϑ(H0 ablehnen)."
+    },
+    {
+     "title": "Fehler 2. Art steuern",
+     "text": "L(µ) fällt monoton in n; größeres n oder größeres α verringert β."
+    },
+    {
+     "title": "Test und KI",
+     "text": "$H_0: \\mu = \\mu_0 \\text{ wird nicht abgelehnt } \\Leftrightarrow \\mu_0 \\in \\text{KI}_{1-\\alpha}.$"
+    }
+   ],
+   "content_md": "## Erkennungsmerkmal\n`Wie groß ist die Wahrscheinlichkeit, H0 nicht abzulehnen, wenn µ = …?` → Operationscharakteristik L(µ). `Wie groß muss n sein, damit der Fehler 2. Art höchstens β beträgt?` → n aus L(ϑ1) ≤ β bestimmen. `Entscheiden Sie mit dem p-Wert` → α* mit α vergleichen. `Wie sieht der Ablehnungsbereich aus?` → Seite der Hypothese prüfen (rechts, links, zweiseitig).\n\n## Kern\n- Testproblem H0: ϑ ∈ Θ0 gegen H1: ϑ ∈ Θ1, Θ0 und Θ1 disjunkt. Niveau α: P_ϑ(H0 ablehnen) ≤ α für alle ϑ ∈ Θ0.\n- Fehler 1. Art = falsche Ablehnung von H0; Fehler 2. Art = falsche Beibehaltung von H0. Beim Signifikanztest wird nur α kontrolliert.\n- Ablauf: Voraussetzungen prüfen → Hypothesen festlegen → Teststatistik und ihre Verteilung unter H0 → Stichprobe ziehen und Realisation berechnen → α und kritische Werte → Entscheidung und Interpretation.\n- p-Wert (empirisches Signifikanzniveau) α*: Wahrscheinlichkeit, ein mindestens so extremes Ergebnis zu erhalten, wenn H0 gerade noch gilt. Je kleiner α*, desto stärker die Evidenz gegen H0.\n- Operationscharakteristik L(ϑ) = P_ϑ(H0 nicht ablehnen): für ϑ ∈ Θ0 gleich 1 − α(ϑ), für ϑ ∈ Θ1 gleich β(ϑ). Gütefunktion G(ϑ) = 1 − L(ϑ).\n- Zweiseitiger Gauß-Test: L(µ) = Φ(z_{1−α/2} − (µ−µ0)√n/σ) − Φ(−z_{1−α/2} − (µ−µ0)√n/σ).\n- Vorgehen zur Kontrolle von β: Schranke β wählen, ϑ1 ∈ Θ1 fixieren, dann n (bei festem α) oder α (bei festem n) so bestimmen, dass L(ϑ1) ≤ β gilt.\n- Äquivalenz zum KI: H0: µ = µ0 nicht ablehnen ⇔ µ0 ∈ KI_{1−α}; analog für σ.\n\n## Rechenbeispiel\nKörpergröße X ~ N(µ, 64), µ0 = 145, n = 4, α = 0.05 (z0.975 = 1.96). Stichprobe x̄ = 140 ⇒ t = (140 − 145)·2/8 = −1.25, also |t| < 1.96: H0 nicht ablehnen. p-Wert: α* = 2(1 − Φ(1.25)) = 0.2113; abgelehnt würde erst für α > 0.2113.\nGütefunktion: L(145) = 0.95, L(143) = 0.9209, L(140) = 0.7605, L(135) = 0.2946. Bei µ = 135 ist die Macht G = 0.705.\nPlanung: mit µ = 140, β = 0.1, α = 0.05 liefert L(140) ≤ 0.1 das minimale n = 27 (L(140, n = 27) = 0.0989). Bei n = 4 müsste α auf 0.786 angehoben werden, damit L(140) ≤ 0.1 gilt – aussichtslos.\n\n## Klausurfalle\n`H0 nicht ablehnen` heißt nicht `H0 ist wahr`; ein Test kann H0 nie bestätigen. Der p-Wert ist nicht die Wahrscheinlichkeit, dass H0 stimmt. Bei L(µ) wird immer mit dem wahren µ gerechnet, nicht mit µ0; das Vorzeichen von (µ − µ0) im Standardisierungsterm ist die häufigste Rechenfalle. α und β lassen sich bei festem n nicht gleichzeitig beliebig klein machen – dafür muss n wachsen.",
+   "check": [
+    {
+     "q": "Gauß-Test, t = 2.3, rechtsseitig. Wie groß ist der p-Wert?",
+     "a": "α* = 1 − Φ(2.3) = 0.0107; bei α = 0.05 also H0 ablehnen."
+    },
+    {
+     "q": "Zweiseitiger Gauß-Test mit t = −1.25: p-Wert?",
+     "a": "α* = 2(1 − Φ(1.25)) = 0.2113."
+    },
+    {
+     "q": "µ0 = 145, σ = 8, n = 4, α = 0.05. Wie groß ist L(135)?",
+     "a": "0.2946; die Macht bei µ = 135 beträgt 0.705."
+    },
+    {
+     "q": "Was bedeutet G(143) = 0.08?",
+     "a": "Liegt der wahre Wert bei µ = 143, wird H0 nur mit 8 % Wahrscheinlichkeit abgelehnt (Fehler 2. Art 0.92)."
+    },
+    {
+     "q": "Warum sinkt der Fehler 2. Art mit wachsendem n?",
+     "a": "Die Verteilung von X̄ konzentriert sich mit σ/√n um µ; die Operationscharakteristik L(µ) fällt monoton in n."
+    }
+   ],
+   "sources": [
+    "Stat2_4_Signifikanztest.pdf S. 2–25",
+    "Stat2_9_w.pdf S. 17–22",
+    "blätter 07–08 (Aufgabentypen, ohne Lösung)"
+   ]
+  },
+  {
+   "id": "statistik2-u05",
+   "title": "Einstichproben-Tests: Gauß, t, asymptotisch, B(n,p), χ²",
+   "hours": 1.5,
+   "goals": [
+    "Aus Voraussetzungen den richtigen Einstichprobentest auswählen",
+    "Teststatistik berechnen, mit dem kritischen Wert vergleichen und entscheiden",
+    "p-Wert und Testentscheidung sauber formulieren",
+    "Den χ²-Test auf die Varianz von den Mittelwertstests abgrenzen"
+   ],
+   "nuggets": [
+    {
+     "title": "Gauß-Test",
+     "text": "X ~ N(µ,σ²), σ² bekannt: T = (x̄ − µ0)√n/σ ~ N(0,1)."
+    },
+    {
+     "title": "t-Test",
+     "text": "X ~ N(µ,σ²), σ² unbekannt: T = (x̄ − µ0)√n/S ~ t_{n−1}."
+    },
+    {
+     "title": "Asymptotisch",
+     "text": "X beliebig, n ≥ 30: T = (x̄ − µ0)√n/S, kritische Werte aus N(0,1)."
+    },
+    {
+     "title": "Anteil",
+     "text": "T = (p̂ − p0)√n/√(p0(1−p0)) ~ N(0,1) unter H0; Faustregel n ≥ 100."
+    },
+    {
+     "title": "Varianztest",
+     "text": "T = (n−1)S²/σ0² ~ χ²_{n−1}; Ablehnung, wenn t außerhalb von [χ²_{n−1;α/2}; χ²_{n−1;1−α/2}] liegt."
+    }
+   ],
+   "content_md": "## Erkennungsmerkmal\nEinstichprobe, Frage nach dem Erwartungswert: σ² bekannt → Gauß-Test (z); σ² unbekannt, aber X normalverteilt → t-Test; Verteilung beliebig, n ≥ 30 → asymptotischer Test mit z-Quantilen. Frage nach einem Anteil → Test auf p = p0. Frage nach der Streuung → χ²- Test mit n−1 df. Immer zuerst die Voraussetzungen und die Richtung der Hypothese notieren.\n\n## Kern\n| Test | Voraussetzung | Teststatistik | Verteilung unter H0 |\n|---|---|---|---|\n| Gauß | X ~ N(µ,σ²), σ² bekannt | T = (x̄ − µ0)√n/σ | N(0,1) |\n| t | X ~ N(µ,σ²), σ² unbekannt | T = (x̄ − µ0)√n/S | t_{n−1} |\n| asymptotisch | X ~ F beliebig, n ≥ 30 | T = (x̄ − µ0)√n/S | N(0,1) approx. |\n| Anteil | Xi ~ B(1,p) | T = (p̂ − p0)√n/√(p0(1−p0)) | N(0,1), n ≥ 100 |\n| Varianz | X ~ N(µ,σ²) | T = (n−1)S²/σ0² | χ²_{n−1} |\n\n- Kritische Werte: z_{1−α/2} bzw. t_{n−1;1−α/2} (zweiseitig); z_{1−α} bzw. t_{n−1;1−α} (rechts); negativ für die linke Seite. Beim Varianztest t < χ²_{n−1;α/2} oder t > χ²_{n−1;1−α/2}.\n- Beim Anteiltest wird unter H0 die Varianz p0(1−p0) eingesetzt, nicht p̂(1−p̂).\n- Varianztest-Hypothesen werden in der Vorlesung als σ = σ0 geschrieben, die Statistik verwendet aber σ0² und S².\n- p-Wert: α* < α ⇒ H0 ablehnen; bei t- und χ²-Tests ist α* aus der jeweiligen Verteilung zu bestimmen.\n\n## Rechenbeispiel\n1) Gauß-Test, Körpergröße: X ~ N(µ,64), µ0 = 145, n = 4, x̄ = 140, α = 0.05: t = −5·2/8 = −1.25; |t| < z0.975 = 1.96, H0 nicht ablehnen (p = 0.2113).\n2) Anteil: n = 100, 22 Treffer, H0: p = 1/6 gegen p ≠ 1/6, α = 0.05: t = (0.22 − 0.1667)·10/√(0.1667·0.8333) = 1.431; |t| < 1.96, H0 nicht ablehnen (p = 0.152).\n3) Varianztest: n = 15, S² = 1.8, H0: σ² = 1, α = 0.05: t = 14·1.8 = 25.2; χ²14;0.975 = 26.119, χ²14;0.025 = 5.629; 25.2 liegt im Bereich, H0 nicht ablehnen (p = 0.0653).\n\n## Klausurfalle\nz-Quantile bei unbekanntem σ und kleinem n zu verwenden ist der klassische Fehler – dort ist t_{n−1} nötig und das Intervall breiter. Beim Anteiltest p0 und p̂ in der Varianz vertauschen ändert die Statistik deutlich. Beim χ²-Test ist die Ablehnung zweiseitig, obwohl die Verteilung einseitig ist; wer nur t > χ²_{14;0.95} prüft, lehnt zu selten ab. Die Faustregel n ≥ 30 gilt nicht bei stark schiefen Verteilungen oder sehr kleinem α.",
+   "check": [
+    {
+     "q": "X ~ N(µ,64), n = 4, x̄ = 140, µ0 = 145. Teststatistik und Entscheidung bei α = 0.05?",
+     "a": "$t = \\frac{(140-145)\\cdot 2}{8} = -1{,}25; |t| < 1{,}96 \\Rightarrow H_0 \\text{ nicht ablehnen, } p = 0{,}2113.$"
+    },
+    {
+     "q": "n = 100, 22 Treffer, p0 = 1/6. Wie groß ist die Teststatistik?",
+     "a": "$\\frac{(0{,}22 - 0{,}1667)\\cdot 10}{\\sqrt{0{,}1667\\cdot 0{,}8333}} = 1{,}431.$"
+    },
+    {
+     "q": "n = 15, S² = 1.8, σ0² = 1, α = 0.05. Entscheidung mit χ²14;0.975 = 26.119 und χ²14;0.025 = 5.629?",
+     "a": "t = 14·1.8 = 25.2 liegt in [5.629; 26.119] ⇒ H0 nicht ablehnen, p = 0.0653."
+    },
+    {
+     "q": "Welche Varianz steht im Nenner des Anteilstests?",
+     "a": "p0(1−p0) unter H0, nicht p̂(1−p̂)."
+    },
+    {
+     "q": "Wann darf man beim Test auf µ die z-Quantile verwenden, obwohl σ unbekannt ist?",
+     "a": "Wenn die Verteilung beliebig und n ≥ 30 ist (asymptotischer Test, ZGWS)."
+    }
+   ],
+   "sources": [
+    "Stat2_4_Signifikanztest.pdf S. 7–13, 26–30",
+    "Stat2_9_w.pdf S. 23–27",
+    "blätter 09–10 (Aufgabentypen, ohne Lösung)"
+   ]
+  },
+  {
+   "id": "statistik2-u06",
+   "title": "Zweistichproben-Tests: gepoolter t-Test, Welch-Test, F-Test",
+   "hours": 1.5,
+   "goals": [
+    "Bei zwei unabhängigen Stichproben zwischen gepooltem t-Test, Welch-Test und F-Test unterscheiden",
+    "Die gepoolte Varianz und die Welch-Freiheitsgrade berechnen",
+    "Teststatistik, kritischen Wert und Entscheidung für alle drei Verfahren aufschreiben",
+    "Die Eigenschaften der F-Verteilung kennen"
+   ],
+   "nuggets": [
+    {
+     "title": "Gepoolter t-Test",
+     "text": "Bei σ1² = σ2² = σ²: σ̃² = ((n1−1)S1² + (n2−1)S2²)/(n1+n2−2), T = (x̄1 − x̄2)/√(σ̃²(1/n1 + 1/n2)) ~ t_{n1+n2−2}."
+    },
+    {
+     "title": "Welch-Test",
+     "text": "Bei σ1² ≠ σ2²: T = (x̄1 − x̄2)/√(S1²/n1 + S2²/n2), angenähert t_df mit df = (1+R)²/(R²/(n1−1) + 1/(n2−1)), R = n2S1²/(n1S2²)."
+    },
+    {
+     "title": "F-Test",
+     "text": "Varianzvergleich: T = S1²/S2² ~ F_{n1−1,n2−1}; H0 ablehnen, wenn t außerhalb [F_{α/2}; F_{1−α/2}] liegt."
+    },
+    {
+     "title": "F-Verteilung",
+     "text": "E(F) = n/(n−2) für n > 2; T ~ t_n ⇒ T² ~ F_{1,n}; (X/m)/(Y/n) ~ F_{m,n} für unabhängige χ²-Variablen."
+    },
+    {
+     "title": "Welche Seite",
+     "text": "H1: µ1 < µ2 ist linksseitig; der kritische Wert ist −t_{df;1−α}."
+    }
+   ],
+   "content_md": "## Erkennungsmerkmal\nZwei unabhängige Stichproben, Frage nach den Erwartungswerten. Wird σ1² = σ2² unterstellt → Zweistichproben-t-Test mit gepoolter Varianz. Sind die Varianzen verschieden (oder steht es nicht fest) → Welch-Test. Wird direkt nach dem Streuungsunterschied gefragt → F-Test. Gleiche Einheiten vor/nach einer Behandlung → verbundene Stichproben (nächste Einheit).\n\n## Kern\n- Annahme: X1 ~ N(µ1, σ1²), X2 ~ N(µ2, σ2²), alle Beobachtungen unabhängig; Schätzer für µ1 − µ2 ist X̄1 − X̄2 mit Var(X̄1 − X̄2) = σ1²/n1 + σ2²/n2.\n- Gepoolter t-Test (σ1² = σ2² = σ²): σ̃² = ((n1−1)S1² + (n2−1)S2²)/(n1+n2−2); (n1+n2−2)σ̃²/σ² ~ χ²_{n1+n2−2}; T = (x̄1 − x̄2)/√(σ̃²(1/n1 + 1/n2)) ~ t_{n1+n2−2}.\n- Welch-Test: T = (x̄1 − x̄2)/√(S1²/n1 + S2²/n2), angenähert t_df; df = (1+R)²/(R²/(n1−1) + 1/(n2−1)) mit R = n2S1²/(n1S2²). Achtung: R ist nicht der Quotient der Varianzen, sondern mit vertauschten Stichprobenumfängen.\n- F-Test: T = S1²/S2² ~ F_{n1−1,n2−1} unter σ1² = σ2²; Ablehnung, wenn t < F_{n1−1,n2−1;α/2} oder t > F_{n1−1,n2−1;1−α/2}.\n- Eigenschaften F-Verteilung: E(F) = n/(n−2) für n > 2; T² ~ F_{1,n} für T ~ t_n; Verhältnis zweier unabhängiger χ²/m ergibt F; für n → ∞ geht F_{m,n} gegen χ²_m/m.\n- Ablehnungsbereiche: zweiseitig |t| > t_{df;1−α/2}; rechtsseitig t > t_{df;1−α}; linksseitig t < −t_{df;1−α}.\n\n## Rechenbeispiel\n1) Orcs und Elben (n1 = 20, x̄1 = 2100; n2 = 30, x̄2 = 2105; σ̃ = 43.33; α = 0.05): t = (2100−2105)/√(43.33²·(1/20+1/30)) = −0.400; kritisch t48;0.975 = 2.011 ⇒ H0 nicht ablehnen.\n2) Aktienrenditen vor/nach Krise (n1 = 115, x̄1 = 6.5, s1 = 0.4; n2 = 110, x̄2 = 8.14, s2 = 0.78; α = 0.01, H1: µ1 < µ2): t = (6.5−8.14)/√(0.4²/115 + 0.78²/110) = −19.71. R = (0.4²·110)/(0.78²·115) = 0.2516, df = 1.2516²/(0.2516²/114 + 1/109) = 161.0; kritisch −t161;0.99 ≈ −2.350 ⇒ H0 ablehnen.\n3) Varianzen: s1² = 1312 (n = 20), s2² = 1435 (n = 30): t = 1312/1435 = 0.914; F19;29;0.025 = 0.416, F19;29;0.975 = 2.231 ⇒ H0 nicht ablehnen.\n\n## Klausurfalle\nDer df des Welch-Tests ist nicht n1+n2−2, sondern die Formel mit R – und R hat im Zähler n2·S1². Beim F-Test entscheidet die Reihenfolge: vertauscht man Zähler und Nenner, vertauschen sich auch die Quantile (F_{ν1,ν2;1−α} ist nicht 1/F_{ν1,ν2;α} mit denselben df, sondern 1/F_{ν2,ν1;α}). Bei einseitiger Fragestellung das negative Vorzeichen des kritischen Werts nicht vergessen (z. B. −2.350).",
+   "check": [
+    {
+     "q": "$n_1 = 20, n_2 = 30, \\bar{x}_1 = 2100, \\bar{x}_2 = 2105, \\tilde{\\sigma} = 43{,}33.\\text{ Wie groß ist } t?$",
+     "a": "t = −5/√(43.33²·(1/20+1/30)) = −0.400."
+    },
+    {
+     "q": "Welcher Test ist bei σ1² ≠ σ2² zu verwenden?",
+     "a": "Der Welch-Test mit T = (x̄1 − x̄2)/√(S1²/n1 + S2²/n2) und angenäherten t_df."
+    },
+    {
+     "q": "n1 = 20, n2 = 30, s1² = 1312, s2² = 1435. Teststatistik des F-Tests?",
+     "a": "$t = \\frac{1312}{1435} = 0{,}914; H_0\\text{ bei } \\alpha = 0{,}05\\text{ nicht ablehnen, da } 0{,}914\\text{ in } \\left[0{,}416; 2{,}231\\right]\\text{ liegt.}$"
+    },
+    {
+     "q": "Definiere R im Welch-Test.",
+     "a": "R = n2·S1²/(n1·S2²)."
+    },
+    {
+     "q": "Warum gilt T² ~ F_{1,n} für T ~ t_n?",
+     "a": "Weil t_n als N(0,1)/√(χ²_n/n) definiert ist und das Quadrat damit (χ²_1/1)/(χ²_n/n) ergibt."
+    }
+   ],
+   "sources": [
+    "Stat2_5_Zweistichprobentests.pdf S. 2–17",
+    "Stat2_9_w.pdf S. 28–30",
+    "blätter 11–12 (Aufgabentypen, ohne Lösung)"
+   ]
+  },
+  {
+   "id": "statistik2-u07",
+   "title": "Verbundene Stichproben: Differenzen-t-Test",
+   "hours": 1.0,
+   "goals": [
+    "Erkennen, wann verbundene statt unabhängige Stichproben vorliegen",
+    "Die Differenzen D = X1 − X2 bilden und den Differenzen-t-Test rechnen",
+    "Die Varianz der Differenz mit der Kovarianz erklären"
+   ],
+   "nuggets": [
+    {
+     "title": "Differenzen bilden",
+     "text": "Bei Paaren (z. B. vorher/nachher) rechne Di = X1i − X2i und teste diese Differenzen als neue Stichprobe."
+    },
+    {
+     "title": "Teststatistik",
+     "text": "$T = \\sqrt{n} \\cdot \\bar{D}/S_D \\sim t_{n-1}, \\text{ mit } S_D^2 = \\frac{1}{n-1} \\cdot \\sum (D_i - \\bar{D})^2.$"
+    },
+    {
+     "title": "Varianz der Differenz",
+     "text": "Var(X1 − X2) = σ1² + σ2² − 2·Cov(X1,X2); bei starker positiver Korrelation ist die Differenz viel weniger variabel."
+    },
+    {
+     "title": "df",
+     "text": "df = n − 1, wobei n die Anzahl der Paare ist – nicht 2n − 2."
+    }
+   ],
+   "content_md": "## Erkennungsmerkmal\nDieselben Merkmalsträger werden zweimal gemessen (vorher/nachher, Statistik I und II bei denselben Studierenden, Marathonzeit vor und nach dem Trainingslager), oder die Aufgabe nennt ausdrücklich Paare. Dann ist es ein verbundener Test: aus den Paaren werden Differenzen gebildet und wie eine Einstichprobe behandelt. Fehlt die Paarung (zwei getrennte Gruppen) → u06.\n\n## Kern\n- Daten: (X1i, X2i) bzw. Di = X1i − X2i für i = 1, …, n; die Di seien i.i.d. und D ~ N(µ, σ²).\n- Var(X1 − X2) = Var(X1) + Var(X2) − 2·Cov(X1, X2). Sind X1, X2 bei Paarung stark positiv korreliert, wird die Differenzvarianz klein – das erhöht die Macht gegenüber dem unverbundenen Test.\n- Testproblem: H0: µ1 = µ2 (≤, ≥) gegen H1: µ1 ≠ µ2 (>, <); äquivalent zu H0: µ_D = 0.\n- Teststatistik: T = √n·D̄/S_D mit S_D² = (1/(n−1))·Σ(Di − D̄)²; unter H0 ist T ~ t_{n−1}.\n- Kritische Werte: t_{n−1;1−α/2} (zweiseitig), t_{n−1;1−α} (rechts), −t_{n−1;1−α} (links).\n- Weil die Di normalverteilt sind, lassen sich alle bekannten Einstichproben-Verfahren direkt anwenden (auch KI und Prognose im Sinne von u03/u05).\n\n## Rechenbeispiel (Cholesterin, n = 10)\nDifferenzen di (vor − nach): 3, 15, 5, 9, −12, 21, 19, −6, −7, 12. Summe = 59, also D̄ = 5.9; Σdi² = 1515, damit S_D² = (1515 − 10·5.9²)/9 = 129.66 und S_D = 11.387.\nTestproblem: H0: µ1 ≤ µ2 gegen H1: µ1 > µ2 (Sinken des Cholesterins bei H1), α = 0.1.\nT = √10·5.9/11.387 = 1.639; kritischer Wert t9;0.9 = 1.383. Wegen 1.639 > 1.383 wird H0 abgelehnt (p = 0.0679 < 0.1): Die Werte sind nach der Behandlung systematisch niedriger.\n\n## Klausurfalle\nDer Klassiker ist der Griff zum Zweistichproben-t-Test: das halbiert den df-Ansatz falsch (dort n1+n2−2, hier n−1) und ignoriert die Paarung. Die Differenzrichtung muss zur Hypothese passen: H1: µ1 > µ2 bedeutet D̄ > 0 und damit einen rechtsseitigen Test. Wer nach `X2 − X1` differenziert, dreht das Vorzeichen und muss die Seite wechseln. `Nicht ablehnen` bei α = 0.05 heißt hier nichts über α = 0.1 – der Test ist niveauabhängig.",
+   "check": [
+    {
+     "q": "n = 10 Paare, d̄ = 5.9, Σdi² = 1515. Wie groß ist S_D²?",
+     "a": "(1515 − 10·34.81)/9 = 1166.9/9 = 129.66, also S_D = 11.387."
+    },
+    {
+     "q": "Wie lautet die Teststatistik und ihr Wert bei d̄ = 5.9, S_D = 11.387?",
+     "a": "T = √10·5.9/11.387 = 1.639."
+    },
+    {
+     "q": "Kritischer Wert für H1: µ1 > µ2, n = 10, α = 0.1?",
+     "a": "t9;0.9 = 1.383; 1.639 > 1.383 ⇒ H0 ablehnen."
+    },
+    {
+     "q": "Wie viele Freiheitsgrade hat der Differenzen-t-Test bei 10 Paaren?",
+     "a": "df = n − 1 = 9."
+    },
+    {
+     "q": "Warum ist ein verbundener Test bei stark positiv korrelierten Paaren wirksamer?",
+     "a": "Var(X1 − X2) = σ1² + σ2² − 2Cov; mit großem Cov wird die Differenzvarianz und damit der Standardfehler klein."
+    }
+   ],
+   "sources": [
+    "Stat2_5_Zweistichprobentests.pdf S. 18–20",
+    "Stat2_9_w.pdf S. 31",
+    "blätter 12–13 (Aufgabentypen, ohne Lösung)"
+   ]
+  },
+  {
+   "id": "statistik2-u08",
+   "title": "Korrelationstests: Bravais-Pearson und Spearman",
+   "hours": 1.5,
+   "goals": [
+    "Test auf ρ = 0 und auf beliebiges ρ0 (Fisher-Z) durchführen",
+    "Den Spearman-Test für ordinale Daten anwenden",
+    "Wissen, wann ρ = 0 Unabhängigkeit impliziert",
+    "Die Fisher-Z-Transformation als Varianzstabilisierung erklären"
+   ],
+   "nuggets": [
+    {
+     "title": "ρ = 0",
+     "text": "$T = \\sqrt{n-2} \\cdot \\hat{\\rho}/\\sqrt{1-\\hat{\\rho}^2} \\sim t_{n-2}; \\text{ Ablehnung bei } |t| > t_{n-2;1-\\alpha/2}.$"
+    },
+    {
+     "title": "Beliebiges ρ0",
+     "text": "$Fisher-Z: T = \\frac{1}{2} \\cdot \\ln\\left[\\frac{(1+\\hat{\\rho})(1-\\rho_0)}{(1-\\hat{\\rho})(1+\\rho_0)}\\right] \\cdot \\sqrt{n-3} \\sim N(0,1) \\text{ asymptotisch}.$"
+    },
+    {
+     "title": "Fisher-Transformation",
+     "text": "W = ½·ln((1+ρ̂)/(1−ρ̂)), E(W) ≈ ½·ln((1+ρ)/(1−ρ)), Var(W) ≈ 1/(n−3)."
+    },
+    {
+     "title": "Unabhängigkeit",
+     "text": "ρ = 0 impliziert Unabhängigkeit nur bei zweidimensionaler Normalverteilung; Unabhängigkeit ⇒ ρ = 0 gilt immer."
+    },
+    {
+     "title": "Spearman",
+     "text": "$T = \\frac{1}{2} \\cdot \\ln\\left(\\frac{1+\\hat{R}_{XY}}{1-\\hat{R}_{XY}}\\right) \\cdot \\sqrt{\\frac{n-3}{1{,}06}} \\sim N(0,1) \\text{ asymptotisch unter } H_0.$"
+    }
+   ],
+   "content_md": "## Erkennungsmerkmal\nZwei metrische Merkmale, Frage `besteht ein Zusammenhang?` → Bravais-Pearson. Wird `keine Korrelation` (ρ = 0) geprüft → t-Test mit n−2 df; wird ein bestimmter Wert ρ0 ≠ 0 geprüft (oder ein KI für ρ gesucht) → Fisher-Z mit z-Quantilen. Sind die Daten ordinal oder geht es um monotone Zusammenhänge → Spearman (Ränge). Zwei kategoriale Merkmale → χ²-Unabhängigkeitstest (nächste Einheit).\n\n## Kern\n- Es sei (X,Y) zweidimensional normalverteilt mit Erwartungswerten µx, µy, Varianzen σx², σy²; ρ = Cor(X,Y) = Cov(X,Y)/(σxσy).\n- Schätzer: ρ̂ = SXY/(SX·SY) mit SX², SY², SXY jeweils mit Nenner n−1.\n- Testproblem H0: ρ = 0 (d. h. X und Y unabhängig) gegen H1: ρ ≠ 0: T = √(n−2)·ρ̂/√(1−ρ̂²) ~ t_{n−2}. Ablehnung bei |t| > t_{n−2;1−α/2}.\n- Testproblem H0: ρ = ρ0 gegen H1: ρ ≠ ρ0: T = ½·ln[((1+ρ̂)(1−ρ0))/((1−ρ̂)(1+ρ0))]·√(n−3) ~ N(0,1) asymptotisch; Ablehnung bei |t| > z_{1−α/2}.\n- Fisher-Z ist eine Varianzstabilisierung: ρ̂ ist bei ρ ≠ 0 schief und nicht normalverteilt, W = atanh(ρ̂) ist es asymptotisch; Verbesserung für kleine n: W* = W − (3W + ρ̂)/(4(n−1)).\n- Spearman: Ränge R(Xi), R(Yi), R̄ = (n+1)/2, RXY wie ein Korrelationskoeffizient der Ränge; T = ½·ln((1+RXY)/(1−RXY))·√((n−3)/1.06) ~ N(0,1) asymptotisch (Fieller et al. 1957).\n- Merke: X, Y unabhängig ⇒ ρ = 0, aber ρ = 0 ⇒ Unabhängigkeit nur zusammen mit zweidimensionaler Normalverteilung.\n\n## Rechenbeispiel (Größe Kind vs. Größe Vater)\nn = 25, x̄ = 113.12, sx = 4.352, ȳ = 177.48, sy = 5.237, ρ̂ = 0.46168, α = 0.05.\nH0: ρ = 0 gegen H1: ρ ≠ 0: t = √23·0.46168/√(1 − 0.21315) = 2.496; kritisch t23;0.975 = 2.069 ⇒ H0 ablehnen (p = 0.0202).\nFisher-Z derselben Daten: W = 0.5·ln(1.46168/0.53832) = 0.4994, T = 0.4994·√22 = 2.343 > z0.975 = 1.96 ⇒ ebenfalls Ablehnung (p = 0.019).\n\n## Klausurfalle\nDen t-Test mit n−2 df nur für ρ0 = 0 verwenden; für ρ0 ≠ 0 ist die Verteilung nicht t, sondern normalverteilt nach Fisher-Z. Bei Spearman den Faktor 1.06 im Nenner lassen (er steht in der Wurzel) und die Ränge vergeben – nicht die Rohwerte einsetzen. ρ̂ = 0 als Beweis für Unabhängigkeit zu verkaufen ist ohne Normalverteilungsannahme falsch (Gegenbeispiel: Y = X²). Bei kleinen Stichproben ist auch der p-Wert nur approximativ.",
+   "check": [
+    {
+     "q": "n = 25, ρ̂ = 0.46168. Wie groß ist die t-Statistik für H0: ρ = 0?",
+     "a": "$t = \\sqrt{23} \\cdot 0{,}46168/\\sqrt{1-0{,}21315} = 2{,}496.$"
+    },
+    {
+     "q": "Kritischer Wert für α = 0.05 bei n = 25 und was folgt?",
+     "a": "$t_{23;0.975} = 2.069; 2.496 > 2.069 \\Rightarrow H_0 \\text{ ablehnen } (p = 0.0202).$"
+    },
+    {
+     "q": "Wie lautet die Fisher-Z-Statistik für ρ̂ = 0.46168, n = 25?",
+     "a": "$W = 0.5\\cdot\\ln\\left(\\frac{1.46168}{0.53832}\\right) = 0.4994; T = 0.4994\\cdot\\sqrt{22} = 2.343.$"
+    },
+    {
+     "q": "Wann folgt aus ρ = 0 die Unabhängigkeit?",
+     "a": "Nur bei zweidimensionaler Normalverteilung; allgemein gilt nur Unabhängigkeit ⇒ ρ = 0."
+    },
+    {
+     "q": "Welche Verteilung hat die Spearman-Statistik asymptotisch?",
+     "a": "N(0,1); deshalb wird mit z_{1−α/2} entschieden."
+    }
+   ],
+   "sources": [
+    "Stat2_6_TestZusammenhang.pdf S. 3–11",
+    "Stat2_9_w.pdf S. 32–33",
+    "blätter 13 (Aufgabentypen, ohne Lösung)"
+   ]
+  },
+  {
+   "id": "statistik2-u09",
+   "title": "χ²-Unabhängigkeitstest und Kontingenztafeln",
+   "hours": 1.0,
+   "goals": [
+    "Kontingenztafeln aufstellen und erwartete Häufigkeiten berechnen",
+    "Die χ²-Statistik und die Freiheitsgrade (k−1)(l−1) bestimmen",
+    "Die Faustregel zur Approximation prüfen"
+   ],
+   "nuggets": [
+    {
+     "title": "Teststatistik",
+     "text": "T = Σ (nij − ni·n·j/n)²/(ni·n·j/n) über alle i, j; erwartete Häufigkeit = Zeilensumme · Spaltensumme / n."
+    },
+    {
+     "title": "Verteilung",
+     "text": "T ~ χ²_{(k−1)(l−1)} asymptotisch unter H0; Ablehnung bei t > χ²_{(k−1)(l−1);1−α}."
+    },
+    {
+     "title": "Faustregel",
+     "text": "Die Approximation gilt als brauchbar, wenn ni··n·j ≥ 5n für alle i, j, also die erwartete Häufigkeit mindestens 5 ist."
+    },
+    {
+     "title": "Einsatzbereich",
+     "text": "Zwei diskrete Merkmale mit endlich vielen Ausprägungen; stetige Merkmale lassen sich nach Klassenbildung ebenfalls testen."
+    }
+   ],
+   "content_md": "## Erkennungsmerkmal\nZwei Merkmale, die nur in Kategorien vorliegen (Berufsgruppe und sportliche Aktivität, Geschlecht und Zustimmung, Rauchstatus und Erkrankung) und Frage nach `Zusammenhang` bzw. `Unabhängigkeit` → χ²-Unabhängigkeitstest von Pearson. Ein Merkmal und eine vorgegebene Verteilung → χ²-Anpassungstest (u10). Beide metrisch → Korrelationstest (u08).\n\n## Kern\n- X hat k Ausprägungen a1, …, ak, Y hat l Ausprägungen b1, …, bl; nij = absolute Häufigkeit der Kombination (ai, bj), n = Σnij, Zeilensummen ni·, Spaltensummen n·j.\n- Testproblem: H0: X und Y sind unabhängig gegen H1: X und Y sind nicht unabhängig.\n- Erwartete Häufigkeit unter H0: eij = ni··n·j/n (zeilenweise aus der Tafel).\n- Teststatistik: T = Σ (nij − eij)²/eij; unter H0 gilt asymptotisch T ~ χ²_{(k−1)(l−1)}.\n- Ablehnung: t > χ²_{(k−1)(l−1);1−α}. Der Test ist immer oberhalb der Schwelle – es gibt hier keinen zweiseitigen Fall.\n- Faustregel für die Approximation: ni··n·j ≥ 5n für alle i, j.\n- Der Test funktioniert auch für stetige Merkmale, wenn man sie vorher in Klassen einteilt; die Klassenbildung darf nicht von den Daten abhängen.\n- Verwandt, aber eigenständig: (modifizierter) χ²-Anpassungstest mit df = r−1 bzw. r−1−l.\n\n## Rechenbeispiel\nBerufsgruppe (k = 5) und sportliche Tätigkeit (l = 3), n = 1000; Zeilensummen 430, 340, 90, 50, 90; Spaltensummen 507, 279, 214. Für die Zelle (1,1) ist e11 = 430·507/1000 = 218.01, der Beitrag (240 − 218.01)²/218.01 = 2.22.\nÜber alle 15 Zellen ergibt sich t = 38.55. df = (5−1)(3−1) = 8; χ²8;0.95 = 15.51; 38.55 > 15.51 ⇒ Unabhängigkeitsannahme wird abgelehnt (p = 6.0·10⁻⁶).\nMini-Beispiel 2×2: Tafel 40/20 oben, 10/30 unten (n = 100, Zeilensummen 60/40, Spaltensummen 50/50): eij = 30, 30, 20, 20; t = 100/30 + 100/30 + 100/20 + 100/20 = 16.667; df = 1, χ²1;0.95 = 3.841 ⇒ ablehnen (p = 4.5·10⁻⁵).\n\n## Klausurfalle\nDie erwarteten Häufigkeiten werden aus den Randsummen der beobachteten Tafel gebildet – nicht aus irgendwelchen theoretischen Wahrscheinlichkeiten (das wäre der Anpassungstest). df = (k−1)(l−1) und nicht k·l−1. Kleine erwartete Häufigkeiten (< 5) machen die Approximation unzuverlässig; dann Zellen zusammenfassen. `H0 nicht ablehnen` heißt nicht `Unabhängigkeit bewiesen`, sondern nur `kein Widerspruch zu den Daten`.",
+   "check": [
+    {
+     "q": "$2\\times2\\text{-Tafel mit } 40/20/10/30,\\ n = 100.\\ \\text{Wie lauten die erwarteten Häufigkeiten?}$",
+     "a": "Zeilen 60/40, Spalten 50/50 ⇒ e = 30, 30, 20, 20."
+    },
+    {
+     "q": "Wie groß ist die χ²-Statistik in diesem Beispiel und welche Entscheidung folgt bei α = 0.05?",
+     "a": "t = 16.667, df = 1, χ²1;0.95 = 3.841 ⇒ H0 ablehnen (p = 4.5·10⁻⁵)."
+    },
+    {
+     "q": "Berufsgruppe × Sport: k = 5, l = 3, t = 38.55. Freiheitsgrade und Entscheidung?",
+     "a": "df = 8; χ²8;0.95 = 15.51; 38.55 > 15.51 ⇒ ablehnen."
+    },
+    {
+     "q": "Wie lautet die Faustregel für die erwarteten Häufigkeiten?",
+     "a": "ni··n·j ≥ 5n, also jede erwartete Häufigkeit mindestens 5."
+    },
+    {
+     "q": "Wann ist der χ²-Unabhängigkeitstest nicht direkt anwendbar?",
+     "a": "Wenn die erwarteten Häufigkeiten zu klein sind; dann Zellen zusammenlegen oder exakte Tests nutzen."
+    }
+   ],
+   "sources": [
+    "Stat2_6_TestZusammenhang.pdf S. 12–15",
+    "Stat2_9_w.pdf S. 34",
+    "blätter 13 (Aufgabentypen, ohne Lösung)"
+   ]
+  },
+  {
+   "id": "statistik2-u10",
+   "title": "Anpassungstests: Kolmogorov-Smirnov und χ²-Anpassung",
+   "hours": 1.5,
+   "goals": [
+    "Den KS-Test für eine vollständig vorgegebene stetige Verteilung rechnen",
+    "Die KS-Statistik aus der sortierten Stichprobe bestimmen",
+    "Den χ²-Anpassungstest für diskrete Merkmale und Klassen durchführen",
+    "Kritische Werte aus der Tabelle ablesen und die Entscheidung formulieren"
+   ],
+   "nuggets": [
+    {
+     "title": "KS-Statistik",
+     "text": "D = sup|F̂(x) − F0(x)|; praktisch max über i von |F̂(xi) − F0(xi)| und |F̂(xi−1) − F0(xi)| mit F̂(x0) = 0."
+    },
+    {
+     "title": "KS-Entscheidung",
+     "text": "H0: F = F0 ablehnen, wenn d > c_{1−α}; die kritischen Werte sind tabelliert und hängen nur von α und n ab."
+    },
+    {
+     "title": "χ²-Anpassung",
+     "text": "Q = Σ (Si − n·pi)²/(n·pi) ~ χ²_{r−1}; Ablehnung bei q > χ²_{r−1;1−α}."
+    },
+    {
+     "title": "Faustregel",
+     "text": "n·pi ≥ 5 für alle i; beim stetigen Fall Klassen T1, …, Tr bilden, die nicht von den Daten abhängen."
+    },
+    {
+     "title": "Richtung",
+     "text": "KS und χ²-Anpassung sind Anpassungstests: H0 kann nie bestätigt, nur nicht abgelehnt werden."
+    }
+   ],
+   "content_md": "## Erkennungsmerkmal\nFrage: `Folgt X der Verteilung F0?` mit vollständig bekannter Verteilung (z. B. Standardnormalverteilung, Binomialverteilung mit festem p, fairer Würfel).\n- Stetige Verteilung, F0 mit allen Parametern bekannt → Kolmogorov-Smirnov (D).\n- Diskretes Merkmal oder stetige Verteilung in Klassen → χ²-Anpassungstest (Q).\nSind µ und σ erst aus der Stichprobe zu schätzen, ist es keine einelementige Klasse mehr → u11 (Shapiro-Wilk, D*, modifizierter χ²-Test).\n\n## Kern\nKolmogorov-Smirnov (H0: F = F0 gegen H1: F ≠ F0):\n- Idee: F̂ mit F0 vergleichen, F̂(x) = relative Anzahl der Beobachtungen ≤ x.\n- D = sup_x |F̂(x) − F0(x)|. Für stetiges F0 und sortierte Daten x1 ≤ … ≤ xn genügt D = max_i { |F̂(xi) − F0(xi)|, |F̂(xi−1) − F0(xi)| } mit F̂(x0) = 0.\n- Verteilung von D hängt unter H0 nicht von F0 ab (verteilungsinvariant, weil F0(Xi) ~ U(0,1)); Quantile c_{1−α} stehen in der Tabelle. Ablehnung, wenn d > c_{1−α}.\nχ²-Anpassungstest von Pearson (H0: P(X = ti) = pi für alle i):\n- Si = Anzahl der Beobachtungen mit Wert ti (bzw. in Klasse Ti), erwartete Anzahl n·pi.\n- Q = Σ (Si − n·pi)²/(n·pi); unter H0 asymptotisch χ²_{r−1} (r = Anzahl Werte bzw. Klassen).\n- Ablehnung, wenn q > χ²_{r−1;1−α}; Voraussetzung n·pi ≥ 5 für alle i.\n\n## Rechenbeispiel\n1) KS auf Standardnormalverteilung, n = 4: x = (−1.0, 0.5, 0.5, 1.5). Sortiert: F̂ = 0.25, 0.75, 0.75, 1; Φ = 0.1587, 0.6915, 0.6915, 0.9332. Kandidaten: i=1: |0.25 − 0.1587| = 0.0913 und |0 − 0.1587| = 0.1587; i=2: |0.75 − 0.6915| = 0.0585 und |0.25 − 0.6915| = 0.4415; i=3: |0.75 − 0.6915| = 0.0585 und |0.75 − 0.6915| = 0.0585; i=4: |1 − 0.9332| = 0.0668 und |0.75 − 0.9332| = 0.1832. Also d = 0.4415. Mit α = 0.1 ist c0.9 = 0.565; d ≤ c ⇒ H0 nicht ablehnen (p = 0.315).\n2) χ²-Anpassung, Würfel: n = 120, Ausprägungen 24, 12, 15, 25, 16, 28, pi = 1/6, n·pi = 20. q = (16 + 64 + 25 + 25 + 16 + 64)/20 = 210/20 = 10.5; df = 5, χ²5;0.9 = 9.236 (α = 0.1) ⇒ 10.5 > 9.236, H0 ablehnen (p = 0.062): der Würfel ist nicht symmetrisch.\n3) χ²-Anpassung stetig, Standardnormal, n = 8, Klassen (−∞,−1), [−1,1], (1,∞): S = 2, 5, 1; p = 0.1587, 0.6826, 0.1587. q = (2 − 1.2696)²/1.2696 + (5 − 5.4608)²/5.4608 + (1 − 1.2696)²/1.2696 = 0.4206 + 0.0389 + 0.0572 = 0.5167; df = 2, χ²2;0.9 = 4.605 ⇒ H0 nicht ablehnen (p = 0.772).\n\n## Klausurfalle\nBei KS den Sprung von F̂ vor xi mitprüfen: der zweite Term |F̂(xi−1) − F0(xi)| liefert oft den Maximalwert, und bei doppelten Werten (0.5, 0.5) springt F̂ um 0.5 auf einmal – nicht zweimal 0.25 unterstellen. Das Vorzeichen von D ist betragsmäßig zu nehmen. Beim χ²-Test ist df = r − 1 nur, solange kein Parameter geschätzt wird (sonst r − 1 − l). Die Klassen müssen ex ante festgelegt sein, sonst wird die Verteilung von Q nicht korrekt.",
+   "check": [
+    {
+     "q": "x = (−1.0, 0.5, 0.5, 1.5). Wie groß ist D gegen Φ und wie lautet die Entscheidung bei α = 0.1 (c0.9 = 0.565)?",
+     "a": "d = 0.4415; d ≤ 0.565 ⇒ H0 nicht ablehnen (p = 0.315)."
+    },
+    {
+     "q": "Würfel, n = 120, Ausprägungen 24, 12, 15, 25, 16, 28. Wie groß ist Q?",
+     "a": "q = (16+64+25+25+16+64)/20 = 10.5, df = 5."
+    },
+    {
+     "q": "Entscheidung zum Würfel bei α = 0.1 (χ²5;0.9 = 9.236)?",
+     "a": "10.5 > 9.236 ⇒ H0 ablehnen, der Würfel ist nicht symmetrisch (p = 0.062)."
+    },
+    {
+     "q": "Welche Bedingung muss für die erwarteten Häufigkeiten beim χ²-Anpassungstest gelten?",
+     "a": "n·pi ≥ 5 für alle i."
+    },
+    {
+     "q": "Warum ist die Verteilung von D unabhängig von F0?",
+     "a": "Weil F0(X) unter H0 U(0,1)-verteilt ist; D hängt nur von den uniformen Werten ab (Verteilungsinvarianz)."
+    }
+   ],
+   "sources": [
+    "Stat2_7_Anpassungstests.pdf S. 2–17",
+    "Stat2_9_w.pdf S. 35–36",
+    "blätter 13 (Aufgabentypen, ohne Lösung)"
+   ]
+  },
+  {
+   "id": "statistik2-u11",
+   "title": "Mehrelementige Verteilungsklassen: QQ-Plot, Shapiro-Wilk, modifizierte Tests",
+   "hours": 1.0,
+   "goals": [
+    "Erkennen, dass geschätzte Parameter die Verteilung der Teststatistik ändern",
+    "Den QQ-Plot aufstellen und die Regressionsgerade x(i) = a + b·vi deuten",
+    "Shapiro-Wilk und die modifizierten Tests (D*, χ²) mit Tabelle anwenden"
+   ],
+   "nuggets": [
+    {
+     "title": "QQ-Plot",
+     "text": "vi = F0⁻¹((i − 0.5)/n), dann x(i) ≈ a + b·vi; liegen die Punkte auf einer Geraden, passt die Verteilungsklasse."
+    },
+    {
+     "title": "Shapiro-Wilk",
+     "text": "W ist das Quadrat des Korrelationskoeffizienten zwischen x(i) und Φ⁻¹((i−0.5)/n); H0 ablehnen, wenn w < c (c tabelliert)."
+    },
+    {
+     "title": "Modifizierter KS",
+     "text": "D* = sup|F̂(x) − F0((x − x̄)/S)|; kritische Werte c* tabelliert (z. B. Normalverteilung: 0.819 / 0.895 / 1.035 für α = 0.1 / 0.05 / 0.01)."
+    },
+    {
+     "title": "Modifizierter χ²",
+     "text": "pi wird durch pi(ϑ̂) ersetzt; bei l geschätzten Parametern ist die Verteilung χ²_{r−1−l}."
+    }
+   ],
+   "content_md": "## Erkennungsmerkmal\n`Prüfen Sie, ob eine Normalverteilung vorliegt` ohne vorgegebene µ und σ – dann ist die Verteilungsklasse mehrelementig: F0 = {Φ((x−µ)/σ)}. Werkzeuge: QQ-Plot (grafisch), Shapiro-Wilk (W), modifizierter Kolmogorov (D*) oder modifizierter χ²-Test. Auch `F0 = Φ((x−a)/b)` mit zu schätzendem shift und scale gehört hierher, ebenso Exponentialklassen.\n\n## Kern\n- Problem: Werden µ und σ aus der Stichprobe geschätzt (x̄, S), ist die Verteilung von D oder Q nicht mehr die einer bekannten Tafel; D* hängt jetzt von F0 ab (Tabelle c*(α, n)), und Q verliert l Freiheitsgrade.\n- QQ-Plot: vi = F0⁻¹((i − 0.5)/n); H0 gilt näherungsweise, wenn x(i) ≈ a + b·vi, geschätzt per KQ: b̂ = Σ(x(i) − x̄)(vi − v̄)/Σ(vi − v̄)², â = x̄ − b̂·v̄. Bei F0 = Φ sind b ≈ σ und a ≈ µ.\n- Shapiro-Wilk: W = [Σ(x(i) − x̄)·Φ⁻¹((i−1/2)/n)]² / [Σ(x(i) − x̄)² · Σ(Φ⁻¹((i−1/2)/n))²]; W ist das Quadrat eines Pearson-Korrelationskoeffizienten, also ein Schätzer für ρ². H0 ablehnen, wenn w < c (kritische Werte tabelliert); auch für andere Verteilungsklassen nutzbar, dann hängen c von F0 ab.\n- Modifizierter Kolmogorov: D* = sup_x |F̂(x) − F0((x − x̄)/S)|; Ablehnung, wenn d* > c*. Tabelle c*: für N(µ,σ²) gelten 0.819 (α = 0.1), 0.895 (0.05), 1.035 (0.01); für Exp(λ) 0.990 / 1.094 / 1.308.\n- Modifizierter χ²-Anpassungstest: pi(ϑ) durch pi(ϑ̂) ersetzen; Q wie in u10; bei l-dimensionalem Parameterraum asymptotisch χ²_{r−1−l}.\n- p-Wert allgemein: P_H0(D* > d*) bzw. P_H0(Q > q).\n\n## Rechenbeispiel (Bitcoin-Renditen)\n- QQ-Plot gegen Normalverteilung: x̄ = 0.15, s = 3.89, Steigung b̂ = 3.65; gegen t3-Verteilung: b̂ = 2.31. Die Punktwolke liegt in beiden Fällen in den Rändern deutlich unter der Geraden (fat tails).\n- Shapiro-Wilk: W = 0.884 mit p-Wert < 10⁻¹⁵ ⇒ Normalverteilung wird abgelehnt.\n- Einordnung: Da µ und σ geschätzt wurden, ist der klassische KS-Test hier nicht gültig; verwendet werden Shapiro-Wilk oder der modifizierte Kolmogorov-Test.\n\n## Klausurfalle\nDen Ein-Stichproben-KS mit x̄ und S anstelle von µ0 und σ0 zu rechnen ist falsch – die Statistik D* heißt nur ähnlich, hat aber andere kritische Werte. Bei Shapiro-Wilk wird H0 bei kleinem W abgelehnt (nicht bei großem); W nahe 1 heißt `passt gut`. Beim QQ-Plot auf die Skalen achten: x(i) ist die y-Achse, vi die x-Achse; eine Steigung b ist die Standardabweichung, nicht die Varianz. `p < 10⁻¹⁵` ist kein Rechenergebnis der Handrechnung, sondern aus der Software – in der Klausur ist die Tabelle c* zu nutzen.",
+   "check": [
+    {
+     "q": "Wie lautet vi im QQ-Plot für i = 1, n = 20 bei F0 = Φ?",
+     "a": "vi = Φ⁻¹((1 − 0.5)/20) = Φ⁻¹(0.025) = −1.96."
+    },
+    {
+     "q": "W = 0.884 bei Shapiro-Wilk. Wird H0 abgelehnt?",
+     "a": "Ja, kleine W-Werte sprechen gegen die Normalverteilung; p < 10⁻¹⁵."
+    },
+    {
+     "q": "Wie viele Freiheitsgrade hat der modifizierte χ²-Test mit r = 5 Klassen und l = 2 geschätzten Parametern?",
+     "a": "df = r - 1 - l = 5 - 1 - 2 = 2."
+    },
+    {
+     "q": "Was bedeutet eine Steigung b̂ = 3.65 im QQ-Plot gegen die Normalverteilung?",
+     "a": "x(i) ≈ a + b̂·vi, also entspricht b̂ der geschätzten Standardabweichung (≈ 3.65)."
+    },
+    {
+     "q": "Warum darf der klassische KS-Test nicht mit geschätztem µ und σ verwendet werden?",
+     "a": "Weil die Verteilung von D dann von F0 und der Schätzung abhängt; die kritischen Werte c oder c* gelten nicht mehr."
+    }
+   ],
+   "sources": [
+    "Stat2_7_Anpassungstests.pdf S. 18–29",
+    "Stat2_9_w.pdf S. 37–38",
+    "blätter 13 (Aufgabentypen, ohne Lösung)"
+   ]
+  },
+  {
+   "id": "statistik2-u12",
+   "title": "Einfache lineare Regression: Schätzung, t-Tests, Prognose",
+   "hours": 2.0,
+   "goals": [
+    "β̂0, β̂1 und σ̂² aus Stichprobengrößen berechnen",
+    "Die t-Tests für β0 und β1 mit n−2 Freiheitsgraden durchführen",
+    "Ein Prognoseintervall für einen neuen x0 aufstellen",
+    "Die Varianzformeln für β̂0 und β̂1 und ihr Verhalten in Abhängigkeit von x̄ erklären"
+   ],
+   "nuggets": [
+    {
+     "title": "Schätzer",
+     "text": "β̂1 = s̃Yx/s̃x², β̂0 = Ȳ − β̂1·x̄; σ̂² = (1/(n−2))·Σ(Yi − β̂0 − β̂1xi)²."
+    },
+    {
+     "title": "Varianzen",
+     "text": "Var(β̂1) = σ²/(n·s̃x²); Var(β̂0) = (σ²/n)·(1 + x̄²/s̃x²); Cov(β̂0,β̂1) = −σ²x̄/(n s̃x²)."
+    },
+    {
+     "title": "t-Test β1",
+     "text": "T = (β̂1 − b)·√(n·s̃x²)/σ̂ ~ t_{n−2} unter H0: β1 = b."
+    },
+    {
+     "title": "t-Test β0",
+     "text": "T = (β̂0 − a)/(σ̂·√(1 + x̄²/s̃x²))·√n ~ t_{n−2} unter H0: β0 = a."
+    },
+    {
+     "title": "Prognose",
+     "text": "Ŷ0 = β̂0 + β̂1x0; Var(ε̂0) = σ²·[1 + (1/n)·(1 + (x0−x̄)²/s̃x²)]; Prognoseintervall = Ŷ0 ± t_{n−2;1−α/2}·σ̂·√(...)."
+    },
+    {
+     "title": "Prognosefehler",
+     "text": "Var(ε̂0) = Var(Ŷ0) + σ² > σ²; die Varianz wächst mit |x0 − x̄|."
+    }
+   ],
+   "content_md": "## Erkennungsmerkmal\nZwei metrische Merkmale, gesucht `Zusammenhang zwischen Y und x`, oder eine Tabelle mit x- und y-Werten → einfache lineare Regression. Fragen: `Steigt der Preis mit dem Alter?` → H0: β1 = 0 (t-Test, n−2 df). `Ist der Achsabschnitt größer als 13?` → H0: β0 ≤ 13 (rechtsseitig, t-Test). `Welchen Preis hat ein 7 Jahre altes Auto?` → Prognoseintervall. Mehrere Regressoren → u13.\n\n## Kern\n- Modell: Yi = β0 + β1xi + εi, i = 1, …, n; εi unkorreliert, E(εi) = 0, Var(εi) = σ² (Homoskedastizität), Regressor deterministisch. Für Tests zusätzlich εi ~ N(0,σ²).\n- KQ-Schätzer: β̂1 = s̃Yx/s̃x², β̂0 = Ȳ − β̂1x̄, mit s̃Yx = (1/n)Σ(xi − x̄)(Yi − Ȳ) und s̃x² = (1/n)Σ(xi − x̄)².\n- σ̂² = (1/(n−2))·Σ(Yi − β̂0 − β̂1xi)²; β̂0, β̂1, σ̂² sind erwartungstreu.\n- Var(β̂1) = σ²/(n s̃x²); Var(β̂0) = σ²/n·(1 + x̄²/s̃x²); Cov(β̂0,β̂1) = −σ²x̄/(n s̃x²).\n- Regressionsgerade: Ŷ(x) = β̂0 + β̂1x = Ȳ + β̂1(x − x̄).\n- t-Test β1 (H0: β1 = b): T = (β̂1 − b)·√(n s̃x²)/σ̂ ~ t_{n−2}; |t| > t_{n−2;1−α/2} ⇒ ablehnen; rechtsseitig t > t_{n−2;1−α}, linksseitig t < −t_{n−2;1−α}. β1 = 0 bedeutet keine lineare Abhängigkeit.\n- t-Test β0 (H0: β0 = a): T = (β̂0 − a)·√n/(σ̂·√(1 + x̄²/s̃x²)) ~ t_{n−2}.\n- Prognose: Ŷ0 = β̂0 + β̂1x0; E(ε̂0) = 0, Var(ε̂0) = σ²·[1 + (1/n)(1 + (x0 − x̄)²/s̃x²)], also Prognoseintervall Ŷ0 ± t_{n−2;1−α/2}·σ̂·√[1 + (1/n)(1 + (x0−x̄)²/s̃x²)].\n\n## Rechenbeispiel (Gebrauchtwagen, n = 5)\nAlter x = 2, 3, 4, 5, 6; Preis y = 11.7, 10.3, 8.35, 7.1, 5.9 (T€). Größen: x̄ = 4, ȳ = 8.67, s̃x² = 2, s̃yx = −2.96.\nβ̂1 = −2.96/2 = −1.48; β̂0 = 8.67 + 1.48·4 = 14.59; σ̂² = 0.058, σ̂ = 0.2408.\nTest H0: β1 = 0, α = 0.02: t = −1.48·√(5·2)/0.2408 = −19.43; t3;0.99 = 4.541 ⇒ ablehnen.\nTest H0: β0 ≤ 13, α = 0.02: t = (14.59 − 13)·√5/(0.2408·√(1 + 16/2)) = 4.92; t3;0.98 = 3.482 ⇒ ablehnen.\nPrognose x0 = 7: Ŷ0 = 14.59 − 1.48·7 = 4.23; Halbbreite = 3.182·0.2408·√(1 + 0.2·(1 + 9/2)) = 1.111 ⇒ KI [3.12; 5.34].\n\n## Klausurfalle\nÜberall steckt n−2: in σ̂² und in den t-Quantilen (nicht n−1 wie beim t-Test auf µ). Im β0-Test wird der Faktor √n vor der Wurzel leicht vergessen; im β1-Test das s̃x² unter der Wurzel. Das Prognoseintervall ist breiter als das KI für E(Y0), weil die individuelle Störung ε0 mit σ² dazukommt. Vorhersagen außerhalb des beobachteten x-Bereichs sind Extrapolation – rechnerisch machbar, inhaltlich riskant.",
+   "check": [
+    {
+     "q": "n = 5, x̄ = 4, ȳ = 8.67, s̃x² = 2, s̃yx = −2.96. Bestimme β̂1 und β̂0.",
+     "a": "$\\hat{\\beta}_{1} = -1.48; \\hat{\\beta}_{0} = 8.67 + 1.48 \\cdot 4 = 14.59.$"
+    },
+    {
+     "q": "Wie groß ist σ̂² bei SSE = 0.174 und n = 5?",
+     "a": "σ̂² = 0.174/(5−2) = 0.058."
+    },
+    {
+     "q": "Test H0: β1 = 0 mit β̂1 = −1.48, σ̂ = 0.2408, n = 5, s̃x² = 2. Wie groß ist t?",
+     "a": "$t = -1{,}48 \\cdot \\sqrt{10}/0{,}2408 = -19{,}43$; kritisch $t_{3;0{,}99} = 4{,}541$ bei $\\alpha = 0{,}02$."
+    },
+    {
+     "q": "Prognose für $x_0 = 7$: $\\hat{Y}_0$ und Prognoseintervall ($\\alpha = 0{,}05$)?",
+     "a": "$\\hat{Y}_0 = 4{,}23$; Halbbreite $1{,}111 \\Rightarrow [3{,}12; 5{,}34]$."
+    },
+    {
+     "q": "Warum ist das Prognoseintervall breiter als das KI für die Regressionsgerade?",
+     "a": "Var(ε̂0) = Var(Ŷ0) + σ²; die individuelle Störung ε0 kommt hinzu."
+    }
+   ],
+   "sources": [
+    "Stat2_8_LinReg.pdf S. 3–15",
+    "Stat2_9_w.pdf S. 39–43",
+    "blätter 08 (Aufgabentypen, ohne Lösung)"
+   ]
+  },
+  {
+   "id": "statistik2-u13",
+   "title": "Multiple Regression: Matrix-OLS, F-Test, R² und Modellselektion",
+   "hours": 1.5,
+   "goals": [
+    "β̂ und σ̂² in Matrixform berechnen und Cov(β̂) angeben",
+    "Partielle t-Tests mit df n−p−1 durchführen und das multiple Fehlerrisiko erklären",
+    "R², den overall F-Test und die Modellselektionskriterien bewerten"
+   ],
+   "nuggets": [
+    {
+     "title": "OLS in Matrixform",
+     "text": "β̂ = (X'X)⁻¹X'Y; σ̂² = (1/(n−p−1))·(Y − Xβ̂)'(Y − Xβ̂); Cov(β̂) = σ²(X'X)⁻¹."
+    },
+    {
+     "title": "Partieller t-Test",
+     "text": "Ti = (β̂i − β*) / √(σ̂²·bii) ~ t_{n−p−1}; bii ist das (i+1)-te Diagonalelement von (X'X)⁻¹."
+    },
+    {
+     "title": "Overall F-Test",
+     "text": "H0: β1 = … = βp = 0; F = ((n−p−1)/p)·R²/(1−R²) ~ F_{p,n−p−1}."
+    },
+    {
+     "title": "R²",
+     "text": "R² = Σ(Ŷi − Ȳ)²/Σ(Yi − Ȳ)² = 1 − Σ(Yi − Ŷi)²/Σ(Yi − Ȳ)²; wächst mit der Faktorzahl, daher nicht zur Modellselektion geeignet."
+    },
+    {
+     "title": "Selektion",
+     "text": "R̄² = 1 − ((n−1)/(n−k−1))·(1−R²) maximieren; AIC(k) = ln σ̂² + 2k/n und BIC(k) = ln σ̂² + k·ln n/n minimieren."
+    },
+    {
+     "title": "Multiples Testen",
+     "text": "p Tests zum Niveau α haben Gesamtfehler bis p·α; deshalb α = α*/p (Bonferroni) oder Summe der p-Werte ≤ α*."
+    }
+   ],
+   "content_md": "## Erkennungsmerkmal\nMehrere Regressoren, Tabelle mit mehreren x-Spalten: `Welche Faktoren erklären Y?` → partielle t-Tests; `Erklärt das Modell insgesamt?` → overall F-Test; `Welches Modell ist besser?` → R̄², AIC, BIC. Die Matrixschreibweise ist Pflicht, sobald p ≥ 2 ist; die einfache Regression (u12) ist der Fall p = 1.\n\n## Kern\n- Modell: Yi = β0 + Σ βj xij + εi, i = 1, …, n, in Matrixform Y = Xβ + ε; X ist (n, p+1), n > p+1; E(ε) = 0, Cov(ε) = σ²I.\n- Schätzer: β̂ = (X'X)⁻¹X'Y (bei rang(X) = p+1); σ̂² = (1/(n−p−1))·(Y − Xβ̂)'(Y − Xβ̂); beide erwartungstreu; Cov(β̂) = σ²(X'X)⁻¹. Residuum ε̂ = Y − Xβ̂.\n- Partieller t-Test für i = 0, …, p: H0: βi = β* gegen H1: βi ≠ β*; Ti = (β̂i − β*)/√(σ̂²·bii) ~ t_{n−p−1}, bii = (i+1)-tes Diagonalelement von (X'X)⁻¹. Ablehnung bei |ti| > t_{n−p−1;1−α/2}.\n- Bei mehreren Tests wächst der Gesamtfehler 1. Art auf höchstens p·α (drei Tests bei α = 0.05: 0.15); Gegenmittel: α = α*/p (z. B. 0.05/3) oder Forderung, dass die Summe der p-Werte ≤ α* bleibt.\n- Bestimmtheitsmaß: Σ(Yi − Ȳ)² = Σ(Yi − Ŷi)² + Σ(Ŷi − Ȳ)² (Gesamtstreuung = Reststreuung + erklärte Streuung); R² = 1 − Reststreuung/Gesamtstreuung, 0 ≤ R² ≤ 1. Nachteil: R² wächst mit der Faktorzahl, deshalb ungeeignet für die Selektion.\n- Overall F-Test: H0: β1 = … = βp = 0 gegen H1: mindestens ein βj ≠ 0; F = ((n−p−1)/p)·R²/(1−R²) ~ F_{p,n−p−1}; ablehnen, wenn F > F_{p,n−p−1;1−α}.\n- Modellselektion: R̄(k)² = 1 − ((n−1)/(n−k−1))·(1 − R(k)²) → maximieren; AIC(k) = ln σ̂(k)² + 2k/n → min; BIC(k) = ln σ̂(k)² + k·ln n/n → min. BIC bestraft komplexe Modelle stärker; im Zweifel BIC. Selektionsstrategien: alle 2^p Kombinationen, Rückwärts-, Vorwärtsselektion.\n\n## Rechenbeispiel (Investitionen)\nModell Yt = β0 + β1·t + β2·xt2 + εt, n = 15, p = 2, also df = n − p − 1 = 12. Aus der Vorlesung: β̂ = (−0.5006, −0.0172, 0.6537), σ̂ = 0.007378, b00 = 66.942, b11 = 0.0844, b22 = 65.755.\nt0 = −0.5006/√(0.007378²·66.942) = −8.29; t1 = −0.0172/√(0.007378²·0.0844) = −8.02; t2 = 0.6537/√(0.007378²·65.755) = 10.93. Kritisch t12;0.975 = 2.179 ⇒ alle drei Koeffizienten sind signifikant von 0 verschieden.\nErweitertes Modell mit 4 Faktoren: R² = 0.0159023/0.016353 = 0.9724; F = 91.83 mit df = (4,10), p = 7.7·10⁻⁸ ⇒ overall signifikant; R̄² = 1 − (14/10)·(1 − 0.97244) = 0.9614.\n\n## Klausurfalle\nDer df ist immer n − p − 1, nicht n − 2: mit jedem zusätzlichen Regressor verliert man einen Freiheitsgrad. bii stammt aus (X'X)⁻¹, nicht aus X'X – die Diagonalelemente werden leicht verwechselt. R² allein ist kein Modellwahlkriterium; zwei Modelle mit verschiedenen Faktorzahlen sind nur über R̄², AIC oder BIC vergleichbar. Und: drei signifikante Einzeltests bedeuten nicht, dass der Gesamtfehler 0.05 bleibt.",
+   "check": [
+    {
+     "q": "n = 15, p = 2. Wie viele Freiheitsgrade hat der partielle t-Test?",
+     "a": "$n - p - 1 = 12; \\text{kritisch } t_{12;0.975} = 2.179.$"
+    },
+    {
+     "q": "$\\hat{\\beta}_0 = -0.5006, \\hat{\\sigma} = 0.007378, b_{00} = 66.942. \\text{Wie groß ist } t_0?$",
+     "a": "t0 = −0.5006/√(0.007378²·66.942) = −8.29."
+    },
+    {
+     "q": "R² = 0.9724, n = 15, p = 4. Wie groß ist R̄²?",
+     "a": "R̄² = 1 − (14/10)·(1 − 0.9724) = 0.9614."
+    },
+    {
+     "q": "Welche Verteilung hat die overall F-Statistik und wie lautet die Formel?",
+     "a": "F = ((n−p−1)/p)·R²/(1−R²) ~ F_{p,n−p−1} unter H0: alle β1…βp = 0."
+    },
+    {
+     "q": "Drei Einzeltests auf Niveau 0.05: wie groß ist der Gesamtfehler 1. Art höchstens?",
+     "a": "3·0.05 = 0.15; mit Bonferroni α = 0.05/3 = 0.0167 kontrolliert man ihn auf 0.05."
+    }
+   ],
+   "sources": [
+    "Stat2_8_LinReg.pdf S. 16–35",
+    "Stat2_9_w.pdf S. 44–49",
+    "blätter 08 (Aufgabentypen, ohne Lösung)"
+   ]
+  }
+ ]
+}

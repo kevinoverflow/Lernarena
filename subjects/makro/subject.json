@@ -1,0 +1,767 @@
+{
+ "id": "makro",
+ "name": "Einführung in die Makroökonomie",
+ "short_name": "Makro",
+ "exam_date": "2027-02-24",
+ "exam": {
+  "time": "",
+  "duration_min": 90,
+  "points": 90,
+  "format": "Lückentext (ca. 25–30 Punkte), Herleitungen, grafisch-verbale Analysen, Rechnungen, Fließtextaufgaben; Präsenzklausur",
+  "aids": "nichtprogrammierbarer Taschenrechner; Wörterbuch ohne Eintragungen für ausländische Studierende",
+  "notes": "Keine Stoffeingrenzung: Vorlesung und Übungen sind klausurrelevant, Kapitel 4 (Solow) und Kapitel 5 (AS-AD) ausdrücklich eingeschlossen. Bei Grafiken immer zusätzlich verbal/ökonomisch erklären; bei Herleitungen die Zwischenschritte zeigen; Parameter können in der Klausur anders benannt sein."
+ },
+ "workload_h": 19.5,
+ "priority": 4,
+ "overview": "Die Vorlesung führt durch fünf Bausteine: Volkswirtschaftliche Gesamtrechnung und Kreislauf, das IS-LM-Modell der geschlossenen Volkswirtschaft, die offene Volkswirtschaft (Zahlungsbilanz, Wechselkurs, Zinsparität, Mundell-Fleming), das Solow-Wachstumsmodell und das AS-AD-Modell der mittleren Frist. Klausurtaktisch zählt nicht das Auswendiglernen fester Formelwerte, sondern das Übertragungsprinzip: Ansatz zeigen, komparative Statik mit Vorzeichen, Kurvenverschiebung und ökonomische Argumentationskette. Der Lückentext (ca. 25–30 von 90 Punkten) prüft Vorlesungsstoff und Veränderungsrichtungen von Größen, der Rest sind Herleitungen, Rechnungen und graphisch-verbale Analysen. Kapitel 4 und 5 kommen ausdrücklich dran, obwohl die Übungsblätter stark auf IS-LM und die offene Volkswirtschaft fokussieren.",
+ "top_risks": [
+  "Vorzeichen und Verschiebungsrichtungen verwechseln (z. B. expansive Geldpolitik: LM nach unten/rechts, i sinkt; expansive Fiskalpolitik: IS nach rechts, i steigt).",
+  "Nur das Ergebnis hinschreiben, ohne Herleitung und Zwischenschritte – die werden bepunktet und der Parameter-Satz kann in der Klausur variieren.",
+  "Grafiken zeichnen ohne verbale/ökonomische Interpretation oder umgekehrt – gefragt ist beides, in der Aufgabenstellung genau lesen.",
+  "Kap. 4 (Solow) und Kap. 5 (AS-AD) vernachlässigen, weil sie in den Übungen seltener vorkommen – laut Klausurvorbereitung explizit klausurrelevant.",
+  "Runden und Einheiten: zu früh runden (besonders bei Prozentangaben) oder Einheiten (z. B. USD/EUR) weglassen."
+ ],
+ "units": [
+  {
+   "id": "makro-u01",
+   "title": "Wirtschaftskreislauf: Ströme, Ersparnis und Finanzierung",
+   "hours": 1.5,
+   "goals": [
+    "Die Sektoren und Ströme des Kreislaufmodells sicher benennen",
+    "Private und öffentliche Ersparnis aus Daten berechnen und die Identität S = I prüfen",
+    "Die offene Identität S - I = NX ökonomisch erklären"
+   ],
+   "nuggets": [
+    {
+     "title": "Grundidentität",
+     "text": "Geschlossene Volkswirtschaft mit Staat: $Y = C + I + G$; offen kommt $+X-IM$ dazu."
+    },
+    {
+     "title": "Sparidentität",
+     "text": "$S^{priv}=Y-T-C$, $S^{pub}=T-G$, daraus $S=I$ (geschlossen) bzw. $S-I=NX$ (offen)."
+    },
+    {
+     "title": "Finanzierungssaldo",
+     "text": "Staatsdefizit ($T<G$) ist negative Ersparnis des Staates und muss von Haushalten oder Ausland finanziert werden."
+    },
+    {
+     "title": "Leistungsbilanz",
+     "text": "Leistungsbilanzüberschuss heißt Kapitalexport: Inländer bauen Forderungen gegen das Ausland auf."
+    }
+   ],
+   "content_md": "## Der Wirtschaftskreislauf als Buchhaltung der Volkswirtschaft\n\nIm Kreislaufmodell stehen sich **Haushalte** (konsumieren, sparen, zahlen Steuern), **Unternehmen** (produzieren, investieren, zahlen Löhne), **Staat** (Steuern, Staatsausgaben), **Banken** (Kreditvermittlung) und **Ausland** (Exporte, Importe) gegenüber. Jede Ausgabe des einen Sektors ist Einnahme eines anderen: Der Kreislauf ist ein geschlossenes Kontensystem, in dem alle Ströme gegeneinander verrechnet werden können.\n\n**Grundidentität (geschlossene Volkswirtschaft mit Staat):**\n$$Y = C + I + G$$\nDas BIP entspricht der Summe aller Ausgaben für inländische Endprodukte.\n\n**Ersparnisse:**\n$$S^{priv} = Y - T - C, \\qquad S^{pub} = T - G$$\nAddiert man beide, kürzt sich $T$ heraus: $S^{priv}+S^{pub} = Y - C - G = I$. Die gesamtwirtschaftliche Ersparnis $S$ finanziert also exakt die Investitionen – das ist die \"Investment = Savings\"-Beziehung (IS) in ihrer einfachsten Form.\n\nIn der **offenen Volkswirtschaft** lautet die Verwendungsgleichung $Y = C + I + G + X - IM$. Umgestellt folgt $S - I = NX = X - IM$: Ein Überschuss der Ersparnisse über die Investitionen entspricht einem Leistungsbilanzüberschuss und damit einem Kapitalexport (Inländer legen im Ausland an). Ein Leistungsbilanzdefizit bedeutet Kapitalimport.\n\n| Sektor | Einnahmen | Ausgaben | Saldo |\n|---|---|---|---|\n| Haushalte | Y | C + T + S | 0 |\n| Staat | T | G | T-G |\n| Unternehmen | C+I+G | Y | 0 |\n| Banken | S | I | S-I |\n\n**Mini-Beispiel:** $Y=1000$, $C=700$, $I=150$, $G=150$, $T=180$. Dann gilt $S^{priv}=1000-180-700=120$ und $S^{pub}=180-150=30$, also $S=150=I$. Der Kapitalmarkt ist geräumt, die Identität geht auf.\n\n**Grafik verbal:** Vom Sektor Haushalte fließen Steuern an den Staat, Ersparnis an die Banken und Konsum an die Unternehmen. Die Banken reichen die Ersparnis als Kredit an die Unternehmen (Investitionen) weiter. Die Unternehmen zahlen Löhne an die Haushalte zurück. Wird eine Strömung erhöht, muss die Gegenströmung der Identität folgen, sonst entsteht ein Saldo bei einem Sektor.\n\n**Klausurfalle:** Konsumausgaben des Staates ($G$) sind Teil des BIP, **Transferzahlungen** wie Renten oder Arbeitslosengeld nicht – ihnen steht keine Produktion gegenüber. Verwechslungsgefahr besteht außerdem zwischen der Sparsumme $S$ und der Sparquote $s=S/Y$, und in der offenen Volkswirtschaft gilt $I=S$ gerade **nicht** mehr, sondern $I = S - NX$.",
+   "check": [
+    {
+     "q": "Gegeben: Y=1200, C=800, I=200, G=200, T=250. Wie hoch sind private, öffentliche und gesamtwirtschaftliche Ersparnis?",
+     "a": "S_priv = 1200-250-800 = 150; S_pub = 250-200 = 50; S = 200 = I. Die Identität ist erfüllt."
+    },
+    {
+     "q": "Wie verändert sich die Sparidentität, wenn Importe um 50 steigen, alle anderen Größen unverändert bleiben?",
+     "a": "NX sinkt um 50, damit S - I = NX um 50; bei konstantem S muss I um 50 fallen (Kapitalimport steigt)."
+    },
+    {
+     "q": "Warum ist eine Rentenzahlung kein Teil des BIP?",
+     "a": "Es fehlt eine Gegenleistung in Form produzierter Güter/Dienstleistungen; Transfers sind reine Umverteilung und keine Wertschöpfung."
+    },
+    {
+     "q": "Was bedeutet ein Leistungsbilanzüberschuss für die Vermögensposition des Inlands?",
+     "a": "Inländer erwerben netto Auslandsforderungen – die Ersparnisse übersteigen die Inlandsinvestitionen."
+    }
+   ],
+   "sources": [
+    "Makro_Kapitel1.pdf",
+    "Klausur_Zusammenfassung_Makroökonomie.md Kap. 1.1–1.5",
+    "Übungsblatt 1, Aufgabe I.1"
+   ]
+  },
+  {
+   "id": "makro-u02",
+   "title": "VGR: drei Rechenwege, BIP, BNE und Volkseinkommen",
+   "hours": 1.5,
+   "goals": [
+    "BIP nach Entstehungs-, Verwendungs- und Verteilungsrechnung berechnen",
+    "Inlands- und Inländerkonzepte (BIP vs. BNE) unterscheiden",
+    "Vorleistungen, Wertschöpfung, Abschreibungen und Lohnquote abgrenzen"
+   ],
+   "nuggets": [
+    {
+     "title": "Entstehung",
+     "text": "BIP = Produktionswert - Vorleistungen + Gütersteuern - Gütersubventionen."
+    },
+    {
+     "title": "Verwendung",
+     "text": "BIP = C + I + G + X - IM; Bruttoinvestitionen enthalten Vorratsveränderungen."
+    },
+    {
+     "title": "Verteilung",
+     "text": "Volkseinkommen = Arbeitnehmerentgelt + Unternehmens-/Vermögenseinkommen; BNE + Abschreibungen usw. führen zum BIP zurück."
+    },
+    {
+     "title": "Inland vs. Inländer",
+     "text": "BIP ist territorial (Inlandskonzept), BNE das Inländerkonzept: BNE = BIP + Saldo der Primäreinkommen."
+    },
+    {
+     "title": "Lohnquote",
+     "text": "Lohnquote = Arbeitnehmerentgelt / Volkseinkommen."
+    }
+   ],
+   "content_md": "## Drei Wege zum selben BIP\n\nDas **Bruttoinlandsprodukt (BIP)** ist der Wert der im Inland hergestellten Waren und Dienstleistungen, soweit sie nicht als Vorleistungen in anderen Produktionen verbraucht werden. Alle drei Rechenwege führen per Definition zum gleichen Wert.\n\n**1. Entstehungsrechnung (Wertschöpfung):** Auf jeder Produktionsstufe wird nur die eigene Wertschöpfung erfasst:\n$$BIP = \\text{Produktionswert} - \\text{Vorleistungen} + \\text{Gütersteuern} - \\text{Gütersubventionen}$$\n**Vorleistungen** sind Güter und Dienstleistungen, die ein Unternehmen von anderen Unternehmen bezieht und in der eigenen Produktion verbraucht. Sie werden abgezogen, damit kein Gut doppelt gezählt wird.\n\n**2. Verwendungsrechnung:** $BIP = C + I + G + X - IM$. Die Bruttoinvestitionen bestehen aus Bruttoanlageinvestitionen und Vorratsveränderungen.\n\n**3. Verteilungsrechnung:** Ausgangspunkt ist das bei Inländern entstandene Einkommen:\n$$\\text{Volkseinkommen} = \\text{Arbeitnehmerentgelt} + \\text{Unternehmens- und Vermögenseinkommen}$$\nDann: Volkseinkommen + Produktions- und Importabgaben abzüglich Subventionen = Nettonationaleinkommen; + Abschreibungen = Bruttonationaleinkommen (BNE); - Saldo der Primäreinkommen aus der übrigen Welt = BIP. Abschreibungen sind der Unterschied zwischen Brutto- und Nettokonzept.\n\n**Inlands- vs. Inländerkonzept:** Das BIP zählt, was **im Inland** produziert wird (Territorialprinzip), das BNE, was **von Inländern** verdient wird. Es gilt $BNE = BIP + \\text{Saldo der Primäreinkommen}$.\n\n**Mini-Beispiel (Übungsblatt 1, I.1):** Siliziumproduktion: Löhne 50, Umsatz 170. Chipproduktion: Löhne 40, Umsatz 260. Computerproduktion: Löhne 80, Umsatz 520 (150 an den Staat, 370 an Konsumenten). Wertschöpfung: $170$, $260-170=90$, $520-260=260$, Summe $BIP=520$. Verwendung: $C+I+G=370+0+150=520$. Verteilung: Löhne $50+40+80=170$, Gewinne $120+50+180=350$, zusammen $520$. Lohnquote $=170/520\\approx 32{,}7\\,\\%$.\n\n**Klausurfalle:** Der Umsatz jeder Stufe ist **nicht** das BIP – nur die Wertschöpfung. Ein negativer Saldo der Primäreinkommen bedeutet, dass mehr Erwerbs- und Vermögenseinkommen an Ausländer fließen als Inländer aus dem Ausland beziehen; dann ist $BNE < BIP$. Und Abschreibungen werden bei der Verteilungsrechnung **addiert**, nicht abgezogen.\n\n**Typische Klausuraufgabe:** Mehrstufige Produktionskette mit Löhnen und Umsätzen je Stufe; gefragt sind die Bruttowertschöpfung jeder Stufe, das BIP nach allen drei Rechenwegen, die Lohnquote und die private Sparquote. Rechnen Sie jeden Weg separat – das BIP muss dreimal denselben Wert ergeben.",
+   "check": [
+    {
+     "q": "Produktionswert 500, Vorleistungen 200, Gütersteuern 40, Gütersubventionen 10. Wie hoch ist das BIP?",
+     "a": "BIP = 500 - 200 + 40 - 10 = 330."
+    },
+    {
+     "q": "BIP 4000, Saldo der Primäreinkommen -150, Abschreibungen 600. Wie hoch sind BNE und Nettonationaleinkommen?",
+     "a": "BNE = 4000 - 150 = 3850; Nettonationaleinkommen = 3850 - 600 = 3250."
+    },
+    {
+     "q": "Volkseinkommen 2000, Arbeitnehmerentgelt 1400. Wie hoch ist die Lohnquote?",
+     "a": "1400/2000 = 70 \\%."
+    },
+    {
+     "q": "Warum führt eine Verdopplung des Zwischenhandelsumsatzes nicht zu einem höheren BIP?",
+     "a": "Weil die zusätzliche Stufe nur ihre eigene Wertschöpfung beisteuert; Vorleistungen werden abgezogen, der Produktionswert steigt, die Wertschöpfungssumme bleibt gleich."
+    }
+   ],
+   "sources": [
+    "Makro_Kapitel1.pdf",
+    "Klausur_Zusammenfassung_Makroökonomie.md Kap. 1.2.1–1.2.5",
+    "Übungsblatt 1, Aufgaben I.1 und I.2"
+   ]
+  },
+  {
+   "id": "makro-u03",
+   "title": "Nominal vs. real, Inflation und BIP pro Kopf",
+   "hours": 1.25,
+   "goals": [
+    "Nominales und reales BIP mit Basisjahr berechnen",
+    "Inflation, BIP-Deflator und Wachstumsraten sauber trennen",
+    "BIP pro Kopf und Kaufkraftbereinigung (PPP) einordnen"
+   ],
+   "nuggets": [
+    {
+     "title": "Real vs. nominal",
+     "text": "$BIP^{real}_t = P^{Basis} \\cdot Y_t$; $BIP^{nom}_t = P_t \\cdot Y_t$."
+    },
+    {
+     "title": "Inflation",
+     "text": "$\\pi_t = (P_t - P_{t-1})/P_{t-1}$; der Verbraucherpreisindex ist ein Laspeyres-Index mit konstantem Warenkorb."
+    },
+    {
+     "title": "Wachstumszerlegung",
+     "text": "$(1+g^{nom})=(1+g^{real})(1+\\pi)$, also näherungsweise $g^{real}\\approx g^{nom}-\\pi$."
+    },
+    {
+     "title": "BIP pro Kopf",
+     "text": "BIP pro Kopf ist ein Wohlstandsindikator, aber kein Wohlfahrtsmaß; PPP korrigiert nur das Preisniveau."
+    }
+   ],
+   "content_md": "## Nominal, real und die Inflation\n\n**Nominale** Größen werden zu Preisen der laufenden Periode gemessen, **reale** Größen zu konstanten Preisen eines Basisjahres. Nur das reale BIP misst die Mengenentwicklung.\n\n$$BIP^{nom}_t = P_t \\cdot Y_t, \\qquad BIP^{real}_t = P^{Basis} \\cdot Y_t, \\qquad BIP^{real}_t = \\frac{BIP^{nom}_t \\cdot 100}{P_t}$$\n\nwobei $P_t$ ein Preisindex mit Basisjahr $=100$ ist. Der implizite **BIP-Deflator** ist $P_t = BIP^{nom}_t / BIP^{real}_t \\cdot 100$.\n\n**Inflation** ist die Wachstumsrate des Preisniveaus: $\\pi_t = (P_t - P_{t-1})/P_{t-1}$. In der Praxis wird sie mit dem **Verbraucherpreisindex (Laspeyres)** gemessen, bei dem ein fester Warenkorb aus dem Basisjahr gewichtet wird:\n$$PI^L = \\frac{\\sum_i P_{it} x_i}{\\sum_i P_{i0} x_i}$$\n\n**Wachstumszerlegung:** $1+g^{nom} = (1+g^{real})(1+\\pi)$, sodass der kompakte Zusammenhang $g^{real}\\approx g^{nom}-\\pi$ gilt. Diese Näherung ist nur für kleine Raten exakt.\n\n**Mini-Beispiel:** Zwei Güter, Brot und Autos. 2015: 500 Brote zu 2 €, 10 Autos zu 2000 €. 2016: 550 Brote zu 2,30 €, 12 Autos zu 3000 €. Nominal 2015: $1000+20000=21000$; 2016: $1265+36000=37265$. Real zu Preisen 2015: $1000+24000=25000$. Damit $g^{nom}=77{,}5\\,\\%$, $g^{real}=19{,}0\\,\\%$ und der Deflator $37265/25000=1{,}4906$, also $\\pi=49{,}1\\,\\%$. Probe: $1{,}190\\cdot 1{,}491\\approx 1{,}775$.\n\n**BIP pro Kopf und PPP:** Das BIP pro Kopf lässt sich in Arbeitsproduktivität ($Y/N$) mal Beschäftigungsanteil zerlegen. Für internationale Vergleiche werden Preisniveaus über **Kaufkraftparitäten** angeglichen; sonst erscheinen ärmere Länder künstlich klein. PPP bereinigt jedoch nur Preise, nicht Verteilungs-, Umwelt- oder Freizeitaspekte.\n\n**Klausurfalle:** Wächst das nominale BIP um 5 % und die Inflation beträgt 2 %, wächst das reale BIP um etwa 3 % – nicht um 3,5 % oder 7 %. Bei höheren Raten ist die Division durch $(1+\\pi)$ nötig: $1{,}05/1{,}02=1{,}0294$. Außerdem: Ein Wechsel des Basisjahres verändert die **Wachstumsraten** nicht grundsätzlich, aber die absoluten realen Werte.\n\n**Typische Klausuraufgabe:** Tabelle mit drei Gütern, Mengen und Preisen für drei Jahre; berechnen Sie nominales und reales BIP zu Preisen des Basisjahres, Wachstumsraten und Inflation. Prüfen Sie die Aufgabenstellung genau, welches Basisjahr verlangt ist, und wechseln Sie gegebenenfalls das Basisjahr.",
+   "check": [
+    {
+     "q": "Nominales BIP 2016 = 37265, real zu Preisen 2015 = 25000. Wie hoch ist der BIP-Deflator und die Inflation, wenn der Deflator 2015 = 1,0 ist?",
+     "a": "Deflator = 37265/25000 = 1,4906, daraus pi = 49,1 %."
+    },
+    {
+     "q": "Nominal wächst um 6 %, die Inflation beträgt 4 %. Wie hoch ist das reale Wachstum exakt?",
+     "a": "$\\frac{1{,}06}{1{,}04} - 1 = 1{,}92 \\% (Näherung 2 \\%).$"
+    },
+    {
+     "q": "Warum kann das nominale BIP steigen, ohne dass mehr Güter produziert werden?",
+     "a": "Weil das Preisniveau steigt; nominale Veränderungen enthalten Preis- und Mengeneffekte."
+    },
+    {
+     "q": "Welche Aussage ist richtig: PPP steigert das BIP pro Kopf, weil mehr produziert wird? Begründung.",
+     "a": "Falsch – PPP korrigiert nur das Preisniveau, die Produktionsmenge(Y/N) bleibt unverändert."
+    }
+   ],
+   "sources": [
+    "Makro_Kapitel1.pdf S. 35–55",
+    "Klausur_Zusammenfassung_Makroökonomie.md Kap. 1.2.7 und 1.3",
+    "Übungsblatt 1, Aufgabe I.3"
+   ]
+  },
+  {
+   "id": "makro-u04",
+   "title": "Gütermarkt: keynesianisches Kreuz und Multiplikator",
+   "hours": 1.5,
+   "goals": [
+    "Gleichgewichtseinkommen algebraisch herleiten",
+    "Den Staatsausgabenmultiplikator erklären und berechnen",
+    "Die Grafik des keynesianischen Kreuzes verbal beschreiben"
+   ],
+   "nuggets": [
+    {
+     "title": "Nachfrage",
+     "text": "$Z = C + I + G$ mit $C = C_0 + c_1(Y-T)$; $0<c_1<1$."
+    },
+    {
+     "title": "Gleichgewicht",
+     "text": "$Y = Z$ führt zu $Y^* = \\frac{1}{1-c_1}(C_0 + \\bar I + G - c_1T)$."
+    },
+    {
+     "title": "Multiplikator",
+     "text": "Staatsausgabenmultiplikator $m = \\frac{1}{1-c_1} > 1$; je höher $c_1$, desto größer $m$."
+    },
+    {
+     "title": "Grafik",
+     "text": "45°-Linie Y=Z, Nachfragekurve mit Steigung $c_1<1$; Verschiebung von G nach oben hebt $Y^*$ um mehr als ΔG."
+    }
+   ],
+   "content_md": "## Der Gütermarkt in der kurzen Frist\n\n**Annahmen (Kapitel 2.1):** Preise sind kurzfristig fix ($P=\\bar P$), die Produktion passt sich der Nachfrage an; es gibt zudem keinen Außenhandel und keine Investitionsabhängigkeit vom Zins im Grundmodell.\n\n**Nachfragekomponenten:**\n$$Z = C + I + G, \\qquad C = C_0 + c_1(Y-T), \\qquad I = \\bar I, \\qquad G = \\bar G$$\n$C_0$ ist der autonome Konsum, $c_1$ die marginale Konsumneigung, $Y-T$ das verfügbare Einkommen. Das keynesianische Grundprinzip lautet: \"Die Nachfrage schafft sich ihr Angebot\".\n\n**Gleichgewicht:** Die Produktion passt sich an, bis $Y=Z$ gilt. Einsetzen und umstellen:\n$$Y = C_0 + c_1(Y-T) + \\bar I + G \\;\\Longrightarrow\\; Y^* = \\frac{1}{1-c_1}\\left(C_0 + \\bar I + G - c_1 T\\right)$$\n\n**Multiplikator:** Eine Änderung der autonomen Nachfrage wirkt mit $m = 1/(1-c_1)$. Bei $c_1=0{,}8$ ist $m=5$: Eine Erhöhung von $G$ um 100 erhöht $Y^*$ um 500. Ökonomisch: Die Erhöhung ist selbst Einkommen der Haushalte, die davon $c_1$ wieder konsumieren, was wieder Einkommen erzeugt – die unendliche geometrische Reihe $1 + c_1 + c_1^2 + \\dots = 1/(1-c_1)$.\n\n**Grafik (keynesianisches Kreuz):** Abszisse $Y$, Ordinate $Z$. Die 45°-Linie bildet $Y=Z$ ab. Die Nachfragekurve $Z = (C_0 - c_1T + \\bar I + G) + c_1 Y$ ist flacher als die 45°-Linie, weil $c_1<1$. Ihr Schnittpunkt bestimmt $Y^*$. Erhöht sich $G$ um $\\Delta G$, verschiebt sich die Nachfragekurve **parallel nach oben**; da die 45°-Linie steil weiterläuft, liegt der neue Schnitt weiter rechts als der horizontale Abstand $\\Delta G$ – das ist der Multiplikator.\n\n**Mini-Beispiel:** $C_0=100$, $c_1=0{,}8$, $T=100$, $\\bar I=200$, $G=150$. Dann $Y^* = (100-80+200+150)/0{,}2 = 370/0{,}2 = 1850$. Der Konsum ist $C=100+0{,}8\\cdot1750=1500$; Probe: $1500+200+150=1850$. Erhöht man $G$ auf 200, steigt $Y^*$ um $5\\cdot 50=250$ auf 2100.\n\n**Klausurfalle:** Die Steigung der Nachfragekurve ist $c_1$, nicht $1-c_1$; der Multiplikator ist $1/(1-c_1)$ und nicht $1/(1+c_1)$. Außerdem: Eine **Änderung von $T$** wirkt nur über $c_1$ und damit schwächer als eine gleich große Änderung von $G$.",
+   "check": [
+    {
+     "q": "C0=200, c1=0,75, I=300, G=100, T=200. Bestimme Y*.",
+     "a": "Y* = (200 - 150 + 300 + 100)/0,25 = 450/0,25 = 1800."
+    },
+    {
+     "q": "Wie groß ist der Multiplikator bei c1=0,9? Wie ändert sich Y bei ΔG=100?",
+     "a": "m = 10; ΔY = 1000."
+    },
+    {
+     "q": "Warum ist die Nachfragekurve im keynesianischen Kreuz flacher als die 45°-Linie?",
+     "a": "Weil nur der Anteil c1 des zusätzlichen Einkommens konsumiert wird; die Steigung c1 ist kleiner als 1."
+    },
+    {
+     "q": "Was passiert mit Y*, wenn C0 um 50 sinkt und G um 50 steigt (c1=0,8)?",
+     "a": "Die Effekte heben sich auf: ΔY = 5*50 - 5*50 = 0, das Gleichgewicht bleibt."
+    }
+   ],
+   "sources": [
+    "Makro_Kapitel2.1_Gütermarkt.pdf",
+    "Klausur_Zusammenfassung_Makroökonomie.md Kap. II.1.1–4",
+    "Übungsblatt 2, Aufgaben II.1 und II.2"
+   ]
+  },
+  {
+   "id": "makro-u05",
+   "title": "Steuermultiplikator, Haavelmo-Theorem und Kapitalmarkt",
+   "hours": 1.25,
+   "goals": [
+    "Den Steuermultiplikator herleiten und vom Staatsausgabenmultiplikator abgrenzen",
+    "Das Haavelmo-Theorem erklären und anwenden",
+    "Die Äquivalenz von Gütermarkt- und Kapitalmarktgleichgewicht zeigen"
+   ],
+   "nuggets": [
+    {
+     "title": "Steuermultiplikator",
+     "text": "$\\Delta Y/\\Delta T = -c_1/(1-c_1)$ – betragsmäßig kleiner als der Staatsausgabenmultiplikator."
+    },
+    {
+     "title": "Haavelmo",
+     "text": "Steuerfinanzierte Erhöhung $\\Delta G=\\Delta T$: $\\Delta Y=\\Delta G$, Multiplikator = 1."
+    },
+    {
+     "title": "Kapitalmarkt",
+     "text": "$I = S^{priv}+S^{pub} = (Y-T-C)+(T-G)$ ist äquivalent zu $Y=C+I+G$."
+    },
+    {
+     "title": "Crowding-Out-Hinweis",
+     "text": "Haavelmo gilt nur kurzfristig bei Unterbeschäftigung und ohne Zinsreaktion; mit Zins effekt kaufen steigende Zinsen Investitionen heraus."
+    }
+   ],
+   "content_md": "## Steuern, Staatsausgaben und der ausgeglichene Haushalt\n\n**Steuermultiplikator:** Eine Steueränderung trifft die Nachfrage nur indirekt, nämlich über das verfügbare Einkommen und den Konsum. Aus $Y = \\frac{1}{1-c_1}(C_0 + \\bar I + G - c_1T)$ folgt:\n$$\\frac{\\Delta Y}{\\Delta T} = -\\frac{c_1}{1-c_1}$$\nBei $c_1=0{,}8$ ist der Multiplikator $-4$: Eine Steuersenkung um 50 erhöht $Y$ um 200 – weniger als eine Staatsausgabenerhöhung um 50 (die 250 brächte). Der Grund: Von jedem Euro Steuersenkung wird zunächst nur $c_1$ konsumiert, der Rest gespart.\n\n**Haavelmo-Theorem (balanced budget multiplier):** Werden $G$ und $T$ um denselben Betrag $\\Delta$ erhöht, ergibt sich:\n$$\\Delta Y = \\frac{\\Delta}{1-c_1} - \\frac{c_1\\Delta}{1-c_1} = \\Delta$$\nDer Multiplikator ist also genau 1. Ökonomische Lesart: Die Staatsausgabe wirkt mit dem vollen Multiplikator, die gleichzeitige Steuererhöhung dämpft den Konsum um $c_1/(1-c_1)$. In der Summe bleibt der Konsum unverändert ($\\Delta C = c_1(\\Delta Y - \\Delta T) = 0$), das höhere Einkommen ist vollständig zusätzliche Staatsnachfrage.\n\n**Herleitung über das totale Differential:** $dY = c_1(dY - dT) + dG$. Mit $dG=dT=\\Delta$: $dY = c_1(dY-\\Delta)+\\Delta \\Rightarrow dY(1-c_1)=\\Delta(1-c_1) \\Rightarrow dY=\\Delta$.\n\n**Kritik:** Das Ergebnis setzt Unterbeschäftigung, feste Preise und eine zinsunabhängige Investitionsnachfrage voraus. Sobald der Zins auf die Fiskalexpansion reagiert (IS-LM), entsteht **Crowding-Out**: Steigende Zinsen senken die Investitionen, sodass $\\Delta Y<\\Delta G$ bleibt. In Übungsblatt 4 (IV.1) wird genau danach gefragt, wie die Zentralbank die Geldmenge anpassen muss, um diesen Effekt zu neutralisieren.\n\n**Kapitalmarktgleichgewicht:** \"IS\" steht für **Investment = Savings**. Aus $S^{priv}=Y-T-C$ und $S^{pub}=T-G$ folgt $I = S^{priv}+S^{pub} = Y-C-G$, also $Y=C+I+G$. Gütermarkt- und Kapitalmarktgleichgewicht sind damit **dieselbe Bedingung**; die Grafiken (Gütermarktkreuz und Kapitalmarkt mit $K^a=K^n$) zeigen denselben Punkt.\n\n**Mini-Beispiel:** $c_1=0{,}8$. Eine Steuersenkung von $\\Delta T=-50$ ergibt $\\Delta Y=-4\\cdot(-50)=200$. Erhöht der Staat dagegen $G$ und $T$ jeweils um 100, steigt $Y$ nur um 100: Die private Ersparnis bleibt konstant, weil das verfügbare Einkommen $Y-T$ um 0 wächst.\n\n**Klausurfalle:** Vorzeichen des Steuermultiplikators nicht vergessen; \"Steuersenkung\" bedeutet negatives $\\Delta T$ und erhöht $Y$. Und beim Haavelmo-Theorem wird die Steuer **erhöht**, nicht gesenkt – die Kombination $G\\uparrow, T\\downarrow$ wäre ein noch stärkerer Impuls.",
+   "check": [
+    {
+     "q": "c1=0,75. Wie hoch sind Staatsausgaben- und Steuermultiplikator?",
+     "a": "Staatsausgaben: 1/0,25 = 4; Steuern: -0,75/0,25 = -3."
+    },
+    {
+     "q": "G und T werden gleichzeitig um 80 erhöht (c1=0,8). Wie ändert sich Y, wie C?",
+     "a": "ΔY = 80 (Haavelmo), ΔC = 0,8*(80-80) = 0."
+    },
+    {
+     "q": "Warum ist der Steuermultiplikator betragsmäßig kleiner?",
+     "a": "Weil die Steuer nur über das verfügbare Einkommen und den Konsum wirkt; 1-c1 des Impulses wird zunächst gespart."
+    },
+    {
+     "q": "BIP 5000, T=1000, C=3500, G=1200. Zeigen Sie, dass der Kapitalmarkt geräumt ist.",
+     "a": "S_priv = 5000-1000-3500 = 500; S_pub = 1000-1200 = -200; S = 300. I = Y-C-G = 5000-3500-1200 = 300 = S."
+    }
+   ],
+   "sources": [
+    "Klausur_Zusammenfassung_Makroökonomie.md Kap. II.1.4–6",
+    "Makro_Kapitel2.1_Gütermarkt.pdf",
+    "Übungsblatt 2, Aufgabe II.2"
+   ]
+  },
+  {
+   "id": "makro-u06",
+   "title": "Geldmarkt: Geldnachfrage, Geldangebot und Gleichgewichtszins",
+   "hours": 1.5,
+   "goals": [
+    "Die drei Geldfunktionen und die Geldmengenaggregate nennen",
+    "Die reale Geldnachfrage aus Transaktions- und Spekulationsmotiv erklären",
+    "Gleichgewichtszins und Geldmengenänderungen berechnen"
+   ],
+   "nuggets": [
+    {
+     "title": "Geldfunktionen",
+     "text": "Tauschmittel, Recheneinheit, Wertaufbewahrungsmittel."
+    },
+    {
+     "title": "Geldnachfrage",
+     "text": "$M^D/P = Y\\cdot L(i)$ bzw. linear $k_0+k_1Y-k_2i$ mit $k_1>0$, $k_2>0$."
+    },
+    {
+     "title": "Gleichgewicht",
+     "text": "$M^S/P = M^D/P$; grafisch: senkrechte Angebotsgerade, fallende Nachfragekurve."
+    },
+    {
+     "title": "Transmission",
+     "text": "$M\\uparrow$ → Anleihekäufe → Anleihekurse ↑ → Zins ↓ (denn $K=C/i$)."
+    },
+    {
+     "title": "EZB-Ziel",
+     "text": "Primäres Ziel ist Preisstabilität (Art. 127 AEUV); Instrumente: Mindestreserve, Offenmarktpolitik, ständige Fazilitäten."
+    }
+   ],
+   "content_md": "## Geldmarkt und Zinsbildung\n\n**Funktionen des Geldes:** Tauschmittel, Recheneinheit, Wertaufbewahrungsmittel. Geldmengenaggregate sind nach Liquiditätsgrad geordnet: $M0 \\subset M1 \\subset M2 \\subset M3$, wobei M1 Bargeld und Sichteinlagen umfasst.\n\n**Geldnachfrage (Keynes):** Zwei Motive:\n- **Transaktionsmotiv:** Für Käufe wird Geld benötigt; höheres Einkommen $Y$ erhöht die Nachfrage.\n- **Spekulationsmotiv:** Geld ist eine Anlagealternative zu Anleihen. Steigt der Zins $i$, sinken die Anleihekurse ($K_t=C/i_t$), und die Opportunitätskosten der Geldhaltung steigen – die Geldnachfrage sinkt.\n\nLinear: $\\dfrac{M^D}{P} = k_0 + k_1 Y - k_2 i$ mit $k_1>0$, $k_2>0$. In der multiplikativen Schreibweise $M^D/P = Y L(i)$ mit $L'(i)<0$.\n\n**Geldangebot:** $M^S$ wird von der Zentralbank exogen festgesetzt, ist also unabhängig vom Zins. Die EZB steuert es über Mindestreservepflicht, Offenmarktinstrumente und ständige Fazilitäten (Spitzenrefinanzierung = Obergrenze, Einlagefazilität = Untergrenze des Zinskorridors).\n\n**Gleichgewicht:** $\\dfrac{M^S}{P}=\\dfrac{M^D}{P}$. Grafisch: Abszisse $M/P$, Ordinate $i$; die Angebotskurve ist eine **senkrechte** Gerade, die Nachfragekurve fällt. Ihr Schnittpunkt bestimmt $i^*$.\n\n**Anpassungsmechanismus nach $M\\uparrow$:** Bei $i_0$ entsteht ein Überschussangebot an Geld. Die Wirtschaftssubjekte kaufen Anleihen, deren Kurse steigen, und der Zins sinkt so weit, bis die höhere Geldmenge freiwillig gehalten wird. Ergebnis: $i\\downarrow$, $Y$ kurzfristig unverändert. Dieser Mechanismus ist die mikroökonomische Fundierung der LM-Kurve.\n\n**Mini-Beispiel (Übungsblatt 3):** $M^d = P\\,Y(0{,}3-i)$ mit $PY=400$, $P=1$. Gleichgewicht $M^S = 400(0{,}3-i)$ ergibt $i = 0{,}3 - M^S/400$. Bei $M^S=80$: $i=0{,}3-0{,}2=0{,}10$ (10 %). Soll der Zins auf 5 % sinken, braucht die Zentralbank $M^S=400\\cdot(0{,}3-0{,}05)=100$.\n\n**Einkommenseffekt:** Steigt $PY$ auf 500, gilt bei $M^S=80$: $i=0{,}3-80/500=0{,}14$. Der Zins steigt von 10 % auf 14 %, weil bei höherem Einkommen mehr Transaktionsgeld nachgefragt wird.\n\n**Klausurfalle:** Die Zinsänderung läuft **entgegengesetzt** zur Anleihekursänderung. Und: Eine **Zinserhöhung** der Zentralbank ist kontraktiv, weil sie Geld verteuert – nicht expansiv. Rechnen Sie immer real ($M/P$), nicht nominal.\n\n**Typische Klausuraufgabe:** Geldnachfrage $M^d = P\\,Y(0{,}3-i)$ mit gegebenem $PY$; Gleichgewichtszins berechnen, die Geldmenge für einen Zielzins bestimmen und die Wirkung einer Einkommenserhöhung bei konstantem Geldangebot erklären. Lösen Sie zuerst allgemein nach $i$ auf, dann die Zahlen einsetzen.",
+   "check": [
+    {
+     "q": "M^d = PY(0,3-i), PY=400, P=1, M^S=60. Wie hoch ist i?",
+     "a": "i = 0,3 - 60/400 = 0,15 = 15 %."
+    },
+    {
+     "q": "Wie viel Geld muss die Zentralbank bereitstellen, damit bei PY=400 der Zins 8 % beträgt?",
+     "a": "M = 400*(0,3-0,08) = 88."
+    },
+    {
+     "q": "Warum ist die Geldangebotskurve im (M/P, i)-Diagramm senkrecht?",
+     "a": "Weil das nominale Geldangebot exogen von der Zentralbank gesetzt wird und unabhängig vom Zinssatz ist."
+    },
+    {
+     "q": "Was passiert mit dem Gleichgewichtszins, wenn das reale Einkommen steigt und die Zentralbank die Geldmenge nicht ändert?",
+     "a": "Die Geldnachfrage steigt (Transaktionsmotiv), bei konstantem Angebot steigt der Zins."
+    },
+    {
+     "q": "Ein Anleihekurs beträgt 50 € und die jährliche Ausschüttung 4 €. Welcher Zins entspricht dem?",
+     "a": "K = C/i, also i = 4/50 = 8 %."
+    }
+   ],
+   "sources": [
+    "Makro_Kapitel2.2_Geldmarkt.pdf",
+    "Klausur_Zusammenfassung_Makroökonomie.md Kap. II.2",
+    "Übungsblatt 3"
+   ]
+  },
+  {
+   "id": "makro-u07",
+   "title": "Die IS-Kurve: Herleitung und Verschiebungen",
+   "hours": 1.5,
+   "goals": [
+    "Die IS-Kurve aus dem Gütermarktgleichgewicht herleiten",
+    "Steigung und Lageparameter ökonomisch deuten",
+    "Verschiebungen durch Fiskalpolitik und Parameteränderungen bestimmen"
+   ],
+   "nuggets": [
+    {
+     "title": "Definition",
+     "text": "Die IS-Kurve zeigt alle $(Y,i)$-Kombinationen, bei denen der Gütermarkt geräumt ist."
+    },
+    {
+     "title": "Gleichung",
+     "text": "$Y = \\frac{1}{1-c_1-b_1}(C_0-c_1T+b_0+G) - \\frac{b_2}{1-c_1-b_1}i$."
+    },
+    {
+     "title": "Steigung",
+     "text": "Negativ; je größer $b_2$ und je größer $c_1$, desto flacher die IS-Kurve."
+    },
+    {
+     "title": "Verschiebung",
+     "text": "$G\\uparrow$ oder $T\\downarrow$ verschiebt die IS-Kurve nach rechts; $b_2\\uparrow$ dreht sie um den Achsenabschnitt nach oben links."
+    }
+   ],
+   "content_md": "## Investitionen, Zins und Gütermarktgleichgewicht\n\n**Beobachtung:** Investitionen hängen vom Realzins ab ($I=I(i,Y)$), weil Unternehmen Projekte über den Kapitalkostenvergleich beurteilen (Interner Zinsfuß vs. Marktzins). Bei $Y$ steigen die Investitionen ebenfalls, weil höhere Auslastung mehr Kapazitäten erfordert.\n\n**Allgemeine Investitionsfunktion:** $I = b_0 + b_1Y - b_2 i$, mit $b_0>0$, $b_1>0$, $b_2>0$.\n\n**Herleitung der IS-Kurve:** Einsetzen in $Y=C+I+G$:\n$$Y = C_0 + c_1(Y-T) + b_0 + b_1Y - b_2i + G$$\n$$Y = \\frac{1}{1-c_1-b_1}(C_0-c_1T+b_0+G) - \\frac{b_2}{1-c_1-b_1}\\,i$$\nDabei ist $A=\\frac{1}{1-c_1-b_1}(C_0-c_1T+b_0+G)$ der Achsenabschnitt und $B=\\frac{b_2}{1-c_1-b_1}$ der Betrag der Steigung.\nDie IS-Kurve beschreibt damit einen **negativen** Zusammenhang zwischen Zins und Einkommen. \n\n**Grafische Herleitung (Zwei-Quadranten):** Im unteren Quadranten ist die Investitionsfunktion $I(i)$ fallend in $i$. Im oberen Quadranten ist das keynesianische Kreuz mit $Z=Y$; zu jedem Zins ergibt sich ein Investitionsniveau und daraus ein Gleichgewichtseinkommen. Verbindet man die resultierenden $(Y,i)$-Punkte, erhält man die fallende IS-Kurve.\n\n**Beweggründe für die negative Steigung:** Sinkt $i$, steigen die Investitionen; über den Multiplikator steigt $Y$.\n\n**Komparative Statik:**\n- $G\\uparrow$: $A$ steigt, die IS-Kurve verschiebt sich **nach rechts** (bei jedem Zins höheres $Y$).\n- $T\\uparrow$: $A$ sinkt um $c_1\\Delta T/(1-c_1-b_1)$, Verschiebung **nach links**.\n- Höheres $b_2$: Die Kurve wird **flacher** und dreht um den Achsenabschnitt nach oben – Zinsänderungen wirken stärker auf $Y$.\n- Höheres $c_1$: größerer Multiplikator, flachere IS.\n\n**Mini-Beispiel:** $C_0=100$, $c_1=0{,}8$, $T=100$, $I=300-2000i$, $G=300$, $b_1=0$. Dann:\n$$Y = \\frac{400}{0{,}2} - \\frac{2000}{0{,}2}i = 3100 - 10000i$$\nBei $i=8\\,\\%$: $Y=2300$, $I=300-160=140$, $C=100+0{,}8\\cdot2200=1860$; Probe $1860+140+300=2300$. Steigt $G$ auf 400, lautet die IS $Y=3600-10000i$: Bei gleichem Zins wäre $Y=2800$, also 500 mehr.\n\n**Klausurfalle:** Die IS-Kurve ist **keine** Angebotskurve, sondern eine Gleichgewichtsbedingung. Wer $G$ erhöht, verschiebt die Kurve horizontal um mehr als $\\Delta G$ – nämlich um $\\Delta G/(1-c_1-b_1)$. Und: Das Symbol $Y$ steht für Produktion **und** Einkommen; die Konsumfunktion verwendet $Y-T$.\n\n**Typische Klausuraufgabe:** IS-Kurve aus $C$, $I$, $G$, $T$ mit allgemeinen Parametern herleiten, danach mit Zahlen; gefragt sind Achsenabschnitt, Steigung und die Wirkung einer steuerfinanzierten Staatsausgabenerhöhung ($\\Delta G = \\Delta T$) auf $Y$ und $I$.",
+   "check": [
+    {
+     "q": "C0=200, c1=0,75, T=100, I=250-1000i, G=300, b1=0. Bestimme die IS-Gleichung.",
+     "a": "Y = (200-75+250+300)/0,25 - 1000i/0,25 = 2700 - 4000i."
+    },
+    {
+     "q": "Wie hoch ist Y bei i=0,1 in dieser IS-Kurve?",
+     "a": "Y = 2700 - 400 = 2300."
+    },
+    {
+     "q": "Welche Wirkung hat ein höheres b2 auf Verlauf und Lage der IS-Kurve?",
+     "a": "Die IS wird flacher: In Y = A − B·i wird der Steigungsbetrag B = b2/(1−c1−b1) größer (dY/di betragsmäßig größer), der Achsenabschnitt A = (C0−c1T+b0+G)/(1−c1−b1) bleibt gleich – die Kurve dreht um den Achsenabschnitt; Zinsänderungen wirken stärker auf Y."
+    },
+    {
+     "q": "Warum verschiebt eine Steuersenkung die IS-Kurve nach rechts, aber um weniger als eine gleich große G-Erhöhung?",
+     "a": "Weil T nur über c1 auf den Konsum wirkt: Verschiebung = c1*ΔT/(1-c1-b1) < ΔG/(1-c1-b1)."
+    },
+    {
+     "q": "Liegt der Punkt (Y=2100, i=0,10) auf der IS-Kurve Y=3100-10000i?",
+     "a": "Ja: 3100 - 1000 = 2100."
+    }
+   ],
+   "sources": [
+    "Makro_Kapitel2.3_IS_Kurve.pdf",
+    "Klausur_Zusammenfassung_Makroökonomie.md Kap. II.3.1",
+    "Übungsblatt 4, Aufgabe IV.1"
+   ]
+  },
+  {
+   "id": "makro-u08",
+   "title": "LM-Kurve und IS-LM-Gleichgewicht: Fiskal- und Geldpolitik",
+   "hours": 1.75,
+   "goals": [
+    "Die LM-Kurve herleiten und ihre Steigung erklären",
+    "Das simultane Gleichgewicht von Güter- und Geldmarkt berechnen",
+    "Politikschocks grafisch und verbal analysieren, inklusive Crowding-Out"
+   ],
+   "nuggets": [
+    {
+     "title": "LM-Gleichung",
+     "text": "$M/P = k_0+k_1Y-k_2i$ → $i = \\frac{k_0-M/P}{k_2}+\\frac{k_1}{k_2}Y$ (positiv geneigt)."
+    },
+    {
+     "title": "LM-Verschiebung",
+     "text": "$M\\uparrow$ verschiebt LM nach unten/rechts; $k_0\\uparrow$ oder $k_1\\uparrow$ nach oben."
+    },
+    {
+     "title": "Fiskalpolitik",
+     "text": "$G\\uparrow$ oder $T\\downarrow$: IS rechts → $Y\\uparrow$, $i\\uparrow$ (Crowding-Out)."
+    },
+    {
+     "title": "Geldpolitik",
+     "text": "$M\\uparrow$: LM unten → $Y\\uparrow$, $i\\downarrow$; wirkt auf $Y$ gleichgerichtet wie expansive Fiskalpolitik, auf $i$ entgegengesetzt."
+    },
+    {
+     "title": "Gleichgewicht",
+     "text": "Einziger Schnittpunkt von IS und LM; nur dort sind Güter- und Geldmarkt gleichzeitig geräumt."
+    }
+   ],
+   "content_md": "## Die LM-Kurve\n\n**Definition:** Die LM-Kurve zeigt alle $(Y,i)$-Kombinationen, bei denen der Geldmarkt im Gleichgewicht ist (Liquidity = Money). Das Geldangebot ist exogen, die Geldnachfrage endogen.\n\n**Herleitung:** Mit der linearen Geldnachfrage $M^D/P = k_0+k_1Y-k_2i$ und $M^S/P = M/P$ gilt:\n$$\\frac{M}{P} = k_0 + k_1Y - k_2i \\;\\Longrightarrow\\; i = \\frac{k_0 - M/P}{k_2} + \\frac{k_1}{k_2}Y$$\nDie LM-Kurve ist damit **positiv geneigt**: Höheres Einkommen erhöht die Geldnachfrage (Transaktionsmotiv); bei festem Geldangebot muss der Zins steigen, um die Nachfrage zu dämpfen.\n\n**Grafik verbal:** Ordinate $i$, Abszisse $Y$; die LM-Kurve verläuft steigend. Eine Erhöhung von $M/P$ senkt den Achsenabschnitt und verschiebt die Kurve **nach unten bzw. rechts**. Eine höhere autonome Geldnachfrage $k_0$ oder höhere Einkommenssensitivität $k_1$ verschiebt sie nach oben bzw. macht sie steiler.\n\n## Das IS-LM-Gleichgewicht\n\nIS: $Y = 3100 - 10000i$ (aus u07); LM: $0{,}4Y - 4000i = 600$, also $Y = 1500+10000i$. Gleichsetzen:\n$$3100-10000i = 1500+10000i \\Rightarrow i^* = 0{,}08,\\; Y^* = 2300$$\nProbe Gütermarkt: $C=100+0{,}8\\cdot2200=1860$, $I=300-2000\\cdot0{,}08=140$, $G=300$, Summe 2300. Probe Geldmarkt: $0{,}4\\cdot2300-4000\\cdot0{,}08=920-320=600$.\n\n**Expansive Fiskalpolitik ($G$ auf 400):** Die IS verschiebt sich nach rechts auf $Y=3600-10000i$. Neu: $i^*=10{,}5\\,\\%$, $Y^*=2550$. $C=2060$, aber $I=300-210=90$ (vorher 140). Der Zinsanstieg verdrängt 50 Investitionen: **Crowding-Out**. Ohne Zinsreaktion wäre $Y$ um 500 gestiegen, tatsächlich nur um 250.\n\n**Expansive Geldpolitik ($M/P$ auf 800):** LM: $Y=2000+10000i$. Neu: $i^*=5{,}5\\,\\%$, $Y^*=2550$, $I=190$. Der Zinskanal wirkt, ohne dass der Zins die Investitionen verdrängt.\n\n| Schock | Kurve | Richtung | $Y^*$ | $i^*$ |\n|---|---|---|---|---|\n| $G\\uparrow$, $T\\downarrow$ | IS | rechts | ↑ | ↑ |\n| $G\\downarrow$, $T\\uparrow$ | IS | links | ↓ | ↓ |\n| $M\\uparrow$ | LM | unten/rechts | ↑ | ↓ |\n| $M\\downarrow$ | LM | oben/links | ↓ | ↑ |\n| $k_0\\uparrow$ (Geldnachfrage) | LM | oben | ↓ | ↑ |\n\n**Klausurfalle:** Expansive Fiskal- und Geldpolitik erhöhen beide $Y$, wirken auf $i$ aber **entgegengesetzt**. Wer nur \"$Y$ steigt\" schreibt, verliert Punkte – gefragt ist die Kette Schock → Kurvenverschiebung → neues Gleichgewicht → ökonomische Interpretation. Und die LM-Verschiebung bei $M\\uparrow$ heißt \"nach unten\" (bei gegebenem $Y$ niedrigerer Zins), nicht \"nach links\" im Sinne einer Kontraktion.",
+   "check": [
+    {
+     "q": "LM: M/P = 0,5Y - 2500i, M/P = 500. Bestimme die LM-Gleichung in i(Y).",
+     "a": "2500i = 0,5Y - 500, also i = 0,0002Y - 0,2."
+    },
+    {
+     "q": "IS: Y = 3000 - 8000i, LM: Y = 1000 + 12000i. Bestimme Y* und i*.",
+     "a": "3000-8000i = 1000+12000i → i = 0,10; Y = 2200."
+    },
+    {
+     "q": "Warum erhöht expansive Fiskalpolitik den Zins, expansive Geldpolitik senkt ihn?",
+     "a": "Fiskalpolitik hebt die Güternachfrage und damit die Transaktionsgeldnachfrage; Geldpolitik erhöht das reale Geldangebot – beides bewegt den Zins in Gegenrichtung."
+    },
+    {
+     "q": "Wie groß ist das Crowding-Out im Beispiel (G von 300 auf 400), gemessen an ΔI?",
+     "a": "I fällt von 140 auf 90, also -50; ΔY ist 250 statt 500."
+    },
+    {
+     "q": "Was passiert mit Y* und i*, wenn die Zentralbank bei konstantem Zins die Geldmenge an das gestiegene Y anpasst?",
+     "a": "Die LM würde sich nach unten verschieben; der Zins bliebe konstant, Y stiege stärker (kein Crowding-Out)."
+    }
+   ],
+   "sources": [
+    "Makro_Kapitel2.4_LM_Kurve.pdf",
+    "Makro_Kapitel2.5_ISLM_Gleichgewicht.pdf",
+    "Klausur_Zusammenfassung_Makroökonomie.md Kap. II.4–5",
+    "Übungsblatt 4, Aufgaben IV.1 und IV.2"
+   ]
+  },
+  {
+   "id": "makro-u09",
+   "title": "Offene Volkswirtschaft: Zahlungsbilanz, Wechselkurs, Zinsparität",
+   "hours": 1.5,
+   "goals": [
+    "Eine Zahlungsbilanz in Teilbilanzen gliedern und Salden berechnen",
+    "Nominalen und realen Wechselkurs umrechnen und Auf-/Abwertung deuten",
+    "Die ungedeckte Zinsparität herleiten und anwenden"
+   ],
+   "nuggets": [
+    {
+     "title": "Zahlungsbilanz",
+     "text": "Leistungsbilanz + Vermögensübertragungen + Kapitalbilanz + Restposten + Devisenbilanz; als Ganzes immer ausgeglichen."
+    },
+    {
+     "title": "Außenbeitrag",
+     "text": "$NX = X - IM$; Leistungsbilanzsaldo = NX + Saldo Primäreinkommen + Saldo laufende Übertragungen."
+    },
+    {
+     "title": "Realer Wechselkurs",
+     "text": "$\\varepsilon = EP/P^*$; Mengennotierung: $E$ = Auslandswährung je Inlandswährung, Aufwertung heißt $E\\uparrow$."
+    },
+    {
+     "title": "Zinsparität",
+     "text": "$E_t = \\frac{1+i_t}{1+i_t^*}E^e_{t+1}$ (ungedeckt); gedeckt mit Terminkurs $f_{t+1}$."
+    },
+    {
+     "title": "Wirkung",
+     "text": "Steigt $i$ bei gegebener Erwartung, wertet die Inlandswährung auf; steigt $i^*$, wertet sie ab."
+    }
+   ],
+   "content_md": "## Zahlungsbilanz\n\nDie Zahlungsbilanz erfasst alle grenzüberschreitenden Transaktionen einer Volkswirtschaft. Sie ist **als Ganzes immer ausgeglichen** – Salden gibt es nur in den Teilbilanzen:\n\n1. **Leistungsbilanz:** Waren- und Dienstleistungshandel, Primäreinkommen (Erwerbs- und Vermögenseinkommen), laufende Übertragungen.\n2. **Bilanz der Vermögensübertragungen:** einmalige unentgeltliche Übertragungen (Erbschaften, Schuldenerlasse).\n3. **Kapitalbilanz:** Direktinvestitionen, Wertpapiere, Finanzderivate, übrige Anlagen (Gegenbuchung der Leistungsbilanz).\n4. **Restposten** (statistisch nicht aufgliederbare Transaktionen).\n5. **Devisenbilanz:** Veränderung der Währungsreserven der Zentralbank.\n\nRegel: Devisenzuflüsse = **Credit**, Devisenabflüsse = **Debet**. Bei freien Wechselkursen ohne Intervention gilt: Saldo Leistungsbilanz + Saldo Vermögensübertragungen + Saldo Kapitalbilanz $\\approx 0$.\n\n**Mini-Beispiel:** Exporte 750, Importe 600, Primäreinkommen aus dem Ausland 50, an das Ausland 150, laufende Übertragungen netto $-30$. Dann $NX=150$, Leistungsbilanz $=150+50-150-30=20$. Der Leistungsbilanzüberschuss entspricht einem Kapitalexport von 20.\n\n## Wechselkurs\n\n**Nominaler Wechselkurs** in Mengennotierung: $E$ = Einheiten Auslandswährung je Einheit Inlandswährung. $E\\uparrow$ = **Aufwertung** der Inlandswährung. **Realer Wechselkurs:** $\\varepsilon = \\dfrac{E\\,P}{P^*}$; $\\varepsilon\\uparrow$ bedeutet reale Aufwertung, inländische Güter werden relativ teurer, die Nettoexporte sinken (sofern die Marshall-Lerner-Bedingung erfüllt ist).\n\n**Ungedeckte Zinsparität:** Eine Anlage von 1 € im Inland bringt $1+i$; im Ausland bringt sie nach Umtausch und Rücktausch $(1+i^*)\\,E_t/E^e_{t+1}$. Gleichgewicht verlangt Gleichheit:\n$$1+i = (1+i^*)\\,E_t/E^e_{t+1} \\;\\Longrightarrow\\; E_t = \\frac{1+i_t}{1+i_t^*}\\,E^e_{t+1}$$\nBei **gedeckter** Zinsparität wird statt $E^e$ der heute gehandelte Terminkurs $f_{t+1}$ verwendet.\n\n**Mini-Beispiel:** $i=4\\,\\%$, $i^*=2\\,\\%$, $E^e=1{,}20$ USD/EUR. Dann $E = \\frac{1{,}04}{1{,}02}\\cdot1{,}20 = 1{,}2235$ USD/EUR: Die höhere inländische Verzinsung führt zu einer heutigen Aufwertung, weil Anleger in Euro umschichten.\n\n**Klausurfalle:** Bei Preisnotierung (zb USD/EUR) ist die Richtung umgekehrt – immer zuerst definieren, was im Nenner steht. Bei der Zinsparität die **Erwartung** nicht durch den heutigen Kurs ersetzen, und Einheiten (USD/EUR) immer angeben.\n\n**Typische Klausuraufgabe:** Rund zehn Einzeltransaktionen in die Zahlungsbilanz einordnen – Feld und Nummerierung mit angeben! – danach Teilbilanzsalden berechnen. Anschließend die Zinsparität anwenden: Anlageentscheidung zwischen zwei Währungen, erwarteter Wechselkurs bei Indifferenz, Terminkurs bei gedeckter Parität. Rechnen Sie die Anlage mit demselben Betrag in beiden Währungen durch und begründen Sie die Richtung der Kapitalströme.",
+   "check": [
+    {
+     "q": "Exporte 400, Importe 450, Primäreinkommen netto +60, laufende Übertragungen -20. Wie hoch ist der Leistungsbilanzsaldo?",
+     "a": "NX = -50; LB = -50 + 60 - 20 = -10."
+    },
+    {
+     "q": "E steigt von 1,10 auf 1,20 USD/EUR. Handelt es sich um Auf- oder Abwertung des Euro?",
+     "a": "Aufwertung des Euro (Mengennotierung: für 1 EUR gibt es mehr USD)."
+    },
+    {
+     "q": "i=5 %, i*=3 %, E^e=1,5. Wie hoch ist E nach UIP?",
+     "a": "E = (1,05/1,03)*1,5 = 1,5291."
+    },
+    {
+     "q": "P=100, P*=120, E=1,2. Wie hoch ist der reale Wechselkurs und was bedeutet er?",
+     "a": "epsilon = 1,2*100/120 = 1,0; inländische und ausländische Güter sind gleich teuer."
+    },
+    {
+     "q": "Ein Anleger erwartet keine Wechselkursänderung. Wohin fließt Kapital, wenn i=2 %, i*=5 %?",
+     "a": "Ins Ausland, weil die Auslandsrendite höher ist; der Kapitalabfluss drückt auf die Inlandswährung (Abwertung)."
+    }
+   ],
+   "sources": [
+    "Makro_Kapitel3_ISLM_Modell_offene_Volkswirtschaft.pdf S. 1–30",
+    "Klausur_Zusammenfassung_Makroökonomie.md Kap. III.1–2",
+    "Übungsblatt 5, Aufgaben V.1–V.3"
+   ]
+  },
+  {
+   "id": "makro-u10",
+   "title": "Mundell-Fleming: IS-LM in der offenen Volkswirtschaft",
+   "hours": 1.75,
+   "goals": [
+    "Die offene IS-Kurve mit Nettoexporten aufstellen",
+    "Politikwirkung bei flexiblen und festen Wechselkursen vergleichen",
+    "Die Argumentationskette Schock → Kurve → Zins → Wechselkurs → Y durchspielen"
+   ],
+   "nuggets": [
+    {
+     "title": "Offene IS",
+     "text": "$Y = C(Y-T)+I(i,Y)+G+NX(Y,Y^*,\\varepsilon)$; $NX = X - IM/\\varepsilon$."
+    },
+    {
+     "title": "Flexibel",
+     "text": "Geldpolitik sehr wirksam (Zins- und Wechselkurskanal gleichgerichtet); Fiskalpolitik durch Aufwertung geschwächt."
+    },
+    {
+     "title": "Fest",
+     "text": "Fiskalpolitik sehr wirksam, weil die Zentralbank die Geldmenge ausweiten muss; autonome Geldpolitik entfällt."
+    },
+    {
+     "title": "Übertragungskette",
+     "text": "$X_0\\uparrow$ → IS rechts → $Y\\uparrow$ → Geldnachfrage ↑ → $i\\uparrow$ → Aufwertung → NX teilweise zurück."
+    },
+    {
+     "title": "Zinsparität als Bindeglied",
+     "text": "Bei festem Kurs ist $i=i^*$ (bei gegebenen Erwartungen) exogen; die Geldmenge wird endogen."
+    }
+   ],
+   "content_md": "## Das offene IS-LM-Modell\n\n**Gütermarkt:** Die Nachfrage nach inländischen Gütern lautet\n$$Z = C + I + G + X - \\frac{IM}{\\varepsilon}, \\qquad NX = X(Y^*,\\varepsilon) - \\frac{IM(Y,\\varepsilon)}{\\varepsilon}$$\nDie **offene IS-Kurve** ist $Y = C(Y-T)+I(i,Y)+G+NX(Y,Y^*,\\varepsilon)$. Sie ist flacher als in der geschlossenen Volkswirtschaft, weil ein Teil der zusätzlichen Nachfrage ins Ausland abfließt (Importe steigen mit $Y$) – der Multiplikator ist kleiner.\n\n**Finanzmarkt:** $M/P = YL(i)$ wie bisher, zusätzlich gilt die **ungedeckte Zinsparität** $E = \\frac{1+i}{1+i^*}E^e$. Damit verbindet der Zins den Geldmarkt mit dem Devisenmarkt.\n\n### Flexible Wechselkurse\n\n**Expansive Geldpolitik:** $M\\uparrow$ → LM nach unten → $i\\downarrow$ → Abwertung ($E\\downarrow$) → $\\varepsilon\\downarrow$ → NX $\\uparrow$ und $I\\uparrow$ → $Y\\uparrow$ deutlich. Zins- und Wechselkurskanal wirken in dieselbe Richtung: Geldpolitik ist **besonders wirksam**.\n\n**Expansive Fiskalpolitik:** IS nach rechts → $Y\\uparrow$ → Geldnachfrage ↑ → $i\\uparrow$ → Aufwertung → NX $\\downarrow$. Der Exportrückgang bremst die Expansion: Fiskalpolitik ist **schwächer** als in der geschlossenen Volkswirtschaft (Crowding-Out über den Wechselkurs).\n\n### Feste Wechselkurse (Peg)\n\nDer Wechselkurs ist auf $E^{Peg}$ fixiert; die Zentralbank muss intervenieren. Aus der Zinsparität folgt $E^{Peg} = \\frac{1+i}{1+i^*}E^e$, also ist $i$ (bei gegebenen Erwartungen) fixiert und die **Geldmenge endogen**.\n\n**Expansive Fiskalpolitik:** IS nach rechts → Zinssteigerungsdruck und Aufwertungsdruck. Um den Peg zu halten, weitet die Zentralbank die Geldmenge aus (LM nach unten), der Zins fällt zurück auf das Peg-Niveau, und $Y$ steigt kräftig. **Fiskalpolitik ist sehr wirksam.**\n\n**Geldpolitik:** Eine autonome Geldausweitung würde den Zins senken und die Währung abwerten; die Zentralbank müsste intervenieren und das Geld wieder absorbieren. Ergebnis: **keine autonome Geldpolitik**, nur Verteidigung des Pegs.\n\n**Mini-Beispiel (Übungsblatt 6):** Steigt die autonome Exportnachfrage $X_0$, verschiebt sich die IS nach rechts. Bei flexiblen Kursen: $Y\\uparrow$, $i\\uparrow$, $E\\uparrow$ (Aufwertung), $C\\uparrow$; die Aufwertung dämpft den NX-Anstieg. Bei festem Kurs: Die Zentralbank muss die Geldmenge erhöhen, damit $E$ auf $E^{Peg}$ bleibt; $i$ bleibt konstant, der NX-Zuwachs bleibt vollständig erhalten – $Y$ steigt stärker als bei flexiblen Kursen.\n\n**Klausurfalle:** \"Aufwertung\" mit Mengennotierung heißt $E\\uparrow$, was $\\varepsilon\\uparrow$ und $NX\\downarrow$ bedeutet. Und: Bei festen Kursen ist nicht der Zins, sondern die Geldmenge die Anpassungsvariable – genau umgekehrt zur geschlossenen Volkswirtschaft.",
+   "check": [
+    {
+     "q": "Warum ist die offene IS-Kurve flacher als die geschlossene?",
+     "a": "Weil mit steigendem Y die Importe zunehmen und die Nettoexporte sinken; der Multiplikator ist deshalb kleiner (Leakage ins Ausland)."
+    },
+    {
+     "q": "Flexible Kurse, expansive Geldpolitik: Welche Wirkung auf i, E, Y?",
+     "a": "i sinkt, E sinkt (Abwertung), Y steigt –verstärkt durch steigende NX."
+    },
+    {
+     "q": "Feste Kurse, expansive Fiskalpolitik: Warum ist sie besonders wirksam?",
+     "a": "Die Zentralbank muss zur Peg-Verteidigung die Geldmenge ausweiten; der Zins bleibt konstant, die IS-Verschiebung wirkt voll."
+    },
+    {
+     "q": "Was passiert bei festem Kurs mit der Geldmenge, wenn die Zentralbank eine expansive Geldpolitik versucht?",
+     "a": "Sie ist nicht dauerhaft möglich: Die Intervention zur Kursverteidigung neutralisiert die Ausweitung, die Geldmenge wird endogen."
+    },
+    {
+     "q": "Wie wirkt ein Exportnachfrageschock bei festen Kursen auf i und Y?",
+     "a": "Y steigt, i bleibt auf dem Peg-Niveau (konstant), die Geldmenge steigt."
+    }
+   ],
+   "sources": [
+    "Makro_Kapitel3_ISLM_Modell_offene_Volkswirtschaft.pdf S. 31–60",
+    "Klausur_Zusammenfassung_Makroökonomie.md Kap. III.3–4",
+    "Übungsblatt 6 inkl. Lösung"
+   ]
+  },
+  {
+   "id": "makro-u11",
+   "title": "Solow-Modell ohne technischen Fortschritt: Steady State",
+   "hours": 1.5,
+   "goals": [
+    "Die Bewegungsgleichung der Kapitalintensität herleiten",
+    "Steady State grafisch und algebraisch bestimmen",
+    "Wachstumsraten und komparative Statik im Solow-Modell erklären"
+   ],
+   "nuggets": [
+    {
+     "title": "Produktion",
+     "text": "$Y=F(K,N)$ mit konstanten Skalenerträgen und abnehmendem Grenzprodukt; pro Kopf $y=f(k)$."
+    },
+    {
+     "title": "Bewegungsgleichung",
+     "text": "$\\dot k_t = s f(k_t) - (n+\\delta)k_t$."
+    },
+    {
+     "title": "Steady State",
+     "text": "$s f(k^*)=(n+\\delta)k^*$: Ersparnisse pro Kopf = Kapitalverschleiß pro Kopf."
+    },
+    {
+     "title": "Wachstum",
+     "text": "Im Steady State sind $y^*$ und $k^*$ konstant; nur die Aggregate wachsen mit Rate $n$."
+    },
+    {
+     "title": "Vergleichsstatik",
+     "text": "Höheres $s$ → höheres Niveau $k^*,y^*$; höheres $n$ oder $\\delta$ → niedrigeres Niveau; kein Effekt auf die langfristige Wachstumsrate."
+    }
+   ],
+   "content_md": "## Wachstum in der langen Frist: das Solow-Modell\n\n**Produktionsfunktion:** $Y_t = F(K_t,N_t)$ mit **konstanten Skalenerträgen** (Verdopplung von Kapital und Arbeit verdoppelt den Output) und **abnehmendem Grenzprodukt** des Kapitals. In Pro-Kopf-Größen mit $k=K/N$, $y=Y/N$:\n$$y_t = f(k_t)$$ mit positiver, aber abnehmender Steigung.\nFür Cobb-Douglas $Y=AK^\\alpha N^{1-\\alpha}$ gilt $y=Ak^\\alpha$.\n\n**Kapitalakkumulation:** $\\dot K_t = I_t - \\delta K_t$. Im Gütermarktgleichgewicht ohne Staat gilt $I_t=S_t=sY_t$, also $\\dot K_t = sY_t-\\delta K_t$. Umstellen auf die Kapitalintensität mit $n=\\dot N/N$:\n$$\\dot k_t = \\frac{\\dot K_t}{N_t} - k_t\\frac{\\dot N_t}{N_t} = s\\,f(k_t) - (n+\\delta)k_t$$\nDie drei Kräfte: Sparen $s$ erhöht $k$, Bevölkerungswachstum $n$ und Abschreibungen $\\delta$ verringern $k$. Der Term $(n+\\delta)k_t$ ist die **Break-even-Investitionsgerade**.\n\n**Steady State:** $\\dot k_t = 0$, also\n$$s\\,f(k^*) = (n+\\delta)k^*$$\n**Grafik:** Abszisse $k$, Ordinate $y$. Drei Kurven: die konkave Produktionsfunktion $f(k)$, die gestauchte Sparfunktion $s f(k)$ und die Ursprungsgerade $(n+\\delta)k$. Ihr Schnittpunkt bestimmt $k^*$; der zugehörige Wert auf $f(k)$ ist $y^*$, auf $s f(k)$ ist $i^*$.\n\n**Stabilität:** Liegt $k$ unter $k^*$, liegt $s f(k)$ über $(n+\\delta)k$ → $k$ steigt; liegt $k$ über $k^*$, sinkt $k$. Das Modell ist selbststabilisierend.\n\n**Wachstumsraten:** Im Steady State wachsen $k$ und $y$ mit 0 %, die Aggregate $K$ und $Y$ mit $n$. Wachstum pro Kopf entsteht ohne technischen Fortschritt nur als Übergangsphänomen (Konvergenz).\n\n**Mini-Beispiel:** $y=k^{0{,}5}$, $s=0{,}2$, $n=0{,}02$, $\\delta=0{,}06$. Dann $(n+\\delta)=0{,}08$ und $0{,}2\\,k^{0{,}5}=0{,}08k \\Rightarrow k^{0{,}5}=2{,}5 \\Rightarrow k^*=6{,}25$, $y^*=2{,}5$. Probe: $i^*=0{,}2\\cdot2{,}5=0{,}5=(0{,}08)(6{,}25)$. Der Konsum pro Kopf ist $c^*=(1-s)y^*=2{,}0$.\n\n**Klausurfalle:** $k^*$ steigt mit $s$, sinkt aber mit $n$ und $\\delta$. Eine höhere Sparquote erhöht **das Niveau**, nicht die langfristige Wachstumsrate. Und: $y$ und $k$ sind Pro-Kopf-Größen; $Y$ und $K$ wachsen im Steady State mit $n$, was viele mit \"0 % Wachstum\" verwechseln.\n\n**Typische Klausuraufgabe:** Cobb-Douglas-Funktion $Y=A K^{\\alpha} N^{1-\\alpha}$ mit $s$, $n$, $\\delta$; Pro-Kopf-Funktion und Bewegungsgleichung herleiten, Steady State bestimmen, Wachstumsraten nennen und die Goldene Regel diskutieren. Beachten Sie, dass $\\alpha$ im Exponenten steht und nicht mit der Sparquote $s$ verwechselt werden darf.",
+   "check": [
+    {
+     "q": "y=k^0,5, s=0,3, n=0,01, delta=0,05. Bestimme k* und y*.",
+     "a": "n+delta=0,06; k^0,5=0,3/0,06=5 → k*=25, y*=5."
+    },
+    {
+     "q": "Wie hoch sind die Wachstumsraten von y, k, Y und K im Steady State des Modells ohne technischen Fortschritt?",
+     "a": "y und k: 0 %; Y und K: n."
+    },
+    {
+     "q": "Was passiert mit k*, wenn die Sparquote steigt, und was mit der Wachstumsrate von y im Steady State?",
+     "a": "k* steigt; die Wachstumsrate von y bleibt 0 % (Niveaueffekt, kein Wachstumseffekt)."
+    },
+    {
+     "q": "Wo liegt k_t, wenn s f(k_t) > (n+delta)k_t, und in welche Richtung bewegt es sich?",
+     "a": "k_t < k*; die Kapitalintensität steigt Richtung k*."
+    },
+    {
+     "q": "Cobb-Douglas Y=A K^0,5 N^0,5 mit A=2. Wie lautet y=f(k) und wie groß ist y bei k=9?",
+     "a": "y = 2k^0,5; bei k=9 ist y=6."
+    }
+   ],
+   "sources": [
+    "Makro_Kapitel4_Wachstumstheorie.pdf S. 1–30",
+    "Klausur_Zusammenfassung_Makroökonomie.md Kap. IV.1",
+    "Übungsblatt 7, Aufgabe VII.1"
+   ]
+  },
+  {
+   "id": "makro-u12",
+   "title": "Solow mit technischem Fortschritt und Goldene Regel",
+   "hours": 1.25,
+   "goals": [
+    "Das Modell mit Harrod-neutralem Fortschritt in effektive Pro-Kopf-Größen umformen",
+    "Steady State und dauerhafte Wachstumsraten bestimmen",
+    "Die Goldene Regel der Kapitalakkumulation anwenden"
+   ],
+   "nuggets": [
+    {
+     "title": "Technischer Fortschritt",
+     "text": "Harrod-neutral: $Y=F(K;AN)$; effektive Arbeit wächst mit $n+g$."
+    },
+    {
+     "title": "SS-Bedingung",
+     "text": "$s\\,f(\\hat k^*)=(\\delta+g+n)\\hat k^*$ mit $\\hat k = K/(AN)$."
+    },
+    {
+     "title": "Wachstumsraten",
+     "text": "Pro Kopf wächst mit $g$; Aggregate mit $n+g$."
+    },
+    {
+     "title": "Goldene Regel",
+     "text": "Maximiere $c^*(s)=(1-s)f(k^*(s))$; Bedingung $f'(k^*)=n+\\delta$ (ohne Fortschritt)."
+    },
+    {
+     "title": "Sparquote",
+     "text": "Höhere Sparquote erhöht $k^*$ nur bis zur Goldenen Regel; darüber ist Übersparen (dynamische Ineffizienz)."
+    }
+   ],
+   "content_md": "## Dauerhaftes Wachstum durch technischen Fortschritt\n\n**Produktionsfunktion:** Mit Harrod-neutralem technischem Fortschritt lautet die Effizienzeinheits-Darstellung $Y_t = F(K_t; A_tN_t)$, wobei $A_t$ das Technologieniveau ist und mit Rate $g$ wächst. Pro effektiver Arbeitseinheit:\n$$\\frac{Y_t}{A_tN_t} = f\\left(\\frac{K_t}{A_tN_t}\\right)$$\nMit $\\hat k = K/(AN)$ und $\\hat y = Y/(AN)$ verlieren beide Größen ihren Trend.\n\n**Bewegungsgleichung:** Da $A_tN_t$ mit Rate $n+g$ wächst, gilt\n$$\\frac{\\dot K_t}{A_tN_t} = s\\,\\frac{Y_t}{A_tN_t} - (\\delta+g+n)\\frac{K_t}{A_tN_t}$$\n**Steady State:** $s\\,f(\\hat k^*)=(\\delta+g+n)\\hat k^*$. Die Break-even-Linie ist jetzt steiler, weil auch der technische Fortschritt Kapital \"verdünnt\".\n\n**Wachstumsraten im Steady State:** $\\hat k$ und $\\hat y$ sind konstant. Daraus folgt für die **Pro-Kopf-Größen** $y=Y/N$ und $k=K/N$ eine Wachstumsrate von $g$; die **Aggregate** $Y$ und $K$ wachsen mit $n+g$. Dies ist der Kern: Ohne technischen Fortschritt gibt es langfristig kein Pro-Kopf-Wachstum, mit ihm schon.\n\n**Mini-Beispiel:** $y=k^{0{,}5}$, $s=0{,}2$, $n=0{,}02$, $g=0{,}02$, $\\delta=0{,}06$. Dann $\\delta+g+n=0{,}10$ und $0{,}2k^{0{,}5}=0{,}10k \\Rightarrow k^{0{,}5}=2 \\Rightarrow \\hat k^*=4$, $\\hat y^*=2$. Pro Kopf wachsen $Y/N$ und $K/N$ mit 2 %, die Aggregate mit 4 %.\n\n## Goldene Regel der Kapitalakkumulation\n\nZiel ist die Maximierung des Steady-State-Konsums pro Kopf, nicht der Produktion:\n$$c^*(s) = (1-s)y^*(s), \\qquad \\max_s c^*(s)$$\nBedingung (ohne technischen Fortschritt): $f'(k^{GR}) = n+\\delta$. Im Beispiel $y=k^{0{,}5}$: $0{,}5k^{-0{,}5}=0{,}08 \\Rightarrow k^{0{,}5}=6{,}25 \\Rightarrow k^{GR}=39{,}06$, $y=6{,}25$. Die benötigte Sparquote ist $s^{GR}=(n+\\delta)k^{GR}/y=0{,}08\\cdot39{,}06/6{,}25=0{,}5$. Der Konsum beträgt dann $c^*=0{,}5\\cdot6{,}25=3{,}125$ statt $2{,}0$ bei $s=0{,}2$.\n\n**Interpretation:** Liegt $s$ unter $s^{GR}$, lohnt mehr Sparen; liegt $s$ über $s^{GR}$, wird zu viel gespart (Übersparen), weniger Sparen würde den Konsum dauerhaft erhöhen. \n\n**Klausurfalle:** Der technische Fortschritt wird **Harrod-neutral** (arbeitssparend) modelliert, weil nur dann die Pro-Kopf-Darstellung mit $AN$ funktioniert. Und: Die Goldene Regel maximiert den **Konsum**, nicht das BIP; eine Sparquote von 100 % würde $y$ maximieren, aber $c=0$ liefern.\n\n**Typische Klausuraufgabe:** Übergang auf effektive Pro-Kopf-Größen und Vergleich der Steady States mit und ohne technischen Fortschritt; zeigen Sie, dass eine höhere Sparquote nur das Niveau von $\\hat k$ und $\\hat y$ verändert, nicht die Wachstumsrate des Pro-Kopf-Einkommens.",
+   "check": [
+    {
+     "q": "s=0,2, n=0,01, g=0,03, delta=0,06, y=k^0,5. Bestimme k* und die Wachstumsrate von Y/N.",
+     "a": "n+g+delta=0,10; k^0,5=2 → k*=4; Y/N wächst mit g=3 %."
+    },
+    {
+     "q": "Mit welcher Rate wachsen Y und K im Steady State bei n=1 %, g=3 %?",
+     "a": "Mit n+g = 4 %."
+    },
+    {
+     "q": "Wie lautet die Bedingung der Goldenen Regel ohne technischen Fortschritt?",
+     "a": "f'(k) = n + delta (Grenzprodukt des Kapitals = Break-even-Rate)."
+    },
+    {
+     "q": "Warum ist eine Sparquote über der Goldenen Regel problematisch?",
+     "a": "Sie senkt den langfristigen Konsum: Mehr Kapital als optimal, der zusätzliche Ertrag deckt den Kapitalverschleiß nicht mehr; dynamische Ineffizienz."
+    },
+    {
+     "q": "Was ist Konvergenz im Solow-Modell mit technischem Fortschritt?",
+     "a": "Ärmere Länder wachsen schneller, aber nur bedingt konvergent: jedes Land konvergiert zu seinem eigenen Steady State, der von s, n, delta abhängt."
+    }
+   ],
+   "sources": [
+    "Makro_Kapitel4_Wachstumstheorie.pdf S. 31–60",
+    "Klausur_Zusammenfassung_Makroökonomie.md Kap. IV.1.6 und IV.2",
+    "Übungsblatt 7, Aufgabe VII.1 (f)"
+   ]
+  },
+  {
+   "id": "makro-u13",
+   "title": "AS-AD-Modell: mittlere Frist, Phillipskurve und Schocks",
+   "hours": 1.75,
+   "goals": [
+    "AS- und AD-Kurve herleiten und ihre Steigung erklären",
+    "Kurz- und langfristige Wirkung von Nachfrageschocks unterscheiden",
+    "Die Phillipskurve und die natürliche Arbeitslosenquote berechnen"
+   ],
+   "nuggets": [
+    {
+     "title": "AS-Kurve",
+     "text": "$P=(1+\\mu)P^e F(1-Y/L)$ – positiv geneigt; $Y\\uparrow$ → $u\\downarrow$ → Löhne ↑ → $P↑$."
+    },
+    {
+     "title": "AD-Kurve",
+     "text": "Aus IS-LM: $P\\downarrow$ → $M/P\\uparrow$ → LM nach unten → $i\\downarrow$ → $Y\\uparrow$; negativ geneigt."
+    },
+    {
+     "title": "Phillipskurve",
+     "text": "$\\pi_t = \\pi_t^e + \\mu + z - \\alpha u_t$; natürliche Rate $u_n=(\\mu+z)/\\alpha$."
+    },
+    {
+     "title": "Langfristig",
+     "text": "$\\pi=\\pi^e$ → $u=u_n$ und $Y=Y_n$; Nachfrageschocks wirken dann nur auf $P$."
+    },
+    {
+     "title": "Anpassung",
+     "text": "Nach $G\\uparrow$: kurzfristig $Y>Y_n$, $P$ steigt; mittelfristig passt sich $P^e$ an, AS verschiebt sich nach oben, $Y$ fällt zurück."
+    }
+   ],
+   "content_md": "## Die mittlere Frist: AS-AD\n\n**Lohnsetzung:** Gewerkschaften setzen $W = P^e F(u)$ mit negativer Steigung: Höhere erwartete Preise und niedrigere Arbeitslosigkeit (mehr Verhandlungsmacht) erhöhen den Nominallohn.\n\n**Preissetzung:** Mit $Y=N$ sind die Grenzkosten gleich $W$; Unternehmen schlagen einen Mark-up auf: $P=(1+\\mu)W$.\n\n**AS-Kurve:** Einsetzen von $W$ in $P$ und $u=1-Y/L$ ergibt\n$$P = (1+\\mu)\\,P^e\\,F\\!\\left(1-\\frac{Y}{L}\\right)$$\nSteigung **positiv**: $Y\\uparrow$ → mehr Beschäftigung → $u\\downarrow$ → höhere Löhne → höhere Preise. Steigt $P^e$, verschiebt sich die AS-Kurve nach oben.\n\n**AD-Kurve:** Sie wird aus dem IS-LM-Modell abgeleitet. Sinkt $P$, steigt das reale Geldangebot $M/P$, die LM-Kurve verschiebt sich nach unten, der Zins sinkt, die Investitionen und damit $Y$ steigen. Graphisch in der Winkel-Grafik: $i$ gegen $M/P$ (Geldmarkt), $i$ gegen $Y$ (IS-LM), $P$ gegen $Y$ (AD). Die AD-Kurve ist **negativ geneigt**; $G\\uparrow$ oder $M\\uparrow$ verschieben sie nach rechts.\n\n**Mittelfristiges Gleichgewicht:** Schnittpunkt von AS und AD. **Langfristig** gilt $\\pi=\\pi^e$ und $u=u_n$, also $Y=Y_n$ (natürlicher Output).\n\n**Phillipskurve (neoklassische Synthese):** Aus $P=P^e(1+\\mu)(1-\\alpha u+z)$ folgt dynamisch\n$$\\pi_t = \\pi_t^e + \\mu + z - \\alpha u_t, \\qquad u_n = \\frac{\\mu+z}{\\alpha}$$\n**Mini-Beispiel:** $\\mu=0{,}1$, $z=0{,}02$, $\\alpha=0{,}6$ → $u_n=0{,}12/0{,}6=0{,}20$. Bei $\\pi^e=2\\,\\%$ und $u=18\\,\\%$: $\\pi = 0{,}02+0{,}12-0{,}6\\cdot0{,}18=3{,}2\\,\\%$. Die Inflation liegt über der Erwartung, die Wirtschaft boomt ($u<u_n$).\n\n**Schockanalyse $G\\uparrow$:** AD nach rechts → kurzfristig liegt $Y$ über $Y_n$ und $u$ unter $u_n$, $P$ steigt über $P^e$. Mittelfristig steigen die Preiserwartungen, die AS verschiebt sich nach oben; $Y$ fällt auf $Y_n$ zurück, $u=u_n$, das Preisniveau ist dauerhaft höher. **Geldmenge $M\\downarrow$:** AD nach links → kurzfristig liegt $Y$ unter $Y_n$, $P$ sinkt; mittelfristig AS nach unten, $Y=Y_n$, $P$ dauerhaft niedriger.\n\n**Okun:** $u_t-u_{t-1}=-\\beta(g_t^Y-X)$: Arbeitslosigkeit sinkt nur bei Wachstum über der Schwelle $X$.\n\n**Klausurfalle:** Langfristig ist Geld **neutral**: Nachfrageschocks verändern nur $P$, nicht $Y$ oder $u$. Achten Sie auf die Reihenfolge: kurzfristig bewegt sich $Y$ (entlang der AS), mittelfristig verschiebt sich die AS selbst.\n\n**Typische Klausuraufgabe:** AS-AD-Diagramm zeichnen und verbal erläutern; einen Schock ($G\\uparrow$ oder $M\\downarrow$) kurzfristig und langfristig erklären; die Phillipskurve mit $\\mu$, $z$ und $\\alpha$ bei gegebener Arbeitslosenquote durchrechnen. Immer zuerst sagen, welche Kurve sich verschiebt und warum.",
+   "check": [
+    {
+     "q": "mu=0,1, z=0,04, alpha=0,5. Wie hoch ist die natürliche Arbeitslosenquote?",
+     "a": "u_n = 0,14/0,5 = 0,28."
+    },
+    {
+     "q": "pi^e=2 %, mu=0,1, z=0,02, alpha=0,6, u=15 %. Wie hoch ist die Inflation?",
+     "a": "pi = 0,02+0,12-0,09 = 0,05 = 5 %."
+    },
+    {
+     "q": "Warum ist die AD-Kurve negativ geneigt?",
+     "a": "Sinkt P, steigt M/P, die LM verschiebt sich nach unten, i sinkt, I und Y steigen."
+    },
+    {
+     "q": "Was passiert langfristig mit Y und P nach einer Staatsausgabenerhöhung?",
+     "a": "Y kehrt auf Y_n zurück (u=u_n); P ist dauerhaft höher."
+    },
+    {
+     "q": "beta=0,5, X=2 %, g^Y=6 %. Um wie viel sinkt die Arbeitslosenquote?",
+     "a": "Δu = -0,5*(0,06-0,02) = -0,02, also 2 Prozentpunkte."
+    }
+   ],
+   "sources": [
+    "Makro_Kapitel5_AS-AD-Modell.pdf S. 1–35",
+    "Klausur_Zusammenfassung_Makroökonomie.md Kap. 5",
+    "Konsultation 03.02.2026 (Phillipskurve, Marshall-Lerner)"
+   ]
+  }
+ ]
+}

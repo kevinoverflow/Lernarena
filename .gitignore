@@ -1,0 +1,19 @@
+# Persönlicher Lernstand, Caches, Secrets
+app/state.json
+app/state.*.json
+app/ai_cache.json
+app/.pagecache/
+app/__pycache__/
+__pycache__/
+*.pyc
+.env
+.env.*
+*.bak*
+app/app.html*
+# Node / Build
+react/node_modules/
+react/dist/
+# Folien-PDFs (nur auf dem Server)
+app/slides/
+# OS
+.DS_Store

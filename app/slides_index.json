@@ -1,0 +1,1284 @@
+{
+ "subjects": {
+  "gbas": [
+   {
+    "id": "gbas-01",
+    "title": "Gastvortrag GBAWS 2025 07",
+    "kind": "Begleitmaterial",
+    "pages": 42,
+    "path": "GBAS/Gastvortrag_GBAWS_2025_07.pdf",
+    "textpages": 42
+   },
+   {
+    "id": "gbas-02",
+    "title": "Intro CO",
+    "kind": "Vorlesung",
+    "pages": 10,
+    "path": "GBAS/Intro_CO.pdf",
+    "textpages": 10
+   },
+   {
+    "id": "gbas-03",
+    "title": "Intro FI",
+    "kind": "Vorlesung",
+    "pages": 11,
+    "path": "GBAS/Intro_FI.pdf",
+    "textpages": 11
+   },
+   {
+    "id": "gbas-04",
+    "title": "Intro PP",
+    "kind": "Vorlesung",
+    "pages": 14,
+    "path": "GBAS/Intro_PP.pdf",
+    "textpages": 14
+   },
+   {
+    "id": "gbas-05",
+    "title": "Intro S4HANA Using Global Bike Case Study CO-CCA de v4.3",
+    "kind": "Vorlesung",
+    "pages": 34,
+    "path": "GBAS/Intro_S4HANA_Using_Global_Bike_Case_Study_CO-CCA_de_v4.3.pdf",
+    "textpages": 34
+   },
+   {
+    "id": "gbas-06",
+    "title": "Intro S4HANA Using Global Bike Case Study FI-AP de v4.3",
+    "kind": "Vorlesung",
+    "pages": 33,
+    "path": "GBAS/Intro_S4HANA_Using_Global_Bike_Case_Study_FI-AP_de_v4.3.pdf",
+    "textpages": 33
+   },
+   {
+    "id": "gbas-07",
+    "title": "Intro S4HANA Using Global Bike Case Study PP de v4.3",
+    "kind": "Vorlesung",
+    "pages": 47,
+    "path": "GBAS/Intro_S4HANA_Using_Global_Bike_Case_Study_PP_de_v4.3.pdf",
+    "textpages": 47
+   },
+   {
+    "id": "gbas-08",
+    "title": "Intro SD",
+    "kind": "Vorlesung",
+    "pages": 12,
+    "path": "GBAS/Intro_SD.pdf",
+    "textpages": 12
+   },
+   {
+    "id": "gbas-09",
+    "title": "Klickanleitung LN Serviceprozess 040725 SoSe25",
+    "kind": "Begleitmaterial",
+    "pages": 55,
+    "path": "GBAS/Klickanleitung_LN_Serviceprozess_040725_SoSe25.pdf",
+    "textpages": 55
+   },
+   {
+    "id": "gbas-10",
+    "title": "MM Fallstudie",
+    "kind": "Begleitmaterial",
+    "pages": 34,
+    "path": "GBAS/MM Fallstudie.pdf",
+    "textpages": 34
+   },
+   {
+    "id": "gbas-11",
+    "title": "MM Foliensatz",
+    "kind": "Vorlesung",
+    "pages": 13,
+    "path": "GBAS/MM Foliensatz.pdf",
+    "textpages": 13
+   },
+   {
+    "id": "gbas-12",
+    "title": "SD Fallstudie",
+    "kind": "Begleitmaterial",
+    "pages": 26,
+    "path": "GBAS/SD Fallstudie.pdf",
+    "textpages": 26
+   }
+  ],
+  "infi": [
+   {
+    "id": "infi-01",
+    "title": "01 Investition Finanzierung",
+    "kind": "Vorlesung",
+    "pages": 46,
+    "path": "InFi/01_Investition_Finanzierung.pdf",
+    "textpages": 46
+   },
+   {
+    "id": "infi-02",
+    "title": "02 Investition Finanzierung",
+    "kind": "Vorlesung",
+    "pages": 41,
+    "path": "InFi/02_Investition_Finanzierung.pdf",
+    "textpages": 41
+   },
+   {
+    "id": "infi-03",
+    "title": "03 Investition Finanzierung",
+    "kind": "Vorlesung",
+    "pages": 32,
+    "path": "InFi/03_Investition_Finanzierung.pdf",
+    "textpages": 32
+   },
+   {
+    "id": "infi-04",
+    "title": "04 Investition Finanzierung",
+    "kind": "Vorlesung",
+    "pages": 38,
+    "path": "InFi/04_Investition_Finanzierung.pdf",
+    "textpages": 38
+   },
+   {
+    "id": "infi-05",
+    "title": "05 Investition Finanzierung",
+    "kind": "Vorlesung",
+    "pages": 41,
+    "path": "InFi/05_Investition_Finanzierung.pdf",
+    "textpages": 41
+   },
+   {
+    "id": "infi-06",
+    "title": "06 Investition Finanzierung",
+    "kind": "Vorlesung",
+    "pages": 39,
+    "path": "InFi/06_Investition_Finanzierung.pdf",
+    "textpages": 39
+   },
+   {
+    "id": "infi-07",
+    "title": "07 Investition Finanzierung",
+    "kind": "Vorlesung",
+    "pages": 32,
+    "path": "InFi/07_Investition_Finanzierung.pdf",
+    "textpages": 32
+   },
+   {
+    "id": "infi-08",
+    "title": "08 Investition Finanzierung",
+    "kind": "Vorlesung",
+    "pages": 34,
+    "path": "InFi/08_Investition_Finanzierung.pdf",
+    "textpages": 34
+   },
+   {
+    "id": "infi-09",
+    "title": "09 Investition Finanzierung",
+    "kind": "Vorlesung",
+    "pages": 45,
+    "path": "InFi/09_Investition_Finanzierung.pdf",
+    "textpages": 45
+   },
+   {
+    "id": "infi-10",
+    "title": "10 Investition Finanzierung",
+    "kind": "Vorlesung",
+    "pages": 49,
+    "path": "InFi/10_Investition_Finanzierung.pdf",
+    "textpages": 49
+   },
+   {
+    "id": "infi-11",
+    "title": "11 Investition Finanzierung",
+    "kind": "Vorlesung",
+    "pages": 36,
+    "path": "InFi/11_Investition_Finanzierung.pdf",
+    "textpages": 36
+   },
+   {
+    "id": "infi-12",
+    "title": "12 Investition Finanzierung",
+    "kind": "Vorlesung",
+    "pages": 42,
+    "path": "InFi/12_Investition_Finanzierung.pdf",
+    "textpages": 42
+   },
+   {
+    "id": "infi-13",
+    "title": "Formelsammlung",
+    "kind": "Übung & Tutorium",
+    "pages": 2,
+    "path": "InFi/Übungen/Formelsammlung.pdf",
+    "textpages": 2
+   },
+   {
+    "id": "infi-14",
+    "title": "InFi Uebung 01 2026",
+    "kind": "Übung & Tutorium",
+    "pages": 3,
+    "path": "InFi/Übungen/Übung 1/InFi_Uebung_01_2026.pdf",
+    "textpages": 3
+   },
+   {
+    "id": "infi-15",
+    "title": "InFi Uebung 01 2026 Loesungen",
+    "kind": "Übung & Tutorium",
+    "pages": 47,
+    "path": "InFi/Übungen/Übung 1/InFi_Uebung_01_2026_Loesungen.pdf",
+    "textpages": 47
+   },
+   {
+    "id": "infi-16",
+    "title": "InFi Uebung 01 2026 Präsentation",
+    "kind": "Übung & Tutorium",
+    "pages": 42,
+    "path": "InFi/Übungen/Übung 1/InFi_Uebung_01_2026_Präsentation.pdf",
+    "textpages": 42
+   },
+   {
+    "id": "infi-17",
+    "title": "InFi Uebung 02 2026",
+    "kind": "Übung & Tutorium",
+    "pages": 3,
+    "path": "InFi/Übungen/Übung 2/InFi_Uebung_02_2026.pdf",
+    "textpages": 3
+   },
+   {
+    "id": "infi-18",
+    "title": "InFi Uebung 02 2026 Lösung",
+    "kind": "Übung & Tutorium",
+    "pages": 38,
+    "path": "InFi/Übungen/Übung 2/InFi_Uebung_02_2026_Lösung.pdf",
+    "textpages": 38
+   },
+   {
+    "id": "infi-19",
+    "title": "InFi Uebung 02 2026 Präsentation",
+    "kind": "Übung & Tutorium",
+    "pages": 41,
+    "path": "InFi/Übungen/Übung 2/InFi_Uebung_02_2026_Präsentation.pdf",
+    "textpages": 41
+   },
+   {
+    "id": "infi-20",
+    "title": "InFi Uebung 03 2026",
+    "kind": "Übung & Tutorium",
+    "pages": 2,
+    "path": "InFi/Übungen/Übung 3/InFi_Uebung_03_2026.pdf",
+    "textpages": 2
+   },
+   {
+    "id": "infi-21",
+    "title": "InFi Uebung 03 2026 Lösung",
+    "kind": "Übung & Tutorium",
+    "pages": 32,
+    "path": "InFi/Übungen/Übung 3/InFi_Uebung_03_2026_Lösung.pdf",
+    "textpages": 32
+   },
+   {
+    "id": "infi-22",
+    "title": "InFi Uebung 03 2026 Präsentation",
+    "kind": "Übung & Tutorium",
+    "pages": 31,
+    "path": "InFi/Übungen/Übung 3/InFi_Uebung_03_2026_Präsentation.pdf",
+    "textpages": 31
+   },
+   {
+    "id": "infi-23",
+    "title": "InFi Uebung 04 2026",
+    "kind": "Übung & Tutorium",
+    "pages": 2,
+    "path": "InFi/Übungen/Übung 4/InFi_Uebung_04_2026.pdf",
+    "textpages": 2
+   },
+   {
+    "id": "infi-24",
+    "title": "InFi Uebung 04 2026 Präsentation",
+    "kind": "Übung & Tutorium",
+    "pages": 24,
+    "path": "InFi/Übungen/Übung 4/InFi_Uebung_04_2026_Präsentation.pdf",
+    "textpages": 24
+   },
+   {
+    "id": "infi-25",
+    "title": "InFi Uebung 04 Lösungen",
+    "kind": "Übung & Tutorium",
+    "pages": 24,
+    "path": "InFi/Übungen/Übung 4/InFi_Uebung_04_Lösungen.pdf",
+    "textpages": 24
+   },
+   {
+    "id": "infi-26",
+    "title": "InFi Uebung 05 2026",
+    "kind": "Übung & Tutorium",
+    "pages": 2,
+    "path": "InFi/Übungen/Übung 5/InFi_Uebung_05_2026.pdf",
+    "textpages": 2
+   },
+   {
+    "id": "infi-27",
+    "title": "InFi Uebung 05 2026 Lösungen",
+    "kind": "Übung & Tutorium",
+    "pages": 23,
+    "path": "InFi/Übungen/Übung 5/InFi_Uebung_05_2026_Lösungen.pdf",
+    "textpages": 23
+   },
+   {
+    "id": "infi-28",
+    "title": "InFi Uebung 05 2026 Präsentation",
+    "kind": "Übung & Tutorium",
+    "pages": 22,
+    "path": "InFi/Übungen/Übung 5/InFi_Uebung_05_2026_Präsentation.pdf",
+    "textpages": 22
+   },
+   {
+    "id": "infi-29",
+    "title": "InFi Uebung 06 2026",
+    "kind": "Übung & Tutorium",
+    "pages": 5,
+    "path": "InFi/Übungen/Übung 6/InFi_Uebung_06_2026.pdf",
+    "textpages": 5
+   },
+   {
+    "id": "infi-30",
+    "title": "InFi Uebung 06 2026 Lösungen",
+    "kind": "Übung & Tutorium",
+    "pages": 46,
+    "path": "InFi/Übungen/Übung 6/InFi_Uebung_06_2026_Lösungen.pdf",
+    "textpages": 46
+   },
+   {
+    "id": "infi-31",
+    "title": "InFi Uebung 06 2026 Präsentation",
+    "kind": "Übung & Tutorium",
+    "pages": 45,
+    "path": "InFi/Übungen/Übung 6/InFi_Uebung_06_2026_Präsentation.pdf",
+    "textpages": 45
+   },
+   {
+    "id": "infi-32",
+    "title": "InFi Uebung 07 2026",
+    "kind": "Übung & Tutorium",
+    "pages": 2,
+    "path": "InFi/Übungen/Übung 7/InFi_Uebung_07_2026.pdf",
+    "textpages": 2
+   },
+   {
+    "id": "infi-33",
+    "title": "InFi Uebung 07 2026 Lösung",
+    "kind": "Übung & Tutorium",
+    "pages": 21,
+    "path": "InFi/Übungen/Übung 7/InFi_Uebung_07_2026_Lösung.pdf",
+    "textpages": 21
+   },
+   {
+    "id": "infi-34",
+    "title": "InFi Uebung 07 2026 Präsentation",
+    "kind": "Übung & Tutorium",
+    "pages": 21,
+    "path": "InFi/Übungen/Übung 7/InFi_Uebung_07_2026_Präsentation.pdf",
+    "textpages": 21
+   },
+   {
+    "id": "infi-35",
+    "title": "InFi Uebung 08 2026",
+    "kind": "Übung & Tutorium",
+    "pages": 3,
+    "path": "InFi/Übungen/Übung 8/InFi_Uebung_08_2026.pdf",
+    "textpages": 3
+   },
+   {
+    "id": "infi-36",
+    "title": "InFi Uebung 08 2026 Lösung",
+    "kind": "Übung & Tutorium",
+    "pages": 27,
+    "path": "InFi/Übungen/Übung 8/InFi_Uebung_08_2026_Lösung.pdf",
+    "textpages": 27
+   },
+   {
+    "id": "infi-37",
+    "title": "InFi Uebung 08 2026 Präsentation",
+    "kind": "Übung & Tutorium",
+    "pages": 23,
+    "path": "InFi/Übungen/Übung 8/InFi_Uebung_08_2026_Präsentation.pdf",
+    "textpages": 23
+   }
+  ],
+  "jahresabschluss": [
+   {
+    "id": "jahresabschluss-01",
+    "title": "JA Übung 1",
+    "kind": "Übung & Tutorium",
+    "pages": 21,
+    "path": "Jahresabschluss/JA_Übung 1.pdf",
+    "textpages": 21
+   },
+   {
+    "id": "jahresabschluss-02",
+    "title": "JA Übung 2",
+    "kind": "Übung & Tutorium",
+    "pages": 18,
+    "path": "Jahresabschluss/JA_Übung 2.pdf",
+    "textpages": 18
+   },
+   {
+    "id": "jahresabschluss-03",
+    "title": "JA Übung 3",
+    "kind": "Übung & Tutorium",
+    "pages": 22,
+    "path": "Jahresabschluss/JA_Übung 3.pdf",
+    "textpages": 22
+   },
+   {
+    "id": "jahresabschluss-04",
+    "title": "JA Übung 4",
+    "kind": "Übung & Tutorium",
+    "pages": 21,
+    "path": "Jahresabschluss/JA_Übung 4.pdf",
+    "textpages": 21
+   },
+   {
+    "id": "jahresabschluss-05",
+    "title": "JA Übung 5",
+    "kind": "Übung & Tutorium",
+    "pages": 19,
+    "path": "Jahresabschluss/JA_Übung 5.pdf",
+    "textpages": 19
+   },
+   {
+    "id": "jahresabschluss-06",
+    "title": "JA Übung 6",
+    "kind": "Übung & Tutorium",
+    "pages": 16,
+    "path": "Jahresabschluss/JA_Übung 6.pdf",
+    "textpages": 16
+   },
+   {
+    "id": "jahresabschluss-07",
+    "title": "Vorlesungsankündigung Jahresabschluss",
+    "kind": "Vorlesung",
+    "pages": 2,
+    "path": "Jahresabschluss/Vorlesungsankündigung_Jahresabschluss.pdf",
+    "textpages": 2
+   },
+   {
+    "id": "jahresabschluss-08",
+    "title": "klausurtraining jahresabschluss sose2026",
+    "kind": "Klausur & Training",
+    "pages": 4,
+    "path": "Jahresabschluss/klausurtraining_jahresabschluss_sose2026.pdf",
+    "textpages": 4
+   },
+   {
+    "id": "jahresabschluss-09",
+    "title": "vl jahresabschluss sose2026 foliensatz",
+    "kind": "Vorlesung",
+    "pages": 139,
+    "path": "Jahresabschluss/vl_jahresabschluss_sose2026_foliensatz.pdf",
+    "textpages": 139
+   }
+  ],
+  "logistik": [
+   {
+    "id": "logistik-01",
+    "title": "Aufgaben",
+    "kind": "Übung & Tutorium",
+    "pages": 10,
+    "path": "Logistik/Tutorien/Aufgaben.pdf",
+    "textpages": 10
+   },
+   {
+    "id": "logistik-02",
+    "title": "EidL Tutorien Aufgabeneinteilung",
+    "kind": "Übung & Tutorium",
+    "pages": 1,
+    "path": "Logistik/Tutorien/EidL Tutorien Aufgabeneinteilung.pdf",
+    "textpages": 1
+   },
+   {
+    "id": "logistik-03",
+    "title": "EidL Vorlagen Tabellen",
+    "kind": "Übung & Tutorium",
+    "pages": 11,
+    "path": "Logistik/Tutorien/EidL_Vorlagen_Tabellen.pdf",
+    "textpages": 7
+   },
+   {
+    "id": "logistik-04",
+    "title": "Kurzlösungen Aufgaben",
+    "kind": "Übung & Tutorium",
+    "pages": 10,
+    "path": "Logistik/Tutorien/Kurzlösungen_Aufgaben.pdf",
+    "textpages": 10
+   },
+   {
+    "id": "logistik-05",
+    "title": "Factsheet 3.2 kompakt",
+    "kind": "Vorlesung",
+    "pages": 2,
+    "path": "Logistik/Vorlesung/3. Vorlesung/Factsheet_3.2_kompakt.pdf",
+    "textpages": 2
+   },
+   {
+    "id": "logistik-06",
+    "title": "Topologische Sortierung",
+    "kind": "Vorlesung",
+    "pages": 2,
+    "path": "Logistik/Vorlesung/3. Vorlesung/Topologische Sortierung.pdf",
+    "textpages": 2
+   },
+   {
+    "id": "logistik-07",
+    "title": "Präsentation EidL 2026 Teil 1",
+    "kind": "Vorlesung",
+    "pages": 109,
+    "path": "Logistik/Vorlesung/Präsentation_EidL_2026_Teil 1.pdf",
+    "textpages": 109
+   },
+   {
+    "id": "logistik-08",
+    "title": "Präsentation EidL 2026 Teil2",
+    "kind": "Vorlesung",
+    "pages": 65,
+    "path": "Logistik/Vorlesung/Präsentation_EidL_2026_Teil2.pdf",
+    "textpages": 65
+   },
+   {
+    "id": "logistik-09",
+    "title": "Präsentation EidL 2026 Teil3",
+    "kind": "Vorlesung",
+    "pages": 29,
+    "path": "Logistik/Vorlesung/Präsentation_EidL_2026_Teil3.pdf",
+    "textpages": 29
+   }
+  ],
+  "makro": [
+   {
+    "id": "makro-01",
+    "title": "Makro Klausurvorbereitung",
+    "kind": "Klausur & Training",
+    "pages": 1,
+    "path": "Makroökonomie/Übungsunterlagen/Makro_Klausurvorbereitung.pdf",
+    "textpages": 1
+   },
+   {
+    "id": "makro-02",
+    "title": "Makro Übung 1",
+    "kind": "Übung & Tutorium",
+    "pages": 3,
+    "path": "Makroökonomie/Übungsunterlagen/Makro_Übung_1.pdf",
+    "textpages": 3
+   },
+   {
+    "id": "makro-03",
+    "title": "Makro Übung 2",
+    "kind": "Übung & Tutorium",
+    "pages": 2,
+    "path": "Makroökonomie/Übungsunterlagen/Makro_Übung_2.pdf",
+    "textpages": 2
+   },
+   {
+    "id": "makro-04",
+    "title": "Makro Übung 3",
+    "kind": "Übung & Tutorium",
+    "pages": 1,
+    "path": "Makroökonomie/Übungsunterlagen/Makro_Übung_3.pdf",
+    "textpages": 1
+   },
+   {
+    "id": "makro-05",
+    "title": "Makro Übung 4",
+    "kind": "Übung & Tutorium",
+    "pages": 2,
+    "path": "Makroökonomie/Übungsunterlagen/Makro_Übung_4.pdf",
+    "textpages": 2
+   },
+   {
+    "id": "makro-06",
+    "title": "Makro Übung 5",
+    "kind": "Übung & Tutorium",
+    "pages": 3,
+    "path": "Makroökonomie/Übungsunterlagen/Makro_Übung_5.pdf",
+    "textpages": 3
+   },
+   {
+    "id": "makro-07",
+    "title": "Makro Übung 6",
+    "kind": "Übung & Tutorium",
+    "pages": 1,
+    "path": "Makroökonomie/Übungsunterlagen/Makro_Übung_6.pdf",
+    "textpages": 1
+   },
+   {
+    "id": "makro-08",
+    "title": "Makro Übung 6 Aufgabe cd",
+    "kind": "Übung & Tutorium",
+    "pages": 2,
+    "path": "Makroökonomie/Übungsunterlagen/Makro_Übung_6_Aufgabe_cd.pdf",
+    "textpages": 2
+   },
+   {
+    "id": "makro-09",
+    "title": "Makro Übung 7",
+    "kind": "Übung & Tutorium",
+    "pages": 1,
+    "path": "Makroökonomie/Übungsunterlagen/Makro_Übung_7.pdf",
+    "textpages": 1
+   },
+   {
+    "id": "makro-10",
+    "title": "Makro Kapitel1",
+    "kind": "Vorlesung",
+    "pages": 62,
+    "path": "Makroökonomie/Vorlesungsunterlagen/Makro Kapitel1.pdf",
+    "textpages": 62
+   },
+   {
+    "id": "makro-11",
+    "title": "Makro Kapitel2.1 Gütermarkt",
+    "kind": "Vorlesung",
+    "pages": 43,
+    "path": "Makroökonomie/Vorlesungsunterlagen/Makro Kapitel2.1_Gütermarkt.pdf",
+    "textpages": 43
+   },
+   {
+    "id": "makro-12",
+    "title": "Makro Kapitel2.2 Geldmarkt",
+    "kind": "Vorlesung",
+    "pages": 50,
+    "path": "Makroökonomie/Vorlesungsunterlagen/Makro Kapitel2.2_Geldmarkt.pdf",
+    "textpages": 50
+   },
+   {
+    "id": "makro-13",
+    "title": "Makro Kapitel2.3 IS Kurve",
+    "kind": "Vorlesung",
+    "pages": 26,
+    "path": "Makroökonomie/Vorlesungsunterlagen/Makro Kapitel2.3_IS_Kurve.pdf",
+    "textpages": 26
+   },
+   {
+    "id": "makro-14",
+    "title": "Makro Kapitel2.4 LM Kurve",
+    "kind": "Vorlesung",
+    "pages": 13,
+    "path": "Makroökonomie/Vorlesungsunterlagen/Makro Kapitel2.4_LM_Kurve.pdf",
+    "textpages": 13
+   },
+   {
+    "id": "makro-15",
+    "title": "Makro Kapitel2.5 ISLM Gleichgewicht",
+    "kind": "Vorlesung",
+    "pages": 22,
+    "path": "Makroökonomie/Vorlesungsunterlagen/Makro Kapitel2.5_ISLM_Gleichgewicht.pdf",
+    "textpages": 22
+   },
+   {
+    "id": "makro-16",
+    "title": "Makro Kapitel3 ISLM Modell offene Volkswirtschaft",
+    "kind": "Vorlesung",
+    "pages": 109,
+    "path": "Makroökonomie/Vorlesungsunterlagen/Makro Kapitel3_ISLM_Modell_offene_Volkswirtschaft.pdf",
+    "textpages": 109
+   },
+   {
+    "id": "makro-17",
+    "title": "Makro Kapitel4 Wachstumstheorie",
+    "kind": "Vorlesung",
+    "pages": 69,
+    "path": "Makroökonomie/Vorlesungsunterlagen/Makro Kapitel4_Wachstumstheorie.pdf",
+    "textpages": 69
+   },
+   {
+    "id": "makro-18",
+    "title": "Makro Kapitel5 AS-AD-Modell",
+    "kind": "Vorlesung",
+    "pages": 57,
+    "path": "Makroökonomie/Vorlesungsunterlagen/Makro Kapitel5_AS-AD-Modell.pdf",
+    "textpages": 57
+   },
+   {
+    "id": "makro-19",
+    "title": "Makro Konsultation",
+    "kind": "Vorlesung",
+    "pages": 11,
+    "path": "Makroökonomie/Vorlesungsunterlagen/Makro Konsultation.pdf",
+    "textpages": 11
+   },
+   {
+    "id": "makro-20",
+    "title": "Makro Organisatorisches WS 25-26",
+    "kind": "Vorlesung",
+    "pages": 5,
+    "path": "Makroökonomie/Vorlesungsunterlagen/Makro Organisatorisches WS 25-26.pdf",
+    "textpages": 5
+   }
+  ],
+  "privatrecht": [
+   {
+    "id": "privatrecht-01",
+    "title": "VL 9",
+    "kind": "Vorlesung",
+    "pages": 27,
+    "path": "Privatrecht/VL 9.pdf",
+    "textpages": 26
+   },
+   {
+    "id": "privatrecht-02",
+    "title": "Nachbereitung und Vertiefung Vorlesung 1 - Lösung",
+    "kind": "Übung & Tutorium",
+    "pages": 2,
+    "path": "Privatrecht/Vorlesung 01/Nachbereitung und Vertiefung Vorlesung 1 - Lösung.pdf",
+    "textpages": 2
+   },
+   {
+    "id": "privatrecht-03",
+    "title": "Nachbereitung und Vertiefung Vorlesung 1",
+    "kind": "Vorlesung",
+    "pages": 2,
+    "path": "Privatrecht/Vorlesung 01/Nachbereitung und Vertiefung Vorlesung 1.pdf",
+    "textpages": 2
+   },
+   {
+    "id": "privatrecht-04",
+    "title": "Vorlesung 1",
+    "kind": "Vorlesung",
+    "pages": 39,
+    "path": "Privatrecht/Vorlesung 01/Vorlesung 1.pdf",
+    "textpages": 39
+   },
+   {
+    "id": "privatrecht-05",
+    "title": "Nachbereitung und Vertiefung Vorlesung 2 - Lösungsgesichtspunkte",
+    "kind": "Übung & Tutorium",
+    "pages": 2,
+    "path": "Privatrecht/Vorlesung 02/Nachbereitung und Vertiefung Vorlesung 2 - Lösungsgesichtspunkte.pdf",
+    "textpages": 2
+   },
+   {
+    "id": "privatrecht-06",
+    "title": "Nachbereitung und Vertiefung Vorlesung 2",
+    "kind": "Vorlesung",
+    "pages": 1,
+    "path": "Privatrecht/Vorlesung 02/Nachbereitung und Vertiefung Vorlesung 2.pdf",
+    "textpages": 1
+   },
+   {
+    "id": "privatrecht-07",
+    "title": "Vorbereitung VL 2",
+    "kind": "Vorlesung",
+    "pages": 1,
+    "path": "Privatrecht/Vorlesung 02/Vorbereitung VL 2.pdf",
+    "textpages": 1
+   },
+   {
+    "id": "privatrecht-08",
+    "title": "Vorlesung 2",
+    "kind": "Vorlesung",
+    "pages": 25,
+    "path": "Privatrecht/Vorlesung 02/Vorlesung 2.pdf",
+    "textpages": 25
+   },
+   {
+    "id": "privatrecht-09",
+    "title": "Nachbereitung und Vertiefung Vorlesung 3 - Lösungsgesichtspunkte",
+    "kind": "Übung & Tutorium",
+    "pages": 5,
+    "path": "Privatrecht/Vorlesung 03/Nachbereitung und Vertiefung Vorlesung 3 - Lösungsgesichtspunkte.pdf",
+    "textpages": 5
+   },
+   {
+    "id": "privatrecht-10",
+    "title": "Nachbereitung und Vertiefung Vorlesung 3",
+    "kind": "Vorlesung",
+    "pages": 1,
+    "path": "Privatrecht/Vorlesung 03/Nachbereitung und Vertiefung Vorlesung 3.pdf",
+    "textpages": 1
+   },
+   {
+    "id": "privatrecht-11",
+    "title": "VL 3",
+    "kind": "Vorlesung",
+    "pages": 37,
+    "path": "Privatrecht/Vorlesung 03/VL 3.pdf",
+    "textpages": 37
+   },
+   {
+    "id": "privatrecht-12",
+    "title": "Vobereitung Vorlesung 3",
+    "kind": "Vorlesung",
+    "pages": 1,
+    "path": "Privatrecht/Vorlesung 03/Vobereitung Vorlesung 3.pdf",
+    "textpages": 1
+   },
+   {
+    "id": "privatrecht-13",
+    "title": "Nachbereitung und Vertiefung Vorlesung 4",
+    "kind": "Vorlesung",
+    "pages": 1,
+    "path": "Privatrecht/Vorlesung 04/Nachbereitung und Vertiefung Vorlesung 4.pdf",
+    "textpages": 1
+   },
+   {
+    "id": "privatrecht-14",
+    "title": "VL 4",
+    "kind": "Vorlesung",
+    "pages": 32,
+    "path": "Privatrecht/Vorlesung 04/VL 4.pdf",
+    "textpages": 32
+   },
+   {
+    "id": "privatrecht-15",
+    "title": "Vobereitung Vorlesung 4",
+    "kind": "Vorlesung",
+    "pages": 1,
+    "path": "Privatrecht/Vorlesung 04/Vobereitung Vorlesung 4.pdf",
+    "textpages": 1
+   },
+   {
+    "id": "privatrecht-16",
+    "title": "Lösungsgesichtspunkte zur Nachbereitung Vorlesung 5",
+    "kind": "Übung & Tutorium",
+    "pages": 2,
+    "path": "Privatrecht/Vorlesung 05/Lösungsgesichtspunkte zur Nachbereitung Vorlesung 5.pdf",
+    "textpages": 2
+   },
+   {
+    "id": "privatrecht-17",
+    "title": "Nachbereitung Vorlesung 5",
+    "kind": "Vorlesung",
+    "pages": 1,
+    "path": "Privatrecht/Vorlesung 05/Nachbereitung Vorlesung 5.pdf",
+    "textpages": 1
+   },
+   {
+    "id": "privatrecht-18",
+    "title": "VL 5",
+    "kind": "Vorlesung",
+    "pages": 28,
+    "path": "Privatrecht/Vorlesung 05/VL 5.pdf",
+    "textpages": 28
+   },
+   {
+    "id": "privatrecht-19",
+    "title": "Vobereitung Vorlesung 5",
+    "kind": "Vorlesung",
+    "pages": 1,
+    "path": "Privatrecht/Vorlesung 05/Vobereitung Vorlesung 5.pdf",
+    "textpages": 1
+   },
+   {
+    "id": "privatrecht-20",
+    "title": "Nachbereitung Vorlesung 6",
+    "kind": "Vorlesung",
+    "pages": 1,
+    "path": "Privatrecht/Vorlesung 06/Nachbereitung Vorlesung 6.pdf",
+    "textpages": 1
+   },
+   {
+    "id": "privatrecht-21",
+    "title": "VL 6",
+    "kind": "Vorlesung",
+    "pages": 32,
+    "path": "Privatrecht/Vorlesung 06/VL 6.pdf",
+    "textpages": 32
+   },
+   {
+    "id": "privatrecht-22",
+    "title": "Vobereitung Vorlesung 6",
+    "kind": "Vorlesung",
+    "pages": 1,
+    "path": "Privatrecht/Vorlesung 06/Vobereitung Vorlesung 6.pdf",
+    "textpages": 1
+   },
+   {
+    "id": "privatrecht-23",
+    "title": "VL 7",
+    "kind": "Vorlesung",
+    "pages": 29,
+    "path": "Privatrecht/Vorlesung 07/VL 7.pdf",
+    "textpages": 29
+   },
+   {
+    "id": "privatrecht-24",
+    "title": "Vobereitung Vorlesung 7",
+    "kind": "Vorlesung",
+    "pages": 1,
+    "path": "Privatrecht/Vorlesung 07/Vobereitung Vorlesung 7.pdf",
+    "textpages": 1
+   },
+   {
+    "id": "privatrecht-25",
+    "title": "Übungsfall 5",
+    "kind": "Übung & Tutorium",
+    "pages": 5,
+    "path": "Privatrecht/Vorlesung 07/Übungsfall 5.pdf",
+    "textpages": 5
+   },
+   {
+    "id": "privatrecht-26",
+    "title": "VL 8",
+    "kind": "Vorlesung",
+    "pages": 37,
+    "path": "Privatrecht/Vorlesung 08/VL 8.pdf",
+    "textpages": 37
+   },
+   {
+    "id": "privatrecht-27",
+    "title": "Vobereitung Vorlesung 8",
+    "kind": "Vorlesung",
+    "pages": 2,
+    "path": "Privatrecht/Vorlesung 08/Vobereitung Vorlesung 8.pdf",
+    "textpages": 2
+   },
+   {
+    "id": "privatrecht-28",
+    "title": "VL 10",
+    "kind": "Vorlesung",
+    "pages": 29,
+    "path": "Privatrecht/Vorlesung 10/VL 10.pdf",
+    "textpages": 28
+   },
+   {
+    "id": "privatrecht-29",
+    "title": "Vorbereitung VL 11",
+    "kind": "Vorlesung",
+    "pages": 1,
+    "path": "Privatrecht/Vorlesung 11/Vorbereitung VL 11.pdf",
+    "textpages": 1
+   },
+   {
+    "id": "privatrecht-30",
+    "title": "Vorlesung 10",
+    "kind": "Vorlesung",
+    "pages": 29,
+    "path": "Privatrecht/Vorlesungen_alle/Vorlesung 10.pdf",
+    "textpages": 28
+   },
+   {
+    "id": "privatrecht-31",
+    "title": "Vorlesung 11",
+    "kind": "Vorlesung",
+    "pages": 31,
+    "path": "Privatrecht/Vorlesungen_alle/Vorlesung 11.pdf",
+    "textpages": 30
+   },
+   {
+    "id": "privatrecht-32",
+    "title": "VL 3",
+    "kind": "Vorlesung",
+    "pages": 37,
+    "path": "Privatrecht/notes/VL 3.pdf",
+    "textpages": 37
+   },
+   {
+    "id": "privatrecht-33",
+    "title": "Vorlesung 1",
+    "kind": "Vorlesung",
+    "pages": 37,
+    "path": "Privatrecht/notes/Vorlesung 1.pdf",
+    "textpages": 37
+   },
+   {
+    "id": "privatrecht-34",
+    "title": "Vorlesung 2",
+    "kind": "Vorlesung",
+    "pages": 25,
+    "path": "Privatrecht/notes/Vorlesung 2.pdf",
+    "textpages": 25
+   }
+  ],
+  "produktion": [
+   {
+    "id": "produktion-01",
+    "title": "Hausaufgabensammlung Produktion WS26 (1)",
+    "kind": "Vorlesung",
+    "pages": 20,
+    "path": "Produktion/Hausaufgabensammlung_Produktion_WS26 (1).pdf",
+    "textpages": 20
+   },
+   {
+    "id": "produktion-02",
+    "title": "Arbeitsblaetter Produktion WS26",
+    "kind": "Vorlesung",
+    "pages": 30,
+    "path": "Produktion/Ü/Arbeitsblaetter_Produktion_WS26.pdf",
+    "textpages": 30
+   },
+   {
+    "id": "produktion-03",
+    "title": "Aufgabensammlung Produktion WS26",
+    "kind": "Vorlesung",
+    "pages": 32,
+    "path": "Produktion/Ü/Aufgabensammlung_Produktion_WS26.pdf",
+    "textpages": 32
+   },
+   {
+    "id": "produktion-04",
+    "title": "EP V WS26 GLD",
+    "kind": "Vorlesung",
+    "pages": 2,
+    "path": "Produktion/V/EP_V_WS26_GLD.pdf",
+    "textpages": 2
+   },
+   {
+    "id": "produktion-05",
+    "title": "EP WS26 27 V1",
+    "kind": "Vorlesung",
+    "pages": 40,
+    "path": "Produktion/V/EP_WS26_27_V1.pdf",
+    "textpages": 40
+   },
+   {
+    "id": "produktion-06",
+    "title": "EP WS26 27 V2",
+    "kind": "Vorlesung",
+    "pages": 32,
+    "path": "Produktion/V/EP_WS26_27_V2.pdf",
+    "textpages": 32
+   },
+   {
+    "id": "produktion-07",
+    "title": "EP WS26 27 V3",
+    "kind": "Vorlesung",
+    "pages": 35,
+    "path": "Produktion/V/EP_WS26_27_V3.pdf",
+    "textpages": 35
+   },
+   {
+    "id": "produktion-08",
+    "title": "EP WS26 27 V4",
+    "kind": "Vorlesung",
+    "pages": 42,
+    "path": "Produktion/V/EP_WS26_27_V4.pdf",
+    "textpages": 42
+   },
+   {
+    "id": "produktion-09",
+    "title": "EP WS26 27 V5",
+    "kind": "Vorlesung",
+    "pages": 16,
+    "path": "Produktion/V/EP_WS26_27_V5.pdf",
+    "textpages": 16
+   },
+   {
+    "id": "produktion-10",
+    "title": "EP WS26 27 V6",
+    "kind": "Vorlesung",
+    "pages": 24,
+    "path": "Produktion/V/EP_WS26_27_V6.pdf",
+    "textpages": 24
+   },
+   {
+    "id": "produktion-11",
+    "title": "EP WS26 27 V7",
+    "kind": "Vorlesung",
+    "pages": 16,
+    "path": "Produktion/V/EP_WS26_27_V7.pdf",
+    "textpages": 16
+   },
+   {
+    "id": "produktion-12",
+    "title": "EP WS26 27 V8",
+    "kind": "Vorlesung",
+    "pages": 21,
+    "path": "Produktion/V/EP_WS26_27_V8.pdf",
+    "textpages": 21
+   }
+  ],
+  "statistik2": [
+   {
+    "id": "statistik2-01",
+    "title": "Stat2 0 Intro",
+    "kind": "Vorlesung",
+    "pages": 6,
+    "path": "Statistik/II/V/Stat2_0_Intro.pdf",
+    "textpages": 6
+   },
+   {
+    "id": "statistik2-02",
+    "title": "Stat2 1 Tschebyscheff GWS",
+    "kind": "Vorlesung",
+    "pages": 21,
+    "path": "Statistik/II/V/Stat2_1_Tschebyscheff_GWS.pdf",
+    "textpages": 21
+   },
+   {
+    "id": "statistik2-03",
+    "title": "Stat2 2 Parameterschaetzung",
+    "kind": "Vorlesung",
+    "pages": 35,
+    "path": "Statistik/II/V/Stat2_2_Parameterschaetzung.pdf",
+    "textpages": 35
+   },
+   {
+    "id": "statistik2-04",
+    "title": "Stat2 3 Konfidenzintervalle",
+    "kind": "Vorlesung",
+    "pages": 22,
+    "path": "Statistik/II/V/Stat2_3_Konfidenzintervalle.pdf",
+    "textpages": 22
+   },
+   {
+    "id": "statistik2-05",
+    "title": "Stat2 4 Signifikanztest",
+    "kind": "Vorlesung",
+    "pages": 30,
+    "path": "Statistik/II/V/Stat2_4_Signifikanztest.pdf",
+    "textpages": 30
+   },
+   {
+    "id": "statistik2-06",
+    "title": "Stat2 5 Zweistichprobentests",
+    "kind": "Vorlesung",
+    "pages": 20,
+    "path": "Statistik/II/V/Stat2_5_Zweistichprobentests.pdf",
+    "textpages": 20
+   },
+   {
+    "id": "statistik2-07",
+    "title": "Stat2 6 TestZusammenhang",
+    "kind": "Vorlesung",
+    "pages": 15,
+    "path": "Statistik/II/V/Stat2_6_TestZusammenhang.pdf",
+    "textpages": 15
+   },
+   {
+    "id": "statistik2-08",
+    "title": "Stat2 7 Anpassungstests",
+    "kind": "Vorlesung",
+    "pages": 29,
+    "path": "Statistik/II/V/Stat2_7_Anpassungstests.pdf",
+    "textpages": 29
+   },
+   {
+    "id": "statistik2-09",
+    "title": "Stat2 8 LinReg",
+    "kind": "Vorlesung",
+    "pages": 35,
+    "path": "Statistik/II/V/Stat2_8_LinReg.pdf",
+    "textpages": 35
+   },
+   {
+    "id": "statistik2-10",
+    "title": "Stat2 9 w",
+    "kind": "Vorlesung",
+    "pages": 49,
+    "path": "Statistik/II/V/Stat2_9_w.pdf",
+    "textpages": 49
+   },
+   {
+    "id": "statistik2-11",
+    "title": "Stat II Kap1",
+    "kind": "Vorlesung",
+    "pages": 34,
+    "path": "Statistik/II/V/Stat_II_Kap1.pdf",
+    "textpages": 34
+   },
+   {
+    "id": "statistik2-12",
+    "title": "blatt 01",
+    "kind": "Übung & Tutorium",
+    "pages": 2,
+    "path": "Statistik/II/Ü/blatt_01.pdf",
+    "textpages": 2
+   },
+   {
+    "id": "statistik2-13",
+    "title": "blatt 02",
+    "kind": "Übung & Tutorium",
+    "pages": 2,
+    "path": "Statistik/II/Ü/blatt_02.pdf",
+    "textpages": 2
+   },
+   {
+    "id": "statistik2-14",
+    "title": "blatt 03",
+    "kind": "Übung & Tutorium",
+    "pages": 2,
+    "path": "Statistik/II/Ü/blatt_03.pdf",
+    "textpages": 2
+   },
+   {
+    "id": "statistik2-15",
+    "title": "blatt 04",
+    "kind": "Übung & Tutorium",
+    "pages": 2,
+    "path": "Statistik/II/Ü/blatt_04.pdf",
+    "textpages": 2
+   },
+   {
+    "id": "statistik2-16",
+    "title": "blatt 05",
+    "kind": "Übung & Tutorium",
+    "pages": 2,
+    "path": "Statistik/II/Ü/blatt_05.pdf",
+    "textpages": 2
+   },
+   {
+    "id": "statistik2-17",
+    "title": "blatt 06",
+    "kind": "Übung & Tutorium",
+    "pages": 2,
+    "path": "Statistik/II/Ü/blatt_06.pdf",
+    "textpages": 2
+   },
+   {
+    "id": "statistik2-18",
+    "title": "blatt 07",
+    "kind": "Übung & Tutorium",
+    "pages": 2,
+    "path": "Statistik/II/Ü/blatt_07.pdf",
+    "textpages": 2
+   },
+   {
+    "id": "statistik2-19",
+    "title": "blatt 08",
+    "kind": "Übung & Tutorium",
+    "pages": 3,
+    "path": "Statistik/II/Ü/blatt_08.pdf",
+    "textpages": 3
+   },
+   {
+    "id": "statistik2-20",
+    "title": "blatt 09",
+    "kind": "Übung & Tutorium",
+    "pages": 3,
+    "path": "Statistik/II/Ü/blatt_09.pdf",
+    "textpages": 3
+   },
+   {
+    "id": "statistik2-21",
+    "title": "blatt 10",
+    "kind": "Übung & Tutorium",
+    "pages": 2,
+    "path": "Statistik/II/Ü/blatt_10.pdf",
+    "textpages": 2
+   },
+   {
+    "id": "statistik2-22",
+    "title": "blatt 11",
+    "kind": "Übung & Tutorium",
+    "pages": 2,
+    "path": "Statistik/II/Ü/blatt_11.pdf",
+    "textpages": 2
+   },
+   {
+    "id": "statistik2-23",
+    "title": "blatt 12",
+    "kind": "Übung & Tutorium",
+    "pages": 3,
+    "path": "Statistik/II/Ü/blatt_12.pdf",
+    "textpages": 3
+   },
+   {
+    "id": "statistik2-24",
+    "title": "blatt 13",
+    "kind": "Übung & Tutorium",
+    "pages": 3,
+    "path": "Statistik/II/Ü/blatt_13.pdf",
+    "textpages": 3
+   },
+   {
+    "id": "statistik2-25",
+    "title": "blatt w",
+    "kind": "Übung & Tutorium",
+    "pages": 3,
+    "path": "Statistik/II/Ü/blatt_w.pdf",
+    "textpages": 3
+   }
+  ]
+ }
+}

@@ -1,0 +1,596 @@
+{
+ "id": "produktion",
+ "name": "Einführung in die Produktion (Produktionswirtschaft)",
+ "short_name": "Produktion",
+ "exam_date": "2027-02-11",
+ "exam": {
+  "time": "",
+  "duration_min": null,
+  "points": null,
+  "format": "Klausuraufgaben mit mehreren Teilaufgaben (a)–g): Rechnen, Formeln herleiten, erklären und skizzieren. In der Aufgabensammlung sind Klausurbezüge zu WS 15/16 (Aufg. 1–4), SoSe 13 (Aufg. 2), SoSe 16 (Aufg. 4), SoSe 17 (Aufg. 1–2) und SoSe 24 (Aufg. 2) ausgewiesen; jede dieser Aufgaben entspricht einem Kapitel der Vorlesung.",
+  "aids": "",
+  "notes": "Dauer, Punktzahl, Uhrzeit und Hilfsmittel sind in den vorliegenden Unterlagen nicht belegt. Die Aufgabensammlung nennt als Hilfsmittel für einzelne Aufgaben den Excel-Solver bzw. einen Simplex-Rechner im Web (keine Aussage zur Klausur selbst). Stoff laut Gliederung: Kapitel 1–9; Übungsblätter decken Kapitel 2–9 ab."
+ },
+ "workload_h": 15.2,
+ "priority": 2,
+ "overview": "Die Vorlesung führt von der Produktionstheorie (ertragsgesetzliche und Gutenberg-Produktions- und Kostenfunktionen, technische Effizienz substitutionaler und limitationaler Prozesse) über die operative Produktionsprogrammplanung und die programmorientierte Bedarfsermittlung bis zur Bestellmengen-, Fertigungslosgrößen- und Ablaufplanung. Klausurtaktisch zählt fast überall dasselbe Muster: Formel herleiten, Ableitung null setzen, Randbedingungen prüfen, dann konkret rechnen. Die Klausur ist stark rechenlastig und anwendungsbezogen; Aufgaben mit mehreren Teilaufgaben bauen aufeinander auf, einzelne Teile sind aber explizit unabhängig lösbar. Sichere Punkte liegen in den standardisierten Verfahren (Bestellmenge, Losgröße, Silver-Meal, Part-Period, Gozinto, Johnson), während die Modellbildung (Lagrange, LP, Niedrigstkostenfunktion mit zwei Aggregaten) den größten Zeitaufwand kostet.",
+ "top_risks": [
+  "4-Phasenschema: Schwellenwerte werden verwechselt – Ende I ist das Extremum von x' bzw. K', Ende II das von e bzw. kv (e = x', K' = kv), Ende III das von x (x' = 0) bzw. k (K' = k).",
+  "Vorzeichen und Grenzen: dopt außerhalb [dmin, dmax] ist eine Randlösung; im intensitätsmäßigen Bereich muss d = x/tmax eingesetzt werden, nicht k_v(dopt).",
+  "Mehrere Engpässe: relatives Deckungsbeitragsranking gilt nur bei einem Engpass; bei mehreren Engpässen ist ein LP (grafisch oder Simplex) nötig.",
+  "Kalkül-Randbedingungen: negative Wurzeln und Punkte außerhalb des Substitutionsgebiets sind Faktorverschwendung; in der limitationalen Isoquantenrechnung ist die Geradengleichung nur zwischen den Prozesstrahlen gültig.",
+  "Verfahrensauswahl: Silver-Meal vs. Part-Period und offenes vs. geschlossenes Staulager (Minus vs. Plus im Nenner der Losgrößenformel) werden gerne vertauscht."
+ ],
+ "units": [
+  {
+   "id": "produktion-u01",
+   "title": "Produktion als Kombinationsprozess und Zielgrößen",
+   "hours": 0.75,
+   "goals": [
+    "Produktion, Wertschöpfung und die drei Leistungstypen der Fertigung definieren",
+    "Produktivität, Auslastung, Effektivität und Wirtschaftlichkeit berechnen und sauber unterscheiden",
+    "Das ökonomische Prinzip (Maximum-/Minimumprinzip) auf eine gegebene Situation anwenden"
+   ],
+   "nuggets": [
+    {
+     "title": "Produktion",
+     "text": "Produktion ist die Kombination von Input (Arbeit, Werkstoffe, Betriebsmittel) zu Output (Sachgüter, Dienstleistungen) – mit unerwünschtem Output wie Ausschuss und Emissionen."
+    },
+    {
+     "title": "Produktivität",
+     "text": "Produktivität = Output / Input (mengenmäßig), z. B. Maschinenproduktivität = Ausbringungsmenge / eingesetzte Maschinenstunden."
+    },
+    {
+     "title": "Auslastung vs. Effektivität",
+     "text": "Auslastung = Ist-Input / Plan-Input; Effektivität = Ist-Output / Plan-Output – beide sind Plan-Ist-Relationen, aber auf verschiedenen Seiten."
+    },
+    {
+     "title": "Wirtschaftlichkeit",
+     "text": "Wirtschaftlichkeit = Erträge / Aufwendungen = Leistungen / Kosten (monetär bewertet); Kostenwirtschaftlichkeit = Soll-Kosten / Ist-Kosten."
+    }
+   ],
+   "content_md": "## Produktion und Wertschöpfung\n\nProduktion ist ein **Kombinationsprozess**: Aus Input (menschliche Arbeit, Werkstoffe, Betriebsmittel) wird Output (Sachgüter, Dienstleistungen), daneben entsteht unerwünschter Output (Ausschuss, Emissionen). Die **Wertschöpfung** ist die in Geldeinheiten gemessene Differenz zwischen dem Wert der abgegebenen Güter (Bruttoproduktionswert) und dem Wert der bezogenen Vorleistungen; die Wertschöpfungsquote setzt sie ins Verhältnis zur Bruttoproduktion.\n\nProduktionsmanagement wird in drei Ebenen gegliedert: strategisch, taktisch, operativ – jeweils mit Vorgaben nach unten und Rückmeldungen nach oben. Die **Leistungstypen** unterscheiden sich nach Produktvielfalt und Menge: Massenproduktion (eine Produktart, große Mengen, feste Maschinenzuordnung), Sorten- und Serienfertigung (mehrere Ausprägungen, zeitlich nacheinander, Rüsten), Einzelfertigung (jedes Stück individuell, hohe Flexibilität). Bei **Mass Customization** wird die kundenindividuelle Anpassung so weit wie möglich hinausgezögert (Entkopplungspunkt; MTS, ATO, MTO, ETO).\n\n## Zielgrößen der Produktion\n\n| Größe | Definition | Beispiel |\n|---|---|---|\n| Auslastung | Ist-Input / Plan-Input | tatsächliche / geplante Maschinenstunden |\n| Produktivität | Output / Input | Ausbringungsmenge / Maschinenstunden |\n| Effektivität | Ist-Output / Plan-Output | einwandfreie Stücke / Gesamtmenge |\n| Wirtschaftlichkeit | Erträge / Aufwendungen | Leistungen / Kosten |\n\nDas **ökonomische Prinzip** kennt zwei Varianten: Maximumprinzip (gegebener Input, Output maximieren) und Minimumprinzip (gegebener Output, Input minimieren).\n\n## Mini-Beispiel\n\nEine Maschine ist für 20 Stunden pro ZE geplant, läuft tatsächlich 18 Stunden und erzeugt dabei 600 ME, davon 570 einwandfreie Stücke (Gesamtmenge 600).\n\n- Produktivität = 600 / 20 = **30 ME/h** (bezogen auf die geplanten Stunden) bzw. 600 / 18 = 33,3 ME/h (bezogen auf die Ist-Stunden).\n- Auslastung = 18 / 20 = **0,9 = 90 %**.\n- Effektivität (Qualitätsrate) = 570 / 600 = **0,95 = 95 %**.\n\n## Klausurfalle\n\nProduktivität ist **mengenmäßig**, Wirtschaftlichkeit **monetär** – nicht verwechseln. Auslastung und Effektivität sind beide Plan-Ist-Relationen, aber Auslastung misst den Input, Effektivität den Output. Effizienz („Dinge richtig tun“) und Effektivität („die richtigen Dinge tun“) sind zwei getrennte Dimensionen; eine hohe Auslastung sagt nichts über die Effektivität aus.",
+   "check": [
+    {
+     "q": "Ein Betrieb plant 400 Maschinenstunden, nutzt 360 und fertigt 7.200 ME. Wie hoch sind Auslastung und Maschinenproduktivität (bezogen auf die geplanten Stunden)?",
+     "a": "Auslastung = 360/400 = 90 %; Produktivität = 7.200/400 = 18 ME/h."
+    },
+    {
+     "q": "Von 2.000 gefertigten Teilen sind 1.940 einwandfrei. Wie hoch ist die Qualitätsrate als Effektivitätsgröße?",
+     "a": "Effektivität = 1.940/2.000 = 97 %."
+    },
+    {
+     "q": "Worin unterscheidet sich die Wertschöpfung von der Wertschöpfungsquote?",
+     "a": "Wertschöpfung = Bruttoproduktionswert minus Wert der Vorleistungen (in GE); die Quote setzt diese Differenz ins Verhältnis zur Bruttoproduktion."
+    },
+    {
+     "q": "Nennen Sie den Unterschied zwischen Maximum- und Minimumprinzip.",
+     "a": "Maximumprinzip: bei gegebenem Input den Output maximieren. Minimumprinzip: bei gegebenem Output den Input minimieren."
+    }
+   ],
+   "sources": [
+    "EP_WS26_27_V1.pdf S. 5–22",
+    "EP_V_WS26_GLD.pdf S. 1–2"
+   ]
+  },
+  {
+   "id": "produktion-u02",
+   "title": "Ertragsgesetzliche Produktionsfunktion (Typ A) und 4-Phasenschema",
+   "hours": 1.5,
+   "goals": [
+    "Die Kernaussage des Ertragsgesetzes und die Anwendungsvoraussetzungen wiedergeben",
+    "Gesamtertrag, Grenzproduktivität und Durchschnittsertrag berechnen",
+    "Die Schwellenwerte des 4-Phasenschemas (Wendepunkt, e-Maximum, Ertragsmaximum) bestimmen"
+   ],
+   "nuggets": [
+    {
+     "title": "Ertragsgesetz",
+     "text": "Sukzessive Erhöhung eines Faktors bei Konstanz der übrigen führt erst zu steigenden, dann sinkenden und schließlich negativen Ertragszuwächsen."
+    },
+    {
+     "title": "Grenzproduktivität",
+     "text": "x'(r) = dx/dr gibt die Änderung des Outputs bei infinitesimaler Änderung des Faktoreinsatzes an; Maximum dort, wo die Ertragskurve ihren Wendepunkt hat."
+    },
+    {
+     "title": "Durchschnittsertrag",
+     "text": "e = x(r)/r (= Produktivität); Maximum dort, wo der Fahrstrahl zur Tangente wird, also e = x' gilt."
+    },
+    {
+     "title": "Phasengrenzen",
+     "text": "Ende I: x'' = 0 (x' max); Ende II: e = x' (e max); Ende III: x' = 0 (x max); ab Phase IV ist x' negativ."
+    },
+    {
+     "title": "Voraussetzungen",
+     "text": "Einstufiger Prozess, eine Produktart, variierbarer und beliebig teilbarer Faktor, übrige Faktoren konstant, begrenzte Substituierbarkeit, konstante Qualität und Technik."
+    }
+   ],
+   "content_md": "## Aufbau der Produktionsfunktion vom Typ A\n\nDie Produktionsfunktion beschreibt den mengenmäßigen Zusammenhang zwischen Faktoreinsatz und Ausbringung: x = f(r1, r2, …, rn). Um die Wirkung eines Faktors ri zu isolieren, werden die übrigen Faktoren zur Konstanten c zusammengefasst: x = f(ri, c). Sie gilt nur unter sechs Voraussetzungen: einstufiger Prozess mit einer Produktart, ri variierbar und beliebig teilbar, übrige Faktoren konstant haltbar, begrenzte Substituierbarkeit, konstante Qualität von Faktoren und Output, unveränderte Technik, -zeit und -intensität.\n\nDas **Ertragsgesetz** besagt: Bei sukzessiver Vergrößerung eines Faktors (bei Konstanz der anderen) gibt es zunächst steigende, dann sinkende und schließlich negative Ertragszuwächse (Biogasbeispiel: zu viel Gülle füllt den Behälter, die Gasbildung sinkt).\n\n## Die drei Kurven\n\n- **Gesamtertrag** x(r): steigt bis zum Wendepunkt progressiv, danach degressiv, ab dem Maximum (Beginn Phase IV) fallend.\n- **Grenzproduktivität** x'(r) = dx/dr: Maximum am Wendepunkt der Ertragskurve, wird in Phase IV negativ.\n- **Durchschnittsertrag** e(r) = x(r)/r: Maximum, wo der Fahrstrahl zur Tangente wird; dort gilt e = x'.\n\n| Phase | x | e | x' | Ende |\n|---|---|---|---|---|\n| I | progressiv steigend | steigend | steigend bis Max. | Wendepunkt, x'' = 0 |\n| II | degressiv steigend | steigend bis Max. | fallend, x' > e | e = x' |\n| III | degressiv steigend | fallend | fallend bis Null, x' < e | x' = 0 |\n| IV | fallend | fallend | negativ | – |\n\n## Durchgerechnetes Beispiel\n\nx(r) = −2r³ + 4r² + 2r.\n\n1. **Ende Phase I:** x'(r) = −6r² + 8r + 2, x''(r) = −12r + 8 = 0 ergibt r = 2/3 = 0,667. Einsetzen: x = 2,52, x' = 4,67 (x''' = −12, also Maximum der Grenzproduktivität).\n2. **Ende Phase II:** e(r) = x/r = −2r² + 4r + 2, e'(r) = −4r + 4 = 0 ergibt r = 1. Dann x = 4, x' = 4, e = 4 – wie verlangt x' = e.\n3. **Ende Phase III:** x'(r) = 0, also −6r² + 8r + 2 = 0, Wurzel r = 1,549 (die negative Wurzel r = −0,215 ist ökonomisch unzulässig). x = 5,26 ist das Ertragsmaximum.\n\n## Klausurfalle\n\nDas Maximum des Durchschnittsertrags liegt **nicht** dort, wo x' maximal ist (das ist Phase-I-Ende), sondern später bei e = x'. Für die Schwellenwerte die hinreichende Bedingung mitprüfen und negative Wurzeln verwerfen. Die Fläche unter der Ertragskurve gehört nicht zur Produktionsfunktion.",
+   "check": [
+    {
+     "q": "x(r) = −2r³ + 12r² + 5r. Bestimme den Wendepunkt (Ende Phase I).",
+     "a": "x' = −6r² + 24r + 5, x'' = −12r + 24 = 0 → r = 2."
+    },
+    {
+     "q": "Wo liegt das Maximum des Durchschnittsertrags bei x(r) = −2r³ + 4r² + 2r, und wie groß ist es?",
+     "a": "e = −2r² + 4r + 2, e' = −4r + 4 = 0 → r = 1, e = 4."
+    },
+    {
+     "q": "Bei r = 1,549 gilt für x(r) = −2r³ + 4r² + 2r welcher Phasenrand?",
+     "a": "x'(r) = 0 → Ertragsmaximum, Ende Phase III, ab hier Phase IV mit negativer Grenzproduktivität."
+    },
+    {
+     "q": "Warum kann die Durchschnittsertragskurve die Grenzproduktivitätskurve nur im Maximum des Durchschnittsertrags schneiden?",
+     "a": "Solange x' > e, steigt e; solange x' < e, fällt e – der Schnittpunkt e = x' ist daher das Maximum von e (e' = 0)."
+    }
+   ],
+   "sources": [
+    "EP_WS26_27_V1.pdf S. 24–40",
+    "Aufgabensammlung_Produktion_WS26.pdf Aufgabe 1"
+   ]
+  },
+  {
+   "id": "produktion-u03",
+   "title": "Kostenfunktion vom Typ A: Grenz- und Stückkosten, Schwellenwerte",
+   "hours": 1.25,
+   "goals": [
+    "Aus der Produktionsfunktion die Kostenfunktion K(x) herleiten",
+    "Grenzkosten, totale, variable und fixe Stückkosten bilden",
+    "Die drei Schwellenwerte der Kostenfunktion bestimmen (incl. Newton-Verfahren)"
+   ],
+   "nuggets": [
+    {
+     "title": "Herleitung",
+     "text": "Produktionsfunktion an der 45°-Linie spiegeln ergibt r_i(x); Bewertung mit q_i ergibt Kv(x) = r_i(x)·q_i, gesamt K(x) = Kf + Kv(x)."
+    },
+    {
+     "title": "Schwellenwerte",
+     "text": "Ende I: Minimum der Grenzkosten (K'' = 0); Ende II: Minimum der variablen Stückkosten (K' = kv); Ende III: Minimum der totalen Stückkosten (K' = k)."
+    },
+    {
+     "title": "Grenzkosten",
+     "text": "K'(x) ist die Steigung der Gesamtkosten; im Minimum der variablen Stückkosten schneidet sie kv (K' = kv)."
+    },
+    {
+     "title": "Newton-Verfahren",
+     "text": "x2 = x1 − f(x1)/f'(x1); Startwert bei der kubischen Gleichung für das k-Minimum oberhalb des kv-Minimums wählen."
+    }
+   ],
+   "content_md": "## Von der Produktions- zur Kostenfunktion\n\nDie Produktionsfunktion x = x(ri, c) wird an der 45°-Linie gespiegelt; daraus entsteht die Faktoreinsatzfunktion ri = ri(x). Bewertung mit dem konstanten Faktorpreis qi liefert die variablen Kosten **Kv(x) = ri(x)·qi**, mit fixen Kosten Kf die Gesamtkosten **K(x) = Kf + ri(x)·qi**.\n\nDaraus folgen:\n\n- Grenzkosten K'(x) = dK/dx (Steigung der Gesamtkosten)\n- variable Stückkosten kv(x) = Kv(x)/x\n- totale Stückkosten k(x) = K(x)/x\n- fixe Stückkosten kf(x) = Kf/x\n\n## 4-Phasenschema der Kosten\n\n| Phase | K(x) | K'(x) | Ende |\n|---|---|---|---|\n| I | degressiv steigend | fallend bis Minimum | Wendepunkt: K'' = 0 |\n| II | progressiv steigend | steigend, K' < kv | Minimum kv: K' = kv |\n| III | progressiv steigend | steigend, K' < k | Minimum k: K' = k |\n| IV | progressiv steigend | steigend, K' > k | – |\n\nDie Kurvenverläufe sind das Spiegelbild der Ertragskurven: Wo der Ertrag am stärksten wächst (Phase I), steigen die Kosten am schwächsten.\n\n## Durchgerechnetes Beispiel\n\nK(x) = x³/60 − x²/4 + 1,5x + 4.\n\n- **Grenzkosten:** K'(x) = x²/20 − x/2 + 1,5\n- **Gesamtstückkosten:** k(x) = x²/60 − x/4 + 1,5 + 4/x\n- **Variable Stückkosten:** kv(x) = x²/60 − x/4 + 1,5\n- **Fixe Stückkosten:** kf(x) = 4/x\n\n**Ende Phase I:** K''(x) = x/10 − 1/2 = 0 → x = 5; K'''(x) = 1/10 > 0, also Minimum. K'(5) = 0,25, K(5) = 7,33.\n\n**Ende Phase II:** kv'(x) = x/30 − 1/4 = 0 → x = 7,5; kv(7,5) = 0,5625 und K'(7,5) = 0,5625 – die Grenzkosten bestätigen K' = kv. K(7,5) = 8,22.\n\n**Ende Phase III:** k'(x) = 0 führt auf x³/30 − x²/4 − 4 = 0. Newton mit Startwert x1 = 10: f(10) = 4,33, f'(10) = 5,00 → x2 = 9,13; dann x3 = 8,99; x4 = 8,986. Also x ≈ **8,99**, k(8,99) ≈ 1,044. Da K'(8,99) ≈ 1,046, gilt dort (gerundet) K' = k.\n\n## Klausurfalle\n\nIn Phase II liegen die Grenzkosten **unter** den variablen Stückkosten, in Phase III unter den totalen Stückkosten – erst nach dem Minimum von k übersteigen sie beide. Das Newton-Verfahren beginnt man mit einem Startwert **oberhalb** des kv-Minimums (hier x > 7,5), sonst läuft es an der gewünschten Wurzel vorbei. Und: K(5) = 7,33 ist nicht das Minimum von K, sondern die Stelle der schwächsten Steigung von K.",
+   "check": [
+    {
+     "q": "K(x) = x³/60 − x²/4 + 1,5x + 4. Wo liegt das Minimum der variablen Stückkosten und wie hoch ist es?",
+     "a": "kv = x²/60 − x/4 + 1,5, kv' = x/30 − 1/4 = 0 → x = 7,5, kv = 0,5625."
+    },
+    {
+     "q": "Wie lauten K', k, kv und kf für dieses K(x)?",
+     "a": "K' = x²/20 − x/2 + 1,5; k = x²/60 − x/4 + 1,5 + 4/x; kv = x²/60 − x/4 + 1,5; kf = 4/x."
+    },
+    {
+     "q": "Welche Bedingung kennzeichnet das Minimum der totalen Stückkosten?",
+     "a": "K'(x) = k(x), also Grenzkosten gleich totale Durchschnittskosten (hier x ≈ 8,99)."
+    },
+    {
+     "q": "Warum ist K'' = 0 nur die notwendige Bedingung für das Ende von Phase I?",
+     "a": "Weil zusätzlich K''' > 0 gelten muss (Minimum der Grenzkosten, nicht Maximum); hier K''' = 1/10 > 0."
+    }
+   ],
+   "sources": [
+    "EP_WS26_27_V2.pdf S. 41–52",
+    "Aufgabensammlung_Produktion_WS26.pdf Aufgabe 2"
+   ]
+  },
+  {
+   "id": "produktion-u04",
+   "title": "Technische und ökonomische Effizienz: substitutional und limitational",
+   "hours": 2.0,
+   "goals": [
+    "Isoquante, Grenzrate der Substitution und das Substitutionsgebiet bestimmen",
+    "Die Minimalkostenkombination mit Lagrange-Ansatz berechnen und den Multiplikator deuten",
+    "Limitationale Prozesstrahlen unterscheiden, den effizienten Bereich und Engpasslösungen berechnen"
+   ],
+   "nuggets": [
+    {
+     "title": "Minimalkostenkombination",
+     "text": "Im Optimum ist die Steigung der Isoquante gleich der Steigung der Isokostenlinie: GRS = −q1/q2, also q1/q2 = (∂x/∂r1)/(∂x/∂r2)."
+    },
+    {
+     "title": "Lagrange-Multiplikator",
+     "text": "λ gibt die Kostenänderung bei Erhöhung der Ausbringungsmenge um eine infinitesimale Einheit an – hier entsprechen die Grenzkosten λ."
+    },
+    {
+     "title": "Substitutionsgebiet",
+     "text": "Technisch effizient sind die Punkte der Isoquante zwischen waagerechter und senkrechter Tangente (dort $\\frac{\\partial x}{\\partial r_1} = 0$ bzw. $\\frac{\\partial x}{\\partial r_2} = 0$); außerhalb liegt Faktorverschwendung."
+    },
+    {
+     "title": "Produktionskoeffizient",
+     "text": "a = r/x ist der reziproke Wert der Produktivität e = x/r; im Leontief-Modell gilt r1 = a1·x und r2 = a2·x."
+    },
+    {
+     "title": "Effizienter Bereich limitational",
+     "text": "Er liegt auf dem Stück der Isoquante zwischen den beiden äußersten Prozesstrahlen; dort wird bei gegebenen Preisen die kostenminimale Verfahrenskombination gewählt."
+    }
+   ],
+   "content_md": "## Substitutionale Produktionsprozesse\n\nEine **Isoquante** ist die Menge aller Faktorkombinationen, die eine gegebene Ausbringung x0 erzeugen. Technisch effizient ist der Abschnitt zwischen der waagerechten und der senkrechten Tangente (Substitutionsgebiet); die **Grenzrate der Substitution** GRS = dr2/dr1 gibt an, wie viel von Faktor 2 durch eine infinitesimale Mehrmenge Faktor 1 ersetzt werden kann.\n\nÖkonomisch effizient ist die **Minimalkostenkombination (MKK)**: Isoquante und Isokostenlinie haben dieselbe Steigung. Mit K = q1·r1 + q2·r2 gilt im Optimum: q1/q2 = (∂x/∂r1) / (∂x/∂r2), also GRS = −q1/q2.\n\nLagrange-Ansatz: L = q1r1 + q2r2 + λ·(x* − f(r1, r2)). Aus ∂L/∂r1 = 0 und ∂L/∂r2 = 0 folgt der Expansionspfad, aus ∂L/∂λ = 0 die Nebenbedingung.\n\n**Beispiel:** x = 8r1 − r1² + 10r2 − r2², q1 = 5, q2 = 10 GE/ME, x = 37.\n\n1. Randpunkte: ∂x/∂r1 = 8 − 2r1 = 0 → r1 = 4; ∂x/∂r2 = 10 − 2r2 = 0 → r2 = 5. Die zugehörigen Isoquantenpunkte sind (4; 3) und (2; 5).\n2. Grenzbedingung: 5/(8 − 2r1) = 10/(10 − 2r2) → r2 = 2r1 − 3 (Expansionspfad).\n3. Einsetzen in die Isoquante: 5r1² − 40r1 + 76 = 0 → r1 = 3,1056 (die zweite Wurzel 4,8944 liegt außerhalb des Substitutionsgebiets). r2 = 2·3,1056 − 3 = 3,2112.\n4. Kosten: K = 5·3,1056 + 10·3,2112 = **47,64 GE**. Multiplikator λ = 5/(8 − 2·3,1056) = **2,795** – eine ME mehr Output kostet ca. 2,795 GE (Grenzkosten).\n\n## Limitationale Produktionsprozesse\n\nIm Leontief-Modell stehen die Faktoren in festem technischem Verhältnis: r1 = a1·x, r2 = a2·x. Die Darstellung ist ein **Prozessstrahl** aus dem Ursprung mit Steigung a2/a1; eine Substitution gibt es nicht, wohl aber die Wahl zwischen mehreren Verfahren. Die Isoquante besteht dann aus Geradenstücken zwischen den Prozesstrahlen.\n\n**Beispiel:** Verfahren 1 braucht (rG = 2; rS = 1), Verfahren 2 (1,5; 2) je Outputeinheit, x = 100, Preise qG = qS = 1.\n\n- Eckpunkte der Isoquante: 100·(2; 1) = (200; 100) und 100·(1,5; 2) = (150; 200).\n- Effizienter Bereich: rS = −2rG + 500 für 150 ≤ rG ≤ 200 (Zwei-Punkte-Form).\n- Kosten: K = rS + rG = −rG + 500 → rG so groß wie möglich wählen: rG = 200, rS = 100, **K = 300**.\n- Engpass rG ≤ 175: rS = −2·175 + 500 = 150, K = 175 + 150 = **325**; Aufteilung auf die Verfahren aus x1 + x2 = 100 und 2x1 + 1,5x2 = 175 folgt x1 = 50, x2 = 50.\n\n## Klausurfalle\n\nBei substitutionalen Prozessen die zweite Wurzel konsequent am Substitutionsgebiet prüfen – sie ist oft Faktorverschwendung. Bei limitationalen Prozessen ist die Isoquante **keine** Kurve r2(r1) aus einer Produktionsfunktion, sondern eine Gerade zwischen zwei Prozessstrahlen; außerhalb des effizienten Bereichs wird ein Faktor verschenkt. Ein drittes Verfahren (0,5; 2,5) verschiebt den effizienten Bereich auf rS = −rG + 300 mit K = 300 über die ganze Strecke – dann existieren mehrere Optima.",
+   "check": [
+    {
+     "q": "x = 8r1 − r1² + 10r2 − r2², q1 = 5, q2 = 10, x = 37. Wie lautet der Expansionspfad?",
+     "a": "5/(8−2r1) = 10/(10−2r2) → r2 = 2r1 − 3."
+    },
+    {
+     "q": "Wie hoch sind Minimalkosten und Lagrange-Multiplikator im selben Beispiel?",
+     "a": "$r_1 = 3{,}1056, r_2 = 3{,}2112, K = 47{,}64 \\text{ GE}, \\lambda = 2{,}795 \\text{ GE/ME}.$"
+    },
+    {
+     "q": "Zwei Verfahren: V1 (2; 1), V2 (1,5; 2), x = 100, Preise 1 GE/ME. Wie hoch sind die minimalen Kosten?",
+     "a": "rG = 200, rS = 100, K = 300 GE (Eckpunkt von V1)."
+    },
+    {
+     "q": "Warum ist eine Produktionsfunktion vom Leontief-Typ nicht als r2(r1, x) darstellbar?",
+     "a": "Weil keine Faktorsubstitution existiert; stattdessen gelten simultan r1 = a1x und r2 = a2x (Prozessstrahl)."
+    },
+    {
+     "q": "Was bedeutet der Punkt (4,8944; 6,79) auf der Isoquante des Beispiels?",
+     "a": "Er liegt außerhalb des Substitutionsgebiets (r1 > 4) und stellt Faktorverschwendung dar."
+    }
+   ],
+   "sources": [
+    "EP_WS26_27_V2.pdf S. 53–72",
+    "EP_WS26_27_V3.pdf S. 73–90"
+   ]
+  },
+  {
+   "id": "produktion-u05",
+   "title": "Gutenberg-Produktionsfunktion (Typ B) und Niedrigstkostenfunktion",
+   "hours": 2.0,
+   "goals": [
+    "Verbrauchsfunktionen bewerten und die optimale Leistungsschaltung dopt bestimmen",
+    "Zeitliche und intensitätsmäßige Anpassung unterscheiden und die Niedrigstkostenfunktion aufstellen",
+    "Bei mehreren Aggregaten den Zuschaltpunkt über den Grenzkostenvergleich ermitteln"
+   ],
+   "nuggets": [
+    {
+     "title": "Verbrauchsfunktion",
+     "text": "v_ij(d) ist der Verbrauch von Faktor i je Outputeinheit auf Aggregat j in Abhängigkeit von der Leistung d = x/t; die Bewertung mit q_i ergibt die variablen Stückkosten k_v(d) = Σ v_i(d)·q_i."
+    },
+    {
+     "title": "Optimale Leistung",
+     "text": "dopt ist das Minimum von k_v(d) (Ableitung null, zweite Ableitung positiv) – liegt dopt außerhalb [dmin, dmax], ist der Rand die optimale Einstellung."
+    },
+    {
+     "title": "Anpassungsformen",
+     "text": "Zeitliche Anpassung: d = dopt, t = x/dopt variiert (bis tmax). Intensitätsmäßige Anpassung: t = tmax, d = x/tmax variiert (bis dmax)."
+    },
+    {
+     "title": "Niedrigstkostenfunktion",
+     "text": "Im zeitlichen Bereich linear: K = k_v(dopt)·x bis x = dopt·tmax; danach k_v(d) mit d = x/tmax einsetzen (kubisch)."
+    },
+    {
+     "title": "Zuschaltpunkt",
+     "text": "Ein weiteres Aggregat wird eingesetzt, wenn seine minimalen Stückkosten die Grenzkosten des ersten Aggregats unterschreiten; bei identischen Aggregaten verdoppelt sich tmax."
+    }
+   ],
+   "content_md": "## Typ B: Produktion aus Verbrauchsfunktionen\n\nGutenberg lehnt das Ertragsgesetz für die Industrie ab (technische Bedingungen bleiben unberücksichtigt, keine Zeitbezüge, meist limitationale Prozesse). Stattdessen zerlegt er das Unternehmen in **Aggregate** und erfasst für jeden Faktor i je Outputeinheit den Verbrauch **v_ij(d)** in Abhängigkeit von der **Leistung (Intensität) d = x/t** [ME/ZE]. Die z-Situation (technische Ausstattung) ist kurzfristig konstant.\n\nBewertung mit konstanten Faktorpreisen q_i ergibt die variablen Stückkosten **k_v(d) = Σ v_i(d)·q_i**; nur bewertete Verbrauchsfunktionen dürfen addiert werden (Dimensionen!). Die optimale Leistungsschaltung **dopt** ist das Minimum von k_v(d): dk_v/dd = 0, d²k_v/dd² > 0, sofern dmin ≤ dopt ≤ dmax.\n\n## Anpassung und Kostenfunktion\n\n- **Zeitliche Anpassung:** d = dopt, t = x/dopt; K = k_v(dopt)·x, gültig bis x = dopt·tmax.\n- **Intensitätsmäßige Anpassung:** t = tmax, d = x/tmax; k_v(d) darf nicht als Zahl eingesetzt werden, sondern d = x/tmax ist einzusetzen → kubische Kostenfunktion bis x = dmax·tmax.\n- Langfristig: Zukauf identischer Aggregate (quantitative Anpassung) oder kostenverschiedener Aggregate (selektive Anpassung).\n\n## Durchgerechnetes Beispiel\n\nv1(d) = d² − 7d + 20, v2(d) = 2d² − 18d + 30, q1 = 4, q2 = 2, dmin = 4, dmax = 10, tmax = 8 h/Tag.\n\n1. **Bewerten:** k_v(d) = 4(d² − 7d + 20) + 2(2d² − 18d + 30) = 8d² − 64d + 140.\n2. **Optimum:** dk_v/dd = 16d − 64 = 0 → dopt = 4 (zulässig), d²k_v/dd² = 16 > 0; k_v(4) = **12 GE/ME**.\n3. **Zeitlicher Bereich:** K = 12x für 0 ≤ x ≤ 4·8 = **32**.\n4. **Intensitätsmäßiger Bereich:** d = x/8 einsetzen: K = 8(x/8)²·x − 64(x/8)·x + 140x = x³/8 − 8x² + 140x für 32 ≤ x ≤ 10·8 = **80**. (K(32) = 384, K(80) = 24.000.)\n\n## Zweites Aggregat\n\nMaschine 2: v1 = 2d² − 12d + 20, v2 = d² − 6d + 12,5 → k_v = 10d² − 60d + 105, dk_v/dd = 20d − 60 = 0 → d = 3, liegt unter dmin = 4, also **Randlösung d = 4** mit k_v(4) = 25 GE/ME. Da 25 > 12, startet Aggregat 1. Der **Zuschaltpunkt** liegt dort, wo die Grenzkosten von Aggregat 1 den Wert 25 erreichen: 3/8·x² − 16x + 140 = 25 → x² − 128/3·x + 920/3 = 0 → x = **33,52** (die Wurzel 9,15 liegt im linearen Bereich). Kosten dort: 411,92 GE, danach K = 25x − 426,08. Für x = 40: Aggregat 1 intensitätsmäßig bis 33,52, Aggregat 2 zeitlich mit 6,48 ME, K = 25·40 − 426,08 = 573,92 GE.\n\n## Klausurfalle\n\ndopt muss gegen [dmin, dmax] geprüft werden – ein rechnerisches Minimum außerhalb des Intervalls führt zur Randlösung. Im intensitätsmäßigen Bereich nie k_v(dopt) weiterverwenden, sondern d = x/tmax einsetzen. Bei zwei identischen Aggregaten verdoppelt sich tmax (hier 16), der lineare Bereich reicht dann bis x = 64.",
+   "check": [
+    {
+     "q": "$v_1$ = $d^2$ - 7d + 20, $v_2$ = 2d^2 - 18d + 30, $q_1$ = 4, $q_2$ = 2. Wie lautet $k_v(d)$ und wo liegt $d_{\\text{o}}$?",
+     "a": "$k_v = 8d^2 - 64d + 140; 16d - 64 = 0 \\rightarrow d_{\\text{o}} = 4, k_v(4) = 12.$"
+    },
+    {
+     "q": "Bis zu welcher Menge gilt bei dopt = 4, dmax = 10 und tmax = 8 die lineare Kostenfunktion, und wie lautet sie?",
+     "a": "Bis $x = 4 \\cdot 8 = 32; K = 12x.$"
+    },
+    {
+     "q": "Wie lautet die Kostenfunktion für 32 ≤ x ≤ 80?",
+     "a": "d = x/8 einsetzen: K = x³/8 − 8x² + 140x."
+    },
+    {
+     "q": "Aggregat 2 hat k_v,min = 25 GE/ME. Bei welcher Menge wird es zugeschaltet?",
+     "a": "Wenn $K'(x)$ des Aggregats 1 gleich 25 ist: $\\frac{3}{8}x^2 - 16x + 140 = 25 \\rightarrow x = 33{,}52.$"
+    },
+    {
+     "q": "Warum darf man v1(d) und v2(d) nicht direkt addieren?",
+     "a": "Weil die Dimensionen unterschiedlich sind (ME Faktor 1 vs. ME Faktor 2 je Outputeinheit); erst nach Bewertung mit q_i entstehen addierbare GE/ME."
+    }
+   ],
+   "sources": [
+    "EP_WS26_27_V3.pdf S. 91–107",
+    "EP_WS26_27_V4.pdf S. 108–124"
+   ]
+  },
+  {
+   "id": "produktion-u06",
+   "title": "Operative Produktionsprogrammplanung: ein und mehrere Engpässe",
+   "hours": 1.75,
+   "goals": [
+    "Das optimale Programm bei einem Engpass über relative Deckungsbeiträge bestimmen",
+    "Ein Mehr-Engpass-Problem als lineares Programm formulieren und grafisch oder per Simplex lösen",
+    "Schattenpreise und reduzierte Kosten aus dem Optimaltableau interpretieren"
+   ],
+   "nuggets": [
+    {
+     "title": "Ohne Engpass",
+     "text": "Bei Unterbeschäftigung werden alle Produkte mit positivem Stückdeckungsbeitrag bis zur Absatzhöchstmenge produziert."
+    },
+    {
+     "title": "Ein Engpass",
+     "text": "Entscheidend ist der relative Deckungsbeitrag g/a (DB je Engpass-ZE); absteigend sortieren, bis die Kapazität erschöpft ist – das letzte Produkt evtl. nur teilweise."
+    },
+    {
+     "title": "Mehrere Engpässe",
+     "text": "LP: G = Σ g_j·x_j maximieren u.d.N. Σ a_ij·x_j ≤ T_i, x_j ≤ A_j, x_j ≥ 0 – relatives DB-Ranking reicht hier nicht."
+    },
+    {
+     "title": "Schattenpreis",
+     "text": "Der Schattenpreis (Opportunitätskosten) einer Restriktion gibt an, um wie viel der Deckungsbeitrag steigt, wenn die Kapazität um eine Einheit erhöht wird – zugleich die maximale Zahlungsbereitschaft."
+    },
+    {
+     "title": "Schlupfvariablen",
+     "text": "Basisvariable Schlupfvariable > 0 bedeutet freie Kapazität; ist sie NBV (= 0), ist die Restriktion voll ausgelastet (Engpass)."
+    }
+   ],
+   "content_md": "## Produktionsprogramm\n\nDas Produktionsprogramm legt fest, welche Produktarten in welchen Mengen in einer Periode hergestellt werden. Ohne Engpass (Unterbeschäftigung) ist die Lösung trivial: alle Produkte mit positivem Stückdeckungsbeitrag bis zur Absatzhöchstmenge A_j, denn G = Σ g_j·x_j.\n\n## Ein Engpass\n\nBei Überbeschäftigung konkurrieren die Produkte um eine knappe Kapazität. Kriterium ist der **relative Deckungsbeitrag**:\n\n**g_rel = g_j / a_j** (GE Deckungsbeitrag je ZE Engpasskapazität)\n\nebenfalls als „DB / Produktionskoeffizient“. Die Produkte werden nach g_rel absteigend sortiert und nacheinander mit der höchstmöglichen Menge (bis A_j) gefertigt, bis die Kapazität erschöpft ist; das letzte Produkt wird ggf. nur anteilig produziert.\n\n**Beispiel:** Produkt 1: g = 200 GE/ME, a = 16 ZE/ME, A = 700 ME. Produkt 2: g = 240 GE/ME, a = 24 ZE/ME, A = 600 ME. Kapazität 19.200 ZE.\n\n1. g_rel,1 = 200/16 = **12,50 GE/ZE**; g_rel,2 = 240/24 = **10,00 GE/ZE** → Produkt 1 zuerst.\n2. Produkt 1 voll: 700 ME, Kapazität 16·700 = 11.200 ZE, DB = 140.000 GE.\n3. Rest: 19.200 − 11.200 = 8.000 ZE → x2 = 8.000/24 = 333,33 ME, DB = 80.000 GE.\n4. Gesamtdeckungsbeitrag **220.000 GE** (ohne Engpass wären es 284.000 GE gewesen).\n\n## Mehrere Engpässe\n\nGrundmodell: G = Σ g_j·x_j → Max, u.d.N. Σ a_ij·x_j ≤ T_i für alle i, x_j ≤ A_j, x_j ≥ 0. Grafisch (2 Produkte): Restriktionen einzeichnen, Beschränkungspolygon bilden, Isogewinnlinie G = g1x1 + g2x2 so weit wie möglich nach außen verschieben – Optimum in einer Ecke. Algebraisch: Simplex mit Schlupfvariablen (6x1 + 2x2 + y1 = 480).\n\n**Beispiel:** G = 10x1 + 20x2; 6x1 + 2x2 ≤ 480; 10x1 + 10x2 ≤ 1000; x1 + 4x2 ≤ 280. Ecken prüfen: Optimalpunkt x1 = 40, x2 = 60, **G = 1.600 GE**. Aus dem Optimaltableau: Opportunitätskosten der Kapazitäten 0,67 GE/ZE (Aggregat II) und 3,33 GE/ZE (Aggregat III); Aggregat I hat Schlupf. Eine zusätzliche Einheit von Produkt 3 (g3 = 0) müsste einen um 80 GE höheren Deckungsbeitrag haben, damit sie in die Lösung aufgenommen wird (reduzierte Kosten).\n\n## Klausurfalle\n\nBei einem Engpass entscheidet **nicht** der absolute Stückdeckungsbeitrag: Produkt 2 hat hier 240 > 200, ist aber mit 10 < 12,5 GE/ZE schlechter. Bei mehreren Engpässen ist das Ranking nach relativem DB kein gültiges Verfahren mehr. Im Tableau gilt: Werte der Basisvariablen mit g_j multiplizieren ergibt G; Opportunitätskosten des Nichtbasisprodukts (reduzierte Kosten) angeben, ab welchem Stückdeckungsbeitrag es aufzunehmen ist.",
+   "check": [
+    {
+     "q": "Produkt 1: g = 200, a = 16; Produkt 2: g = 240, a = 24. Welches Produkt ist bei einem Engpass vorzuziehen?",
+     "a": "Produkt 1, da $\\frac{200}{16} = 12{,}5 \\text{ GE/ZE}$ größer ist als $\\frac{240}{24} = 10 \\text{ GE/ZE}$."
+    },
+    {
+     "q": "Kapazität 19.200 ZE, $A_1$ = 700, $A_2$ = 600. Wie hoch ist der max. Gesamtdeckungsbeitrag?",
+     "a": "x1 = 700 (11.200 ZE, 140.000 GE), x2 = 8.000/24 = 333,33 ME (80.000 GE) → G = 220.000 GE."
+    },
+    {
+     "q": "Wie lautet die LP-Formulierung für das Beispiel mit drei Aggregaten (6/10/1; 2/10/4; Kapazitäten 480/1000/280; g1 = 10, g2 = 20)?",
+     "a": "Max G = 10x1 + 20x2 u.d.N. 6x1 + 2x2 ≤ 480; 10x1 + 10x2 ≤ 1000; x1 + 4x2 ≤ 280; x1, x2 ≥ 0."
+    },
+    {
+     "q": "Was besagt ein Schattenpreis von 3,33 GE/ZE für Aggregat III?",
+     "a": "Eine zusätzliche ZE Kapazität erhöht den Deckungsbeitrag um 3,33 GE; höchstens 3,33 GE darf die Erweiterung kosten."
+    },
+    {
+     "q": "Wie erkennt man im Optimaltableau, welche Restriktionen voll ausgelastet sind?",
+     "a": "Die zugehörige Schlupfvariable ist Nichtbasisvariable (Wert 0) – bei Basisvariablen mit positivem Wert bleibt freie Kapazität."
+    }
+   ],
+   "sources": [
+    "EP_WS26_27_V4.pdf S. 125–149",
+    "Aufgabensammlung_Produktion_WS26.pdf Aufgaben 7–9"
+   ]
+  },
+  {
+   "id": "produktion-u07",
+   "title": "Programmorientierte Bedarfsermittlung: Stücklisten und Gozintoliste",
+   "hours": 1.25,
+   "goals": [
+    "Die vier Bedarfskategorien definieren und abgrenzen",
+    "Mengenübersichts-, Struktur- und Baukastenstückliste unterscheiden",
+    "Den Gesamtbedarf mit dem Gozintolistenverfahren (incl. Lagerbestand) berechnen"
+   ],
+   "nuggets": [
+    {
+     "title": "Bedarfskategorien",
+     "text": "Bruttoprimärbedarf: verkaufsbestimmte Endproduktmengen; Nettoprimärbedarf = Bruttoprimärbedarf − verfügbarer Lagerbestand; Sekundärbedarf: Material für Baugruppen/Teile; Tertiärbedarf: Hilfs- und Betriebsstoffe."
+    },
+    {
+     "title": "Mengenübersichtsstückliste",
+     "text": "Auflistung aller Bestandteile je Endprodukt mit kumulierten Mengen – schneller Überblick, aber keine Erzeugnisstruktur."
+    },
+    {
+     "title": "Struktur- vs. Baukastenstückliste",
+     "text": "Die Strukturstückliste zeigt die Hierarchie durch Einrückung (Mehrfacherfassung bei Mehrfachverwendung); die Baukastenstückliste führt nur die Direktbestandteile je Erzeugnis."
+    },
+    {
+     "title": "Gozintoliste",
+     "text": "Alle Pfeile des Gozintographen als Tabelle (Eingangsknoten j, Ausgangsknoten i, Bewertung) – abgearbeitet von oben nach unten; N_i0 ist der Nettoprimärbedarf."
+    },
+    {
+     "title": "Lagerbestand",
+     "text": "Der Lagerbestand eines Knotens mindert nur dort den Bruttoprimärbedarf; ein negativer Nettoprimärbedarf wird bei der Umlage als max(0; N) behandelt."
+    }
+   ],
+   "content_md": "## Bedarfskategorien und Planungszusammenhang\n\nDas kurzfristige Hauptproduktionsprogramm erzeugt den **Primärbedarf**, die Materialbedarfsplanung (MRP) daraus den **Sekundärbedarf**.\n\n| Kategorie | Inhalt |\n|---|---|\n| Bruttoprimärbedarf | Gesamtheit der verkaufsbestimmten Mengen an Endprodukten, Halbfabrikaten und Verbrauchsmaterial |\n| Nettoprimärbedarf | Bruttoprimärbedarf minus verfügbare Lagerbestände |\n| Sekundärbedarf | Materialmengen, die zur Bereitstellung/Produktion des Nettoprimärbedarfs nötig sind |\n| Tertiärbedarf | Hilfs- und Betriebsstoffe, die keinem Produkt eindeutig zugeordnet werden können |\n\n## Stücklisten\n\n- **Mengenübersichtsstückliste:** Bestandteile je ME des Erzeugnisses mit **kumulierten** Mengen (bei mehrstufiger Fertigung); gut für Kalkulation und Gesamtverbrauch, aber ohne Struktur.\n- **Strukturstückliste:** hierarchische Liste (Fertigungsstufen mit Einrückung); bei Mehrfachverwendung werden Teile mehrfach geführt, bei komplexen Strukturen unübersichtlich.\n- **Baukastenstückliste:** nur die direkt eingehenden Bestandteile je Erzeugnis; für jede Baugruppe eine eigene Liste.\n\n## Gozintograph und Gozintoliste\n\nDer **Gozintograph** ist ein gerichteter, bewerteter Graph: Knoten = Erzeugnisse, Baugruppen, Einzelteile; Pfeile = „geht ein in“; die Pfeilbewertung ist der Direktbedarf (z. B. 2 Einheiten B1 je P1). Die **Gozintoliste** erfasst alle Pfeile systematisch, beginnend mit dem niedrigsten Knoten, in den Pfeile einmünden. Danach wird die Rechentabelle mit Ausgangsvalenz V_i (Zahl der noch nicht abgearbeiteten Knoten) und kumuliertem Bedarfsvektor N_i geführt; N_i0 ist der Nettoprimärbedarf.\n\n## Durchgerechnetes Beispiel\n\nProdukt X (Knoten 6) besteht aus 2 Z1 und 1 Z2; X braucht zusätzlich 1 R1, 3 R2, 2 R3. Z1 (Knoten 4) braucht 4 R1, 1 R2, 2 R3. Z2 (Knoten 5) braucht 1 Z1, 3 R2, 2 R3. Primärbedarf: X = 500, Z1 = 200 (Ersatzteil), Z2 = 300.\n\nBottom-up auflösen:\n\n1. **Z2**: 300 + 1·500 = **800 ME**.\n2. **Z1**: 200 + 2·500 + 1·800 = **2.000 ME**.\n3. **R1**: 4·2.000 + 1·500 = **8.500 ME**.\n4. **R2**: 1·2.000 + 3·800 + 3·500 = **5.900 ME**.\n5. **R3**: 2·2.000 + 2·800 + 2·500 = **6.600 ME**.\n\nGesamtbedarfsvektor: (8500; 5900; 6600; 2000; 800; 500) für (R1, R2, R3, Z1, Z2, X). Mit Lagerbestand 900 ME bei Z2 sinkt der Nettoprimärbedarf von Z2 auf 300 − 900 = −600; negativ heißt: Der Bestand deckt den Bruttoprimärbedarf, der Nettoprimärbedarf ist null, und in der Umlage wird max(0; −600) = 0 weitergereicht.\n\n## Klausurfalle\n\nDer Primärbedarf von Baugruppen (hier Z1 = 200, Z2 = 300) wird leicht übersehen. Ein Lagerbestand wirkt **nur** am betroffenen Knoten, nicht auf dessen Sekundärbedarf – die 900 ME Z2 senken zwar den Z2-Bedarf, nicht aber den Bedarf an Z1, der in Z2 steckt. Bei der Mengenübersichtsstückliste müssen die Mengen kumuliert werden, sonst stimmt der Gesamtverbrauch nicht.",
+   "check": [
+    {
+     "q": "Definition Nettoprimärbedarf?",
+     "a": "Bruttoprimärbedarf minus verfügbare Lagerbestände."
+    },
+    {
+     "q": "X = 500, Z1 = 200, Z2 = 300; je X 2 Z1 und 1 Z2; je Z2 1 Z1. Wie hoch ist der Gesamtbedarf an Z1?",
+     "a": "Z2 = 300 + 500 = 800; Z1 = 200 + 2·500 + 1·800 = 2.000 ME."
+    },
+    {
+     "q": "Wie lautet der Gesamtbedarfsvektor für R1, R2, R3 im Beispiel (je Z1: 4/1/2, je Z2: 3 R2/2 R3, je X: 1 R1/3 R2/2 R3)?",
+     "a": "R1 = 4·2000 + 500 = 8.500; R2 = 2000 + 3·800 + 3·500 = 5.900; R3 = 2·2000 + 2·800 + 2·500 = 6.600 ME."
+    },
+    {
+     "q": "Welche Stückliste enthält nur die direkt in ein Erzeugnis eingehenden Bestandteile?",
+     "a": "Die Baukastenstückliste."
+    },
+    {
+     "q": "Was bedeutet ein negativer Nettoprimärbedarf von Z2 in Höhe von −600 ME?",
+     "a": "Der Lagerbestand (900 ME) übersteigt den Bruttoprimärbedarf (300 ME); es wird nichts nachgefertigt, in der Umlage wird der Bedarf mit 0 angesetzt."
+    }
+   ],
+   "sources": [
+    "EP_WS26_27_V5.pdf S. 150–165",
+    "Aufgabensammlung_Produktion_WS26.pdf Aufgaben 10–11"
+   ]
+  },
+  {
+   "id": "produktion-u08",
+   "title": "Bestellmengenplanung: Grundmodell, Rabatte, variierender Bedarf",
+   "hours": 1.75,
+   "goals": [
+    "Die klassische Bestellmenge und die minimalen Kosten berechnen",
+    "Bestellmengenabhängige Preise (Rabattstufen) in die Optimierung einbeziehen",
+    "Silver-Meal-Heuristik und Part-Period-Algorithmus auf einen Bedarfsverlauf anwenden"
+   ],
+   "nuggets": [
+    {
+     "title": "Kostenfunktion",
+     "text": "K(r) = kL·r/2 + kB·B/r; dabei ist kL = kLm + z·q der Lagerhaltungskostensatz je ME und Planungszeitraum (physisch plus Kapitalbindung)."
+    },
+    {
+     "title": "Optimale Bestellmenge",
+     "text": "r_opt = Wurzel aus (2·kB·B / kL); Bestellhäufigkeit n_opt = B/r_opt."
+    },
+    {
+     "title": "Rabattstufen",
+     "text": "q(r) springt, kL(r) = kLm + z·q(r); das Einkaufsvolumen KEV = q(r)·B wird entscheidungsrelevant. Höchste Klasse auf Zulässigkeit prüfen, dann Kosten an der Sprungstelle vergleichen."
+    },
+    {
+     "title": "Silver-Meal",
+     "text": "Die durchschnittlichen Kosten je Periode k_b,l = (kB + kL·Σ(t−b)·B_t)/(l−b+1) werden minimiert: einbeziehen, solange sie sinken."
+    },
+    {
+     "title": "Part-Period",
+     "text": "Einbeziehen, solange die kumulierten Lagerhaltungskosten kL·Σ(t−b)·B_t die Bestellkosten kB nicht übersteigen (bzw. die Periodenzahl das Verhältnis kB/kL nicht übersteigt)."
+    }
+   ],
+   "content_md": "## Grundmodell der optimalen Bestellmenge\n\nPrämissen: ein Gut, zeitpunktgeballter Lagerzugang, kontinuierliche Nachfrage mit konstantem Bedarf, keine Fehlmengen, keine Kapazitätsbeschränkungen, deterministische Daten, keine Sicherheitsbestände. Der Lagerbestand sinkt linear von r auf 0, der Durchschnittsbestand ist r/2.\n\n**Kostenfunktion:** K(r) = kL·r/2 + kB·B/r mit kL = kLm + z·q (physischer Lagerkostensatz plus Zinszins auf den Einkaufspreis). Ableitung null setzen liefert\n\n**r_opt = Wurzel(2·kB·B / kL)**, n_opt = B/r_opt, K_min = r_opt/2·kL + kB·B/r_opt.\n\n## Durchgerechnetes Beispiel\n\nB = 80.000 ME, q = 5 GE/ME, kB = 7 GE/Bestellung, z = 10 % (0,1) je Planungsperiode, kLm = 0,6 GE/(ME·Periode).\n\n- kL = 0,6 + 0,1·5 = **1,1** GE/ME.\n- r_opt = Wurzel(2·7·80.000 / 1,1) = **1.009,05 ME**; n_opt = 80.000/1.009,05 = **79,28**;\n- K_min = 1.009,05/2·1,1 + 7·80.000/1.009,05 = 554,98 + 554,98 = **1.109,96 GE**.\n\n## Bestellmengenabhängige Preise\n\nAb 1.000 ME gibt es 2 % Rabatt (q = 4,90), ab 3.000 ME 2,5 % (q = 4,875); damit kL = 1,09 bzw. 1,0875. Vorgehen: (1) höchste Klasse prüfen: r = Wurzel(2·7·80.000/1,0875) = 1.014,83 < 3.000 → unzulässig; (2) nächste Klasse: r = Wurzel(2·7·80.000/1,09) = 1.013,67, liegt in [1.000; 3.000) → zulässig; (3) Sprungstelle 3.000 vergleichen:\n\n- r = 1.013,67: KL = 552,45; KB = 552,45; KEV = 4,90·80.000 = 392.000 → **393.104,90 GE**\n- r = 3.000: KL = 1.631,25; KB = 186,67; KEV = 4,875·80.000 = 390.000 → **391.817,92 GE**\n\nAlso ist r = 3.000 ME optimal – der Rabatt auf das gesamte Einkaufsvolumen schlägt die höheren Lagerkosten.\n\n## Variierender Bedarf\n\nBei schwankendem Periodenbedarf B_t ist das Problem dynamisch (Bestellvariable, Lagerbilanz L_t−1 + r_t − L_t = B_t). Zwei Heuristiken:\n\n**Part-Period-Algorithmus** (Beispiel B = 100, 80, 90, 100, 10; kB = 1.000; kL = 10): Vergleichsgröße kB/kL = 100. Ab Periode 1: 0 ≤ 100, dann 1·80 = 80 ≤ 100, dann 80 + 2·90 = 260 > 100 → r1 = 180. Ab Periode 3: 1·100 = 100 ≤ 100, dann 100 + 2·10 = 120 > 100 → r3 = 190; r5 = 10. Kosten = 3·1.000 + 80·10 + 100·10 = **4.800 GE**.\n\n**Silver-Meal** (gleiche Daten): Kosten je Periode: l = 1: 1.000; l = 2: (1.000 + 10·80)/2 = 900 (sinkt); l = 3: (1.000 + 10·(80 + 180))/3 = 1.200 (steigt) → r1 = 180. Ab Periode 3: l = 4: 1.000; l = 5: (1.000 + 10·(100 + 20))/3 = 733,33 → r3 = 200. Kosten = 1.000 + 800 + 1.000 + 1.200 = **4.000 GE**.\n\n## Klausurfalle\n\nBeim Rabatt die Sprungstelle immer mit **Gesamtkosten inklusive KEV** vergleichen, nicht nur mit den Lager- und Bestellkosten. kL enthält die Kapitalbindung z·q – wird der Rabatt gewährt, sinkt auch kL. Bei variierendem Bedarf läuft die Periodenzählung ab der Bestellperiode (t − b), und die letzte Periode, die die Grenze überschreitet, kommt nicht mehr in das Los.",
+   "check": [
+    {
+     "q": "B = 80.000, kB = 7, q = 5, z = 0,1, kLm = 0,6. Wie lautet r_opt?",
+     "a": "kL = 0,6 + 0,5 = 1,1; r_opt = Wurzel(2·7·80.000/1,1) = 1.009,05 ME."
+    },
+    {
+     "q": "Warum ist die höchste Rabattklasse hier unzulässig?",
+     "a": "r_opt = 1.014,83 liegt unter der erforderlichen Mindestmenge von 3.000 ME."
+    },
+    {
+     "q": "B = 100, 80, 90, 100, 10; kB = 1.000; kL = 10. Welche Lose bildet der Part-Period-Algorithmus?",
+     "a": "r1 = 180 (Periode 1–2), r3 = 190 (Periode 3–4), r5 = 10; Gesamtkosten 4.800 GE."
+    },
+    {
+     "q": "Was unterscheidet Silver-Meal vom Part-Period-Algorithmus?",
+     "a": "Silver-Meal minimiert die durchschnittlichen Kosten je Periode, Part-Period vergleicht die kumulierten Lagerkosten mit den Bestellkosten (kB/kL)."
+    },
+    {
+     "q": "Wie hoch sind die Lagerhaltungskosten je ME, wenn kLm = 0,6, z = 0,1 und q = 5 GE? ",
+     "a": "kL = 0,6 + 0,1·5 = 1,1 GE je ME und Planungszeitraum."
+    }
+   ],
+   "sources": [
+    "EP_WS26_27_V6.pdf S. 166–189",
+    "Aufgabensammlung_Produktion_WS26.pdf Aufgaben 12–14"
+   ]
+  },
+  {
+   "id": "produktion-u09",
+   "title": "Fertigungslosgrößenplanung bei endlicher Produktionsgeschwindigkeit",
+   "hours": 1.5,
+   "goals": [
+    "Offene und geschlossene Fertigung sowie Staulager und Zerreißlager unterscheiden",
+    "Lagerhaltungskosten je Los und die optimale Losgröße herleiten",
+    "Losgröße, Loshäufigkeit, Produktions-, Verbrauchs- und Stillstandszeit berechnen"
+   ],
+   "nuggets": [
+    {
+     "title": "Lagertypen",
+     "text": "Offene Fertigung gibt jede ME sofort weiter, geschlossene erst das komplette Los. Bei xp > xv entsteht ein Staulager (Lmax = x·(1 − xv/xp)), bei xv > xp ein Zerreißlager."
+    },
+    {
+     "title": "Kostenfunktion offen",
+     "text": "K(x) = x/2·(1/xv − 1/xp)·cL·B + kR·B/x; daraus x_opt = Wurzel(2·kR / ((1/xv − 1/xp)·cL))."
+    },
+    {
+     "title": "Kostenfunktion geschlossen",
+     "text": "Lmax = x, Lagerspanne tp + tv: K(x) = x/2·(1/xv + 1/xp)·cL·B + kR·B/x – im Nenner steht ein Plus."
+    },
+    {
+     "title": "Zeiten",
+     "text": "t_p = x/xp, t_v = x/xv, t_f = t_v − t_p; Loshäufigkeit n = B/x_opt mit B = xv·T."
+    },
+    {
+     "title": "Kosten je Los",
+     "text": "K_L,Los = Lmax/2·t_v·cL (offen) bzw. Lmax/2·(t_p + t_v)·cL (geschlossen); Gesamtkosten = (K_L,Los + kR)·n."
+    }
+   ],
+   "content_md": "## Fertigungslose und Lagertypen\n\nIn der Serien- und Sortenfertigung wird losweise produziert: Ein Los ist die Menge, die ohne Unterbrechung gefertigt wird. Große Lose sparen Rüstvorgänge, verursachen aber hohe Lagerbestände – gesucht ist die kostenminimale Losgröße.\n\n- **Offene Fertigung:** jede gefertigte ME wird sofort an die nächste Stufe weitergegeben.\n- **Geschlossene Fertigung:** Weitergabe erst, wenn das komplette Los fertig ist.\n- Bei Produktionsrate xp > Verbrauchsrate xv entsteht ein **Staulager**, sonst ein **Zerreißlager**. Bei endlicher Produktionsgeschwindigkeit baut sich der Bestand nur während tp mit (xp − xv) auf.\n\n## Formeln\n\n**Offenes Staulager:** Lmax = tp·(xp − xv) = x·(1 − xv/xp); tv = x/xv.\n\nK_L,Los = Lmax/2·tv·cL = x²/2·(1/xv − 1/xp)·cL; mit n = B/x: K_L = x/2·(1/xv − 1/xp)·cL·B.\n\nK(x) = x/2·(1/xv − 1/xp)·cL·B + kR·B/x → **x_opt = Wurzel(2·kR / ((1/xv − 1/xp)·cL))**.\n\n**Geschlossenes Staulager:** Lmax = x, Lagerspanne tp + tv → K(x) = x/2·(1/xv + 1/xp)·cL·B + kR·B/x → x_opt mit (1/xv + 1/xp) im Nenner.\n\n## Durchgerechnetes Beispiel (offen)\n\nxp = 200 ME/ZE, xv = 120 ME/ZE, cL = 0,1 GE/(ME·ZE), kR = 80 GE, T = 100 ZE, B = xv·T = 12.000 ME.\n\n- x_opt = Wurzel(2·80 / ((1/120 − 1/200)·0,1)) = Wurzel(160 / 0,003333) = **692,82 ME**.\n- n_opt = 12.000/692,82 = **17,32**;\n- t_p = 692,82/200 = **3,46 ZE**; t_v = 692,82/120 = **5,77 ZE**; t_f = 5,77 − 3,46 = **2,31 ZE**.\n- K_L,Los = (200 − 120)·3,46/2 · 5,77·0,1 ≈ 80 GE; K_Los = 80 + 80 = 160 GE; Gesamtkosten = 160·17,32 = **2.771 GE**.\n\n## Durchgerechnetes Beispiel (geschlossen)\n\nxp = 50, xv = 20, cL = 4, kR = 1.000, T = 1 (B = 20):\n\n- x_opt = Wurzel(2.000 / ((1/20 + 1/50)·4)) = **84,52 ME**; t_p = 1,69; t_v = 4,23; t_f = 2,54;\n- K_L,Los = 84,52/2·(1,69 + 4,23)·4 = **1.000 GE**; K_Los = 2.000 GE; n_opt = 20/84,52 = 0,2366; Gesamtkosten = **473 GE**.\n\n## Klausurfalle\n\nIm offenen Staulager ist Lmax **kleiner** als x (Faktor 1 − xv/xp), im geschlossenen gilt Lmax = x – das Vorzeichen im Nenner der Optimalformel entscheidet über „minus“ (offen) oder „plus“ (geschlossen). Rüstkosten fallen einmal je Los an (kR), Lagerhaltungskosten je ME und ZE (cL); wer kR mit der Auflagehäufigkeit multipliziert und zusätzlich in K_Los addiert, zählt doppelt. Bei xv > xp (Zerreißlager) müssen die Formeln angepasst werden – die Lagerreichweite ist dann kürzer als die Produktionszeit.",
+   "check": [
+    {
+     "q": "xp = 200, xv = 120, cL = 0,1, kR = 80. Wie lautet x_opt im offenen Staulager?",
+     "a": "x_opt = Wurzel(160 / ((1/120 − 1/200)·0,1)) = 692,82 ME."
+    },
+    {
+     "q": "Wie hoch sind Produktions-, Verbrauchs- und Stillstandszeit für dieses Los?",
+     "a": "t_p = 692,82/200 = 3,46; t_v = 692,82/120 = 5,77; t_f = 2,31 ZE."
+    },
+    {
+     "q": "Was unterscheidet offene von geschlossener Fertigung?",
+     "a": "Offen: jede ME geht sofort zur nächsten Stufe; geschlossen: Weitergabe erst nach Fertigstellung des kompletten Loses (Lmax = x)."
+    },
+    {
+     "q": "Warum lautet die Formel im geschlossenen Staulager mit Pluszeichen?",
+     "a": "Weil der Bestand über tp + tv liegt (Lmax = x), nicht nur über tv; daraus folgt 1/xv + 1/xp."
+    },
+    {
+     "q": "Welcher Lagertyp liegt vor, wenn xv > xp?",
+     "a": "Ein Zerreißlager: Der Verbrauch läuft schneller als die Produktion, der Bestand wird sofort abgebaut."
+    }
+   ],
+   "sources": [
+    "EP_WS26_27_V7.pdf S. 190–205",
+    "Aufgabensammlung_Produktion_WS26.pdf Aufgabe 15"
+   ]
+  },
+  {
+   "id": "produktion-u10",
+   "title": "Ablaufplanung: Prioritätsregeln, Johnson-Verfahren, Gantt-Diagramm",
+   "hours": 1.5,
+   "goals": [
+    "Die drei Zeitzielgrößen der Ablaufplanung unterscheiden",
+    "Auftragsfolgen nach FCFS, SPT und EDD aufstellen und Durchlaufzeiten/Verspätungen berechnen",
+    "Das Johnson-Verfahren auf Zwei- und reduzierte Drei-Maschinen-Probleme anwenden und die Zykluszeit bestimmen"
+   ],
+   "nuggets": [
+    {
+     "title": "Zeitziele",
+     "text": "Gesamtdurchlaufzeit = Summe der Auftragsdurchlaufzeiten; Zykluszeit = längste Durchlaufzeit (Fertigstellung des letzten Auftrags); Terminüberschreitung = Verspätung je Auftrag."
+    },
+    {
+     "title": "Prioritätsregeln",
+     "text": "FCFS (Eintreffreihenfolge), SPT (kürzeste Bearbeitungszeit zuerst), EDD (frühester Liefertermin zuerst) – heuristisch, keine Optimalitätsgarantie."
+    },
+    {
+     "title": "Johnson",
+     "text": "Kleinste Bearbeitungszeit der Matrix suchen: gehört sie zu M1, Auftrag nach vorn; gehört sie zu M2, nach hinten. Matrix reduzieren und wiederholen."
+    },
+    {
+     "title": "Johnson 3 Maschinen",
+     "text": "Optimalitätsgarantie nur bei tp2,max ≤ tp1,min oder tp2,max ≤ tp3,min; dann modifizierte Zeiten tp1* = tp1 + tp2 und tp3* = tp3 + tp2."
+    },
+    {
+     "title": "Zykluszeit",
+     "text": "Aus der kumulierten Bearbeitungszeitmatrix: c(M1) aufsummieren, c(M2) = max(c(M1); c(M2) vorher) + t2."
+    }
+   ],
+   "content_md": "## Gegenstand und Ziele\n\nDie Ablaufplanung ordnet Aufträge Maschinen zu. Betrachtet wird der **Flow Shop**: Jeder Auftrag wird auf jeder Maschine genau einmal bearbeitet, in identischer Maschinenfolge M1 – M2 – … – MI, und ohne Überholen (identische Auftragsfolge auf allen Maschinen). Kostenziele (Rüst-, Verzugs-, Kapitalbindungskosten) werden durch Zeitzielgrößen ersetzt:\n\n- **Gesamtdurchlaufzeit:** Summe der Durchlaufzeiten aller Aufträge.\n- **Zykluszeit:** Zeitspanne bis zur Fertigstellung des letzten Auftrags (= längste Durchlaufzeit).\n- **Terminüberschreitung:** Summe der Verspätungen gegenüber Lieferterminen.\n\n## Reihenfolgeplanung bei einer Maschine\n\n| Regel | Auswahl |\n|---|---|\n| FCFS | Reihenfolge des Eintreffens |\n| SPT | kürzeste Bearbeitungszeit zuerst |\n| EDD | frühester Liefertermin zuerst |\n\n**Beispiel:** Aufträge A (6 ZE, Termin 8), B (2, 6), C (8, 18), D (3, 15), E (9, 23).\n\n- FCFS (A-B-C-D-E): Durchlaufzeiten 6, 8, 16, 19, 28 → Summe **77**, Verspätungen 0+2+0+4+5 = **11**.\n- SPT (B-D-A-C-E): 2, 5, 11, 19, 28 → Summe **65**, Verspätungen 0+0+3+1+5 = **9**.\n- EDD (B-A-D-C-E): 2, 8, 11, 19, 28 → Summe **68**, Verspätungen 0+0+0+1+5 = **6**.\n\nSPT minimiert die Gesamtdurchlaufzeit, EDD die (maximale) Verspätung – beides sind heuristische Regeln.\n\n## Mehr-Maschinen-Problem: Johnson\n\nZiel: Minimierung der Zykluszeit bei zwei Maschinen. Algorithmus: kleinste Zeit der Matrix suchen; liegt sie auf M1, Auftrag an die erste freie Position vorn; liegt sie auf M2, an die letzte freie Position hinten; Zeile streichen und wiederholen.\n\n**Beispiel:** A (9; 2), B (1; 8), C (6; 5), D (3; 10), E (12; 4). Kleinste Zeit 1 bei B/M1 → vorn; dann 2 bei A/M2 → hinten; 3 bei D/M1 → zweite Position; 4 bei E/M2 → vorletzte; C bleibt in der Mitte: **B–D–C–E–A**. Kumulierte Zeiten: M1 1, 4, 10, 22, 31; M2 9, 19, 24, 28, 33 → **Zykluszeit 33 ZE**.\n\nDie Prioritätsregel „kürzeste Gesamtbearbeitungszeit“ ergibt hier B–A–C–D–E mit Zykluszeit 35 ZE – also schlechter als Johnson.\n\nFür drei Maschinen gilt Johnsons Optimalität nur, wenn tp2,max ≤ tp1,min oder tp2,max ≤ tp3,min; dann setzt man tp1* = tp1 + tp2 und tp3* = tp3 + tp2 und rechnet wie für zwei Maschinen (Beispiel: D–A–B–C, Zykluszeit 35 ZE, Bedingung 8 ≤ 3 bzw. 8 ≤ 5 nicht erfüllt → keine Garantie).\n\nGantt-Diagramme zeigen auftragsorientiert die Wartezeiten und maschinenorientiert die Leerzeiten; die Zykluszeit ist der rechte Endpunkt der letzten Maschine.\n\n## Klausurfalle\n\nSPT minimiert die **Summe** der Durchlaufzeiten, nicht die Zykluszeit – bei einer Maschine ist die Zykluszeit für jede Reihenfolge gleich der Summe der Bearbeitungszeiten (hier 28 ZE). Bei Johnson die Zuordnung genau lesen: M1 → nach vorn, M2 → nach hinten; wer vertauscht, erhält eine schlechte Folge. Die Optimalitätsbedingung für drei Maschinen immer explizit prüfen und das Ergebnis sonst nur als Heuristik bezeichnen. „Kürzeste Gesamtbearbeitungszeit“ (Summe über alle Maschinen) ist nicht dasselbe wie SPT (nur betrachtete Maschine).",
+   "check": [
+    {
+     "q": "Aufträge A (6, Termin 8), B (2, 6), C (8, 18), D (3, 15), E (9, 23). Welche Reihenfolge und Gesamtdurchlaufzeit ergibt SPT?",
+     "a": "B-D-A-C-E; Durchlaufzeiten 2, 5, 11, 19, 28 → Summe 65 ZE."
+    },
+    {
+     "q": "Welche Reihenfolge ergibt EDD und wie hoch ist die Gesamtverspätung?",
+     "a": "B-A-D-C-E; Verspätungen 0, 0, 0, 1, 5 → Summe 6 ZE."
+    },
+    {
+     "q": "Wie lautet die Johnson-Reihenfolge für A (9; 2), B (1; 8), C (6; 5), D (3; 10), E (12; 4)?",
+     "a": "B-D-C-E-A (1 auf M1 → vorn, 2 auf M2 → hinten, 3 auf M1 → zweite, 4 auf M2 → vorletzte)."
+    },
+    {
+     "q": "Welche Zykluszeit ergibt sich für B-D-C-E-A?",
+     "a": "Kumulierte M1: 1, 4, 10, 22, 31; M2: 9, 19, 24, 28, 33 → 33 ZE."
+    },
+    {
+     "q": "Unter welcher Bedingung liefert Johnson bei drei Maschinen eine optimale Reihenfolge?",
+     "a": "Wenn tp2,max ≤ tp1,min oder tp2,max ≤ tp3,min; dann mit tp1* = tp1 + tp2 und tp3* = tp3 + tp2 arbeiten."
+    }
+   ],
+   "sources": [
+    "EP_WS26_27_V8.pdf S. 206–225",
+    "Aufgabensammlung_Produktion_WS26.pdf Aufgabe 16"
+   ]
+  }
+ ]
+}

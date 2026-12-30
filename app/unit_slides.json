@@ -1,0 +1,1594 @@
+{
+ "gbas-u01": [
+  {
+   "deck": "gbas-01",
+   "page": 14,
+   "title": "Gastvortrag GBAWS 2025 07",
+   "kind": "Begleitmaterial",
+   "score": 12.68
+  },
+  {
+   "deck": "gbas-09",
+   "page": 2,
+   "title": "Klickanleitung LN Serviceprozess 040725 SoSe25",
+   "kind": "Begleitmaterial",
+   "score": 8.83
+  }
+ ],
+ "gbas-u02": [
+  {
+   "deck": "gbas-02",
+   "page": 3,
+   "title": "Intro CO",
+   "kind": "Vorlesung",
+   "score": 16.4
+  },
+  {
+   "deck": "gbas-04",
+   "page": 2,
+   "title": "Intro PP",
+   "kind": "Vorlesung",
+   "score": 15.23
+  },
+  {
+   "deck": "gbas-11",
+   "page": 4,
+   "title": "MM Foliensatz",
+   "kind": "Vorlesung",
+   "score": 14.4
+  }
+ ],
+ "gbas-u03": [
+  {
+   "deck": "gbas-03",
+   "page": 2,
+   "title": "Intro FI",
+   "kind": "Vorlesung",
+   "score": 14.68
+  },
+  {
+   "deck": "gbas-06",
+   "page": 26,
+   "title": "Intro S4HANA Using Global Bike Case Study FI-AP de v4.3",
+   "kind": "Vorlesung",
+   "score": 7.9
+  }
+ ],
+ "gbas-u04": [
+  {
+   "deck": "gbas-02",
+   "page": 5,
+   "title": "Intro CO",
+   "kind": "Vorlesung",
+   "score": 19.2
+  }
+ ],
+ "gbas-u05": [
+  {
+   "deck": "gbas-05",
+   "page": 34,
+   "title": "Intro S4HANA Using Global Bike Case Study CO-CCA de v4.3",
+   "kind": "Vorlesung",
+   "score": 9.28
+  }
+ ],
+ "gbas-u06": [
+  {
+   "deck": "gbas-11",
+   "page": 5,
+   "title": "MM Foliensatz",
+   "kind": "Vorlesung",
+   "score": 11.72
+  },
+  {
+   "deck": "gbas-08",
+   "page": 9,
+   "title": "Intro SD",
+   "kind": "Vorlesung",
+   "score": 9.59
+  },
+  {
+   "deck": "gbas-10",
+   "page": 18,
+   "title": "MM Fallstudie",
+   "kind": "Begleitmaterial",
+   "score": 8.26
+  }
+ ],
+ "gbas-u07": [
+  {
+   "deck": "gbas-10",
+   "page": 33,
+   "title": "MM Fallstudie",
+   "kind": "Begleitmaterial",
+   "score": 8.47
+  },
+  {
+   "deck": "gbas-12",
+   "page": 25,
+   "title": "SD Fallstudie",
+   "kind": "Begleitmaterial",
+   "score": 5.75
+  },
+  {
+   "deck": "gbas-06",
+   "page": 26,
+   "title": "Intro S4HANA Using Global Bike Case Study FI-AP de v4.3",
+   "kind": "Vorlesung",
+   "score": 5.11
+  }
+ ],
+ "gbas-u08": [
+  {
+   "deck": "gbas-08",
+   "page": 3,
+   "title": "Intro SD",
+   "kind": "Vorlesung",
+   "score": 13.57
+  },
+  {
+   "deck": "gbas-12",
+   "page": 23,
+   "title": "SD Fallstudie",
+   "kind": "Begleitmaterial",
+   "score": 9.31
+  },
+  {
+   "deck": "gbas-10",
+   "page": 34,
+   "title": "MM Fallstudie",
+   "kind": "Begleitmaterial",
+   "score": 6.81
+  }
+ ],
+ "gbas-u09": [
+  {
+   "deck": "gbas-04",
+   "page": 7,
+   "title": "Intro PP",
+   "kind": "Vorlesung",
+   "score": 17.18
+  }
+ ],
+ "infi-u01": [
+  {
+   "deck": "infi-02",
+   "page": 16,
+   "title": "02 Investition Finanzierung",
+   "kind": "Vorlesung",
+   "score": 8.2
+  },
+  {
+   "deck": "infi-04",
+   "page": 3,
+   "title": "04 Investition Finanzierung",
+   "kind": "Vorlesung",
+   "score": 5.5
+  },
+  {
+   "deck": "infi-03",
+   "page": 22,
+   "title": "03 Investition Finanzierung",
+   "kind": "Vorlesung",
+   "score": 5.3
+  }
+ ],
+ "infi-u02": [
+  {
+   "deck": "infi-05",
+   "page": 13,
+   "title": "05 Investition Finanzierung",
+   "kind": "Vorlesung",
+   "score": 5.49
+  },
+  {
+   "deck": "infi-03",
+   "page": 15,
+   "title": "03 Investition Finanzierung",
+   "kind": "Vorlesung",
+   "score": 5.21
+  },
+  {
+   "deck": "infi-07",
+   "page": 7,
+   "title": "07 Investition Finanzierung",
+   "kind": "Vorlesung",
+   "score": 4.07
+  }
+ ],
+ "infi-u03": [
+  {
+   "deck": "infi-05",
+   "page": 34,
+   "title": "05 Investition Finanzierung",
+   "kind": "Vorlesung",
+   "score": 7.06
+  },
+  {
+   "deck": "infi-06",
+   "page": 38,
+   "title": "06 Investition Finanzierung",
+   "kind": "Vorlesung",
+   "score": 3.55
+  }
+ ],
+ "infi-u04": [
+  {
+   "deck": "infi-09",
+   "page": 17,
+   "title": "09 Investition Finanzierung",
+   "kind": "Vorlesung",
+   "score": 4.07
+  },
+  {
+   "deck": "infi-08",
+   "page": 34,
+   "title": "08 Investition Finanzierung",
+   "kind": "Vorlesung",
+   "score": 3.32
+  },
+  {
+   "deck": "infi-05",
+   "page": 13,
+   "title": "05 Investition Finanzierung",
+   "kind": "Vorlesung",
+   "score": 3.0
+  }
+ ],
+ "infi-u05": [
+  {
+   "deck": "infi-06",
+   "page": 12,
+   "title": "06 Investition Finanzierung",
+   "kind": "Vorlesung",
+   "score": 4.69
+  },
+  {
+   "deck": "infi-05",
+   "page": 13,
+   "title": "05 Investition Finanzierung",
+   "kind": "Vorlesung",
+   "score": 4.35
+  },
+  {
+   "deck": "infi-07",
+   "page": 8,
+   "title": "07 Investition Finanzierung",
+   "kind": "Vorlesung",
+   "score": 3.01
+  }
+ ],
+ "infi-u06": [
+  {
+   "deck": "infi-06",
+   "page": 31,
+   "title": "06 Investition Finanzierung",
+   "kind": "Vorlesung",
+   "score": 5.81
+  },
+  {
+   "deck": "infi-08",
+   "page": 34,
+   "title": "08 Investition Finanzierung",
+   "kind": "Vorlesung",
+   "score": 4.3
+  },
+  {
+   "deck": "infi-05",
+   "page": 9,
+   "title": "05 Investition Finanzierung",
+   "kind": "Vorlesung",
+   "score": 3.67
+  }
+ ],
+ "infi-u07": [
+  {
+   "deck": "infi-07",
+   "page": 28,
+   "title": "07 Investition Finanzierung",
+   "kind": "Vorlesung",
+   "score": 8.87
+  },
+  {
+   "deck": "infi-08",
+   "page": 9,
+   "title": "08 Investition Finanzierung",
+   "kind": "Vorlesung",
+   "score": 4.48
+  }
+ ],
+ "infi-u08": [
+  {
+   "deck": "infi-07",
+   "page": 21,
+   "title": "07 Investition Finanzierung",
+   "kind": "Vorlesung",
+   "score": 5.34
+  },
+  {
+   "deck": "infi-08",
+   "page": 4,
+   "title": "08 Investition Finanzierung",
+   "kind": "Vorlesung",
+   "score": 5.2
+  },
+  {
+   "deck": "infi-04",
+   "page": 26,
+   "title": "04 Investition Finanzierung",
+   "kind": "Vorlesung",
+   "score": 4.82
+  }
+ ],
+ "infi-u09": [
+  {
+   "deck": "infi-09",
+   "page": 36,
+   "title": "09 Investition Finanzierung",
+   "kind": "Vorlesung",
+   "score": 5.2
+  },
+  {
+   "deck": "infi-10",
+   "page": 17,
+   "title": "10 Investition Finanzierung",
+   "kind": "Vorlesung",
+   "score": 4.66
+  },
+  {
+   "deck": "infi-03",
+   "page": 26,
+   "title": "03 Investition Finanzierung",
+   "kind": "Vorlesung",
+   "score": 4.47
+  }
+ ],
+ "infi-u10": [
+  {
+   "deck": "infi-10",
+   "page": 26,
+   "title": "10 Investition Finanzierung",
+   "kind": "Vorlesung",
+   "score": 6.07
+  },
+  {
+   "deck": "infi-11",
+   "page": 22,
+   "title": "11 Investition Finanzierung",
+   "kind": "Vorlesung",
+   "score": 5.72
+  },
+  {
+   "deck": "infi-02",
+   "page": 6,
+   "title": "02 Investition Finanzierung",
+   "kind": "Vorlesung",
+   "score": 3.74
+  }
+ ],
+ "infi-u11": [
+  {
+   "deck": "infi-11",
+   "page": 22,
+   "title": "11 Investition Finanzierung",
+   "kind": "Vorlesung",
+   "score": 5.21
+  },
+  {
+   "deck": "infi-10",
+   "page": 41,
+   "title": "10 Investition Finanzierung",
+   "kind": "Vorlesung",
+   "score": 3.13
+  },
+  {
+   "deck": "infi-01",
+   "page": 43,
+   "title": "01 Investition Finanzierung",
+   "kind": "Vorlesung",
+   "score": 2.66
+  }
+ ],
+ "infi-u12": [
+  {
+   "deck": "infi-12",
+   "page": 39,
+   "title": "12 Investition Finanzierung",
+   "kind": "Vorlesung",
+   "score": 3.88
+  },
+  {
+   "deck": "infi-04",
+   "page": 14,
+   "title": "04 Investition Finanzierung",
+   "kind": "Vorlesung",
+   "score": 3.31
+  },
+  {
+   "deck": "infi-11",
+   "page": 6,
+   "title": "11 Investition Finanzierung",
+   "kind": "Vorlesung",
+   "score": 2.55
+  }
+ ],
+ "infi-u13": [
+  {
+   "deck": "infi-11",
+   "page": 23,
+   "title": "11 Investition Finanzierung",
+   "kind": "Vorlesung",
+   "score": 4.39
+  },
+  {
+   "deck": "infi-06",
+   "page": 12,
+   "title": "06 Investition Finanzierung",
+   "kind": "Vorlesung",
+   "score": 3.49
+  },
+  {
+   "deck": "infi-08",
+   "page": 16,
+   "title": "08 Investition Finanzierung",
+   "kind": "Vorlesung",
+   "score": 3.06
+  }
+ ],
+ "jahresabschluss-u01": [
+  {
+   "deck": "jahresabschluss-09",
+   "page": 13,
+   "title": "vl jahresabschluss sose2026 foliensatz",
+   "kind": "Vorlesung",
+   "score": 10.49
+  }
+ ],
+ "jahresabschluss-u02": [
+  {
+   "deck": "jahresabschluss-09",
+   "page": 21,
+   "title": "vl jahresabschluss sose2026 foliensatz",
+   "kind": "Vorlesung",
+   "score": 11.26
+  }
+ ],
+ "jahresabschluss-u03": [
+  {
+   "deck": "jahresabschluss-09",
+   "page": 30,
+   "title": "vl jahresabschluss sose2026 foliensatz",
+   "kind": "Vorlesung",
+   "score": 11.05
+  }
+ ],
+ "jahresabschluss-u04": [
+  {
+   "deck": "jahresabschluss-09",
+   "page": 38,
+   "title": "vl jahresabschluss sose2026 foliensatz",
+   "kind": "Vorlesung",
+   "score": 8.82
+  }
+ ],
+ "jahresabschluss-u05": [
+  {
+   "deck": "jahresabschluss-09",
+   "page": 51,
+   "title": "vl jahresabschluss sose2026 foliensatz",
+   "kind": "Vorlesung",
+   "score": 7.24
+  }
+ ],
+ "jahresabschluss-u06": [
+  {
+   "deck": "jahresabschluss-09",
+   "page": 61,
+   "title": "vl jahresabschluss sose2026 foliensatz",
+   "kind": "Vorlesung",
+   "score": 10.11
+  }
+ ],
+ "jahresabschluss-u07": [
+  {
+   "deck": "jahresabschluss-09",
+   "page": 75,
+   "title": "vl jahresabschluss sose2026 foliensatz",
+   "kind": "Vorlesung",
+   "score": 7.73
+  }
+ ],
+ "jahresabschluss-u08": [
+  {
+   "deck": "jahresabschluss-09",
+   "page": 34,
+   "title": "vl jahresabschluss sose2026 foliensatz",
+   "kind": "Vorlesung",
+   "score": 6.72
+  }
+ ],
+ "jahresabschluss-u09": [
+  {
+   "deck": "jahresabschluss-09",
+   "page": 89,
+   "title": "vl jahresabschluss sose2026 foliensatz",
+   "kind": "Vorlesung",
+   "score": 9.55
+  }
+ ],
+ "jahresabschluss-u10": [
+  {
+   "deck": "jahresabschluss-09",
+   "page": 98,
+   "title": "vl jahresabschluss sose2026 foliensatz",
+   "kind": "Vorlesung",
+   "score": 12.27
+  }
+ ],
+ "jahresabschluss-u11": [
+  {
+   "deck": "jahresabschluss-09",
+   "page": 134,
+   "title": "vl jahresabschluss sose2026 foliensatz",
+   "kind": "Vorlesung",
+   "score": 6.75
+  }
+ ],
+ "logistik-u01": [
+  {
+   "deck": "logistik-07",
+   "page": 12,
+   "title": "Präsentation EidL 2026 Teil 1",
+   "kind": "Vorlesung",
+   "score": 11.33
+  }
+ ],
+ "logistik-u02": [
+  {
+   "deck": "logistik-07",
+   "page": 49,
+   "title": "Präsentation EidL 2026 Teil 1",
+   "kind": "Vorlesung",
+   "score": 12.04
+  },
+  {
+   "deck": "logistik-08",
+   "page": 36,
+   "title": "Präsentation EidL 2026 Teil2",
+   "kind": "Vorlesung",
+   "score": 9.61
+  }
+ ],
+ "logistik-u03": [
+  {
+   "deck": "logistik-05",
+   "page": 1,
+   "title": "Factsheet 3.2 kompakt",
+   "kind": "Vorlesung",
+   "score": 24.37
+  }
+ ],
+ "logistik-u04": [
+  {
+   "deck": "logistik-08",
+   "page": 9,
+   "title": "Präsentation EidL 2026 Teil2",
+   "kind": "Vorlesung",
+   "score": 10.92
+  }
+ ],
+ "logistik-u05": [
+  {
+   "deck": "logistik-08",
+   "page": 22,
+   "title": "Präsentation EidL 2026 Teil2",
+   "kind": "Vorlesung",
+   "score": 10.0
+  }
+ ],
+ "logistik-u06": [
+  {
+   "deck": "logistik-08",
+   "page": 45,
+   "title": "Präsentation EidL 2026 Teil2",
+   "kind": "Vorlesung",
+   "score": 13.24
+  }
+ ],
+ "logistik-u07": [
+  {
+   "deck": "logistik-08",
+   "page": 54,
+   "title": "Präsentation EidL 2026 Teil2",
+   "kind": "Vorlesung",
+   "score": 14.49
+  }
+ ],
+ "logistik-u08": [
+  {
+   "deck": "logistik-09",
+   "page": 9,
+   "title": "Präsentation EidL 2026 Teil3",
+   "kind": "Vorlesung",
+   "score": 17.27
+  },
+  {
+   "deck": "logistik-07",
+   "page": 6,
+   "title": "Präsentation EidL 2026 Teil 1",
+   "kind": "Vorlesung",
+   "score": 9.72
+  }
+ ],
+ "makro-u01": [
+  {
+   "deck": "makro-10",
+   "page": 14,
+   "title": "Makro Kapitel1",
+   "kind": "Vorlesung",
+   "score": 8.42
+  },
+  {
+   "deck": "makro-16",
+   "page": 104,
+   "title": "Makro Kapitel3 ISLM Modell offene Volkswirtschaft",
+   "kind": "Vorlesung",
+   "score": 6.84
+  },
+  {
+   "deck": "makro-11",
+   "page": 29,
+   "title": "Makro Kapitel2.1 Gütermarkt",
+   "kind": "Vorlesung",
+   "score": 4.49
+  }
+ ],
+ "makro-u02": [
+  {
+   "deck": "makro-10",
+   "page": 27,
+   "title": "Makro Kapitel1",
+   "kind": "Vorlesung",
+   "score": 12.52
+  }
+ ],
+ "makro-u03": [
+  {
+   "deck": "makro-10",
+   "page": 44,
+   "title": "Makro Kapitel1",
+   "kind": "Vorlesung",
+   "score": 11.82
+  }
+ ],
+ "makro-u04": [
+  {
+   "deck": "makro-16",
+   "page": 53,
+   "title": "Makro Kapitel3 ISLM Modell offene Volkswirtschaft",
+   "kind": "Vorlesung",
+   "score": 7.09
+  },
+  {
+   "deck": "makro-11",
+   "page": 22,
+   "title": "Makro Kapitel2.1 Gütermarkt",
+   "kind": "Vorlesung",
+   "score": 6.46
+  },
+  {
+   "deck": "makro-13",
+   "page": 22,
+   "title": "Makro Kapitel2.3 IS Kurve",
+   "kind": "Vorlesung",
+   "score": 6.17
+  }
+ ],
+ "makro-u05": [
+  {
+   "deck": "makro-11",
+   "page": 28,
+   "title": "Makro Kapitel2.1 Gütermarkt",
+   "kind": "Vorlesung",
+   "score": 10.83
+  }
+ ],
+ "makro-u06": [
+  {
+   "deck": "makro-12",
+   "page": 27,
+   "title": "Makro Kapitel2.2 Geldmarkt",
+   "kind": "Vorlesung",
+   "score": 7.36
+  },
+  {
+   "deck": "makro-18",
+   "page": 22,
+   "title": "Makro Kapitel5 AS-AD-Modell",
+   "kind": "Vorlesung",
+   "score": 6.06
+  },
+  {
+   "deck": "makro-15",
+   "page": 9,
+   "title": "Makro Kapitel2.5 ISLM Gleichgewicht",
+   "kind": "Vorlesung",
+   "score": 5.68
+  }
+ ],
+ "makro-u07": [
+  {
+   "deck": "makro-13",
+   "page": 15,
+   "title": "Makro Kapitel2.3 IS Kurve",
+   "kind": "Vorlesung",
+   "score": 6.6
+  },
+  {
+   "deck": "makro-14",
+   "page": 4,
+   "title": "Makro Kapitel2.4 LM Kurve",
+   "kind": "Vorlesung",
+   "score": 5.41
+  },
+  {
+   "deck": "makro-11",
+   "page": 12,
+   "title": "Makro Kapitel2.1 Gütermarkt",
+   "kind": "Vorlesung",
+   "score": 4.97
+  }
+ ],
+ "makro-u08": [
+  {
+   "deck": "makro-15",
+   "page": 16,
+   "title": "Makro Kapitel2.5 ISLM Gleichgewicht",
+   "kind": "Vorlesung",
+   "score": 5.88
+  },
+  {
+   "deck": "makro-16",
+   "page": 44,
+   "title": "Makro Kapitel3 ISLM Modell offene Volkswirtschaft",
+   "kind": "Vorlesung",
+   "score": 5.8
+  },
+  {
+   "deck": "makro-13",
+   "page": 2,
+   "title": "Makro Kapitel2.3 IS Kurve",
+   "kind": "Vorlesung",
+   "score": 5.32
+  }
+ ],
+ "makro-u09": [
+  {
+   "deck": "makro-16",
+   "page": 6,
+   "title": "Makro Kapitel3 ISLM Modell offene Volkswirtschaft",
+   "kind": "Vorlesung",
+   "score": 16.81
+  }
+ ],
+ "makro-u10": [
+  {
+   "deck": "makro-16",
+   "page": 92,
+   "title": "Makro Kapitel3 ISLM Modell offene Volkswirtschaft",
+   "kind": "Vorlesung",
+   "score": 8.36
+  },
+  {
+   "deck": "makro-15",
+   "page": 16,
+   "title": "Makro Kapitel2.5 ISLM Gleichgewicht",
+   "kind": "Vorlesung",
+   "score": 5.93
+  },
+  {
+   "deck": "makro-12",
+   "page": 47,
+   "title": "Makro Kapitel2.2 Geldmarkt",
+   "kind": "Vorlesung",
+   "score": 4.66
+  }
+ ],
+ "makro-u11": [
+  {
+   "deck": "makro-17",
+   "page": 57,
+   "title": "Makro Kapitel4 Wachstumstheorie",
+   "kind": "Vorlesung",
+   "score": 7.48
+  }
+ ],
+ "makro-u12": [
+  {
+   "deck": "makro-17",
+   "page": 57,
+   "title": "Makro Kapitel4 Wachstumstheorie",
+   "kind": "Vorlesung",
+   "score": 8.77
+  }
+ ],
+ "makro-u13": [
+  {
+   "deck": "makro-18",
+   "page": 39,
+   "title": "Makro Kapitel5 AS-AD-Modell",
+   "kind": "Vorlesung",
+   "score": 8.64
+  },
+  {
+   "deck": "makro-19",
+   "page": 9,
+   "title": "Makro Konsultation",
+   "kind": "Vorlesung",
+   "score": 6.32
+  },
+  {
+   "deck": "makro-16",
+   "page": 44,
+   "title": "Makro Kapitel3 ISLM Modell offene Volkswirtschaft",
+   "kind": "Vorlesung",
+   "score": 4.98
+  }
+ ],
+ "privatrecht-u01": [
+  {
+   "deck": "privatrecht-33",
+   "page": 20,
+   "title": "Vorlesung 1",
+   "kind": "Vorlesung",
+   "score": 9.59
+  },
+  {
+   "deck": "privatrecht-04",
+   "page": 22,
+   "title": "Vorlesung 1",
+   "kind": "Vorlesung",
+   "score": 9.59
+  },
+  {
+   "deck": "privatrecht-21",
+   "page": 22,
+   "title": "VL 6",
+   "kind": "Vorlesung",
+   "score": 7.56
+  }
+ ],
+ "privatrecht-u02": [
+  {
+   "deck": "privatrecht-34",
+   "page": 10,
+   "title": "Vorlesung 2",
+   "kind": "Vorlesung",
+   "score": 8.82
+  },
+  {
+   "deck": "privatrecht-08",
+   "page": 10,
+   "title": "Vorlesung 2",
+   "kind": "Vorlesung",
+   "score": 8.82
+  },
+  {
+   "deck": "privatrecht-32",
+   "page": 12,
+   "title": "VL 3",
+   "kind": "Vorlesung",
+   "score": 6.39
+  }
+ ],
+ "privatrecht-u03": [
+  {
+   "deck": "privatrecht-34",
+   "page": 19,
+   "title": "Vorlesung 2",
+   "kind": "Vorlesung",
+   "score": 10.05
+  },
+  {
+   "deck": "privatrecht-08",
+   "page": 19,
+   "title": "Vorlesung 2",
+   "kind": "Vorlesung",
+   "score": 10.05
+  },
+  {
+   "deck": "privatrecht-32",
+   "page": 7,
+   "title": "VL 3",
+   "kind": "Vorlesung",
+   "score": 9.52
+  }
+ ],
+ "privatrecht-u04": [
+  {
+   "deck": "privatrecht-32",
+   "page": 11,
+   "title": "VL 3",
+   "kind": "Vorlesung",
+   "score": 12.52
+  },
+  {
+   "deck": "privatrecht-11",
+   "page": 11,
+   "title": "VL 3",
+   "kind": "Vorlesung",
+   "score": 12.52
+  },
+  {
+   "deck": "privatrecht-14",
+   "page": 2,
+   "title": "VL 4",
+   "kind": "Vorlesung",
+   "score": 11.28
+  }
+ ],
+ "privatrecht-u05": [
+  {
+   "deck": "privatrecht-32",
+   "page": 29,
+   "title": "VL 3",
+   "kind": "Vorlesung",
+   "score": 10.77
+  },
+  {
+   "deck": "privatrecht-11",
+   "page": 29,
+   "title": "VL 3",
+   "kind": "Vorlesung",
+   "score": 10.77
+  }
+ ],
+ "privatrecht-u06": [
+  {
+   "deck": "privatrecht-18",
+   "page": 3,
+   "title": "VL 5",
+   "kind": "Vorlesung",
+   "score": 9.34
+  },
+  {
+   "deck": "privatrecht-14",
+   "page": 29,
+   "title": "VL 4",
+   "kind": "Vorlesung",
+   "score": 8.88
+  },
+  {
+   "deck": "privatrecht-23",
+   "page": 12,
+   "title": "VL 7",
+   "kind": "Vorlesung",
+   "score": 5.49
+  }
+ ],
+ "privatrecht-u07": [
+  {
+   "deck": "privatrecht-21",
+   "page": 13,
+   "title": "VL 6",
+   "kind": "Vorlesung",
+   "score": 10.7
+  },
+  {
+   "deck": "privatrecht-18",
+   "page": 27,
+   "title": "VL 5",
+   "kind": "Vorlesung",
+   "score": 8.92
+  },
+  {
+   "deck": "privatrecht-33",
+   "page": 15,
+   "title": "Vorlesung 1",
+   "kind": "Vorlesung",
+   "score": 8.33
+  }
+ ],
+ "privatrecht-u08": [
+  {
+   "deck": "privatrecht-21",
+   "page": 16,
+   "title": "VL 6",
+   "kind": "Vorlesung",
+   "score": 10.37
+  },
+  {
+   "deck": "privatrecht-26",
+   "page": 30,
+   "title": "VL 8",
+   "kind": "Vorlesung",
+   "score": 10.08
+  },
+  {
+   "deck": "privatrecht-23",
+   "page": 2,
+   "title": "VL 7",
+   "kind": "Vorlesung",
+   "score": 9.02
+  }
+ ],
+ "privatrecht-u09": [
+  {
+   "deck": "privatrecht-21",
+   "page": 28,
+   "title": "VL 6",
+   "kind": "Vorlesung",
+   "score": 11.72
+  },
+  {
+   "deck": "privatrecht-23",
+   "page": 10,
+   "title": "VL 7",
+   "kind": "Vorlesung",
+   "score": 9.07
+  },
+  {
+   "deck": "privatrecht-01",
+   "page": 8,
+   "title": "VL 9",
+   "kind": "Vorlesung",
+   "score": 8.78
+  }
+ ],
+ "privatrecht-u10": [
+  {
+   "deck": "privatrecht-01",
+   "page": 11,
+   "title": "VL 9",
+   "kind": "Vorlesung",
+   "score": 11.23
+  },
+  {
+   "deck": "privatrecht-30",
+   "page": 4,
+   "title": "Vorlesung 10",
+   "kind": "Vorlesung",
+   "score": 6.97
+  },
+  {
+   "deck": "privatrecht-28",
+   "page": 4,
+   "title": "VL 10",
+   "kind": "Vorlesung",
+   "score": 6.97
+  }
+ ],
+ "privatrecht-u11": [
+  {
+   "deck": "privatrecht-30",
+   "page": 10,
+   "title": "Vorlesung 10",
+   "kind": "Vorlesung",
+   "score": 10.55
+  },
+  {
+   "deck": "privatrecht-28",
+   "page": 10,
+   "title": "VL 10",
+   "kind": "Vorlesung",
+   "score": 10.55
+  },
+  {
+   "deck": "privatrecht-04",
+   "page": 33,
+   "title": "Vorlesung 1",
+   "kind": "Vorlesung",
+   "score": 7.84
+  }
+ ],
+ "privatrecht-u12": [
+  {
+   "deck": "privatrecht-31",
+   "page": 6,
+   "title": "Vorlesung 11",
+   "kind": "Vorlesung",
+   "score": 10.59
+  },
+  {
+   "deck": "privatrecht-26",
+   "page": 36,
+   "title": "VL 8",
+   "kind": "Vorlesung",
+   "score": 8.05
+  },
+  {
+   "deck": "privatrecht-29",
+   "page": 1,
+   "title": "Vorbereitung VL 11",
+   "kind": "Vorlesung",
+   "score": 7.21
+  }
+ ],
+ "produktion-u01": [
+  {
+   "deck": "produktion-05",
+   "page": 5,
+   "title": "EP WS26 27 V1",
+   "kind": "Vorlesung",
+   "score": 13.9
+  }
+ ],
+ "produktion-u02": [
+  {
+   "deck": "produktion-05",
+   "page": 28,
+   "title": "EP WS26 27 V1",
+   "kind": "Vorlesung",
+   "score": 9.93
+  },
+  {
+   "deck": "produktion-02",
+   "page": 2,
+   "title": "Arbeitsblaetter Produktion WS26",
+   "kind": "Vorlesung",
+   "score": 8.54
+  }
+ ],
+ "produktion-u03": [
+  {
+   "deck": "produktion-06",
+   "page": 5,
+   "title": "EP WS26 27 V2",
+   "kind": "Vorlesung",
+   "score": 9.26
+  },
+  {
+   "deck": "produktion-05",
+   "page": 35,
+   "title": "EP WS26 27 V1",
+   "kind": "Vorlesung",
+   "score": 8.02
+  },
+  {
+   "deck": "produktion-03",
+   "page": 3,
+   "title": "Aufgabensammlung Produktion WS26",
+   "kind": "Vorlesung",
+   "score": 5.14
+  }
+ ],
+ "produktion-u04": [
+  {
+   "deck": "produktion-02",
+   "page": 5,
+   "title": "Arbeitsblaetter Produktion WS26",
+   "kind": "Vorlesung",
+   "score": 7.84
+  },
+  {
+   "deck": "produktion-06",
+   "page": 26,
+   "title": "EP WS26 27 V2",
+   "kind": "Vorlesung",
+   "score": 6.81
+  },
+  {
+   "deck": "produktion-07",
+   "page": 9,
+   "title": "EP WS26 27 V3",
+   "kind": "Vorlesung",
+   "score": 6.72
+  }
+ ],
+ "produktion-u05": [
+  {
+   "deck": "produktion-07",
+   "page": 26,
+   "title": "EP WS26 27 V3",
+   "kind": "Vorlesung",
+   "score": 10.21
+  },
+  {
+   "deck": "produktion-08",
+   "page": 9,
+   "title": "EP WS26 27 V4",
+   "kind": "Vorlesung",
+   "score": 8.7
+  },
+  {
+   "deck": "produktion-02",
+   "page": 11,
+   "title": "Arbeitsblaetter Produktion WS26",
+   "kind": "Vorlesung",
+   "score": 7.76
+  }
+ ],
+ "produktion-u06": [
+  {
+   "deck": "produktion-08",
+   "page": 42,
+   "title": "EP WS26 27 V4",
+   "kind": "Vorlesung",
+   "score": 7.78
+  },
+  {
+   "deck": "produktion-02",
+   "page": 19,
+   "title": "Arbeitsblaetter Produktion WS26",
+   "kind": "Vorlesung",
+   "score": 6.48
+  },
+  {
+   "deck": "produktion-03",
+   "page": 18,
+   "title": "Aufgabensammlung Produktion WS26",
+   "kind": "Vorlesung",
+   "score": 5.16
+  }
+ ],
+ "produktion-u07": [
+  {
+   "deck": "produktion-09",
+   "page": 2,
+   "title": "EP WS26 27 V5",
+   "kind": "Vorlesung",
+   "score": 13.64
+  },
+  {
+   "deck": "produktion-02",
+   "page": 20,
+   "title": "Arbeitsblaetter Produktion WS26",
+   "kind": "Vorlesung",
+   "score": 9.55
+  },
+  {
+   "deck": "produktion-03",
+   "page": 20,
+   "title": "Aufgabensammlung Produktion WS26",
+   "kind": "Vorlesung",
+   "score": 6.85
+  }
+ ],
+ "produktion-u08": [
+  {
+   "deck": "produktion-10",
+   "page": 1,
+   "title": "EP WS26 27 V6",
+   "kind": "Vorlesung",
+   "score": 10.21
+  },
+  {
+   "deck": "produktion-02",
+   "page": 22,
+   "title": "Arbeitsblaetter Produktion WS26",
+   "kind": "Vorlesung",
+   "score": 9.43
+  },
+  {
+   "deck": "produktion-03",
+   "page": 23,
+   "title": "Aufgabensammlung Produktion WS26",
+   "kind": "Vorlesung",
+   "score": 6.54
+  }
+ ],
+ "produktion-u09": [
+  {
+   "deck": "produktion-11",
+   "page": 4,
+   "title": "EP WS26 27 V7",
+   "kind": "Vorlesung",
+   "score": 9.64
+  },
+  {
+   "deck": "produktion-03",
+   "page": 28,
+   "title": "Aufgabensammlung Produktion WS26",
+   "kind": "Vorlesung",
+   "score": 5.89
+  }
+ ],
+ "produktion-u10": [
+  {
+   "deck": "produktion-12",
+   "page": 4,
+   "title": "EP WS26 27 V8",
+   "kind": "Vorlesung",
+   "score": 11.43
+  },
+  {
+   "deck": "produktion-02",
+   "page": 29,
+   "title": "Arbeitsblaetter Produktion WS26",
+   "kind": "Vorlesung",
+   "score": 9.82
+  },
+  {
+   "deck": "produktion-01",
+   "page": 18,
+   "title": "Hausaufgabensammlung Produktion WS26 (1)",
+   "kind": "Vorlesung",
+   "score": 5.94
+  }
+ ],
+ "statistik2-u01": [
+  {
+   "deck": "statistik2-02",
+   "page": 11,
+   "title": "Stat2 1 Tschebyscheff GWS",
+   "kind": "Vorlesung",
+   "score": 5.0
+  },
+  {
+   "deck": "statistik2-10",
+   "page": 9,
+   "title": "Stat2 9 w",
+   "kind": "Vorlesung",
+   "score": 4.25
+  },
+  {
+   "deck": "statistik2-04",
+   "page": 15,
+   "title": "Stat2 3 Konfidenzintervalle",
+   "kind": "Vorlesung",
+   "score": 4.14
+  }
+ ],
+ "statistik2-u02": [
+  {
+   "deck": "statistik2-03",
+   "page": 11,
+   "title": "Stat2 2 Parameterschaetzung",
+   "kind": "Vorlesung",
+   "score": 6.0
+  },
+  {
+   "deck": "statistik2-08",
+   "page": 7,
+   "title": "Stat2 7 Anpassungstests",
+   "kind": "Vorlesung",
+   "score": 3.23
+  },
+  {
+   "deck": "statistik2-09",
+   "page": 6,
+   "title": "Stat2 8 LinReg",
+   "kind": "Vorlesung",
+   "score": 3.05
+  }
+ ],
+ "statistik2-u03": [
+  {
+   "deck": "statistik2-10",
+   "page": 25,
+   "title": "Stat2 9 w",
+   "kind": "Vorlesung",
+   "score": 3.9
+  },
+  {
+   "deck": "statistik2-04",
+   "page": 16,
+   "title": "Stat2 3 Konfidenzintervalle",
+   "kind": "Vorlesung",
+   "score": 3.85
+  },
+  {
+   "deck": "statistik2-05",
+   "page": 9,
+   "title": "Stat2 4 Signifikanztest",
+   "kind": "Vorlesung",
+   "score": 3.84
+  }
+ ],
+ "statistik2-u04": [
+  {
+   "deck": "statistik2-05",
+   "page": 14,
+   "title": "Stat2 4 Signifikanztest",
+   "kind": "Vorlesung",
+   "score": 7.23
+  },
+  {
+   "deck": "statistik2-02",
+   "page": 6,
+   "title": "Stat2 1 Tschebyscheff GWS",
+   "kind": "Vorlesung",
+   "score": 5.35
+  },
+  {
+   "deck": "statistik2-10",
+   "page": 17,
+   "title": "Stat2 9 w",
+   "kind": "Vorlesung",
+   "score": 5.11
+  }
+ ],
+ "statistik2-u05": [
+  {
+   "deck": "statistik2-05",
+   "page": 9,
+   "title": "Stat2 4 Signifikanztest",
+   "kind": "Vorlesung",
+   "score": 5.42
+  },
+  {
+   "deck": "statistik2-10",
+   "page": 25,
+   "title": "Stat2 9 w",
+   "kind": "Vorlesung",
+   "score": 5.39
+  },
+  {
+   "deck": "statistik2-04",
+   "page": 16,
+   "title": "Stat2 3 Konfidenzintervalle",
+   "kind": "Vorlesung",
+   "score": 3.5
+  }
+ ],
+ "statistik2-u06": [
+  {
+   "deck": "statistik2-06",
+   "page": 2,
+   "title": "Stat2 5 Zweistichprobentests",
+   "kind": "Vorlesung",
+   "score": 4.27
+  },
+  {
+   "deck": "statistik2-10",
+   "page": 31,
+   "title": "Stat2 9 w",
+   "kind": "Vorlesung",
+   "score": 3.19
+  },
+  {
+   "deck": "statistik2-05",
+   "page": 11,
+   "title": "Stat2 4 Signifikanztest",
+   "kind": "Vorlesung",
+   "score": 3.11
+  }
+ ],
+ "statistik2-u07": [
+  {
+   "deck": "statistik2-06",
+   "page": 18,
+   "title": "Stat2 5 Zweistichprobentests",
+   "kind": "Vorlesung",
+   "score": 6.99
+  },
+  {
+   "deck": "statistik2-05",
+   "page": 2,
+   "title": "Stat2 4 Signifikanztest",
+   "kind": "Vorlesung",
+   "score": 4.34
+  },
+  {
+   "deck": "statistik2-10",
+   "page": 31,
+   "title": "Stat2 9 w",
+   "kind": "Vorlesung",
+   "score": 4.2
+  }
+ ],
+ "statistik2-u08": [
+  {
+   "deck": "statistik2-07",
+   "page": 5,
+   "title": "Stat2 6 TestZusammenhang",
+   "kind": "Vorlesung",
+   "score": 6.43
+  },
+  {
+   "deck": "statistik2-06",
+   "page": 14,
+   "title": "Stat2 5 Zweistichprobentests",
+   "kind": "Vorlesung",
+   "score": 3.86
+  },
+  {
+   "deck": "statistik2-10",
+   "page": 30,
+   "title": "Stat2 9 w",
+   "kind": "Vorlesung",
+   "score": 3.59
+  }
+ ],
+ "statistik2-u09": [
+  {
+   "deck": "statistik2-07",
+   "page": 13,
+   "title": "Stat2 6 TestZusammenhang",
+   "kind": "Vorlesung",
+   "score": 4.47
+  },
+  {
+   "deck": "statistik2-10",
+   "page": 36,
+   "title": "Stat2 9 w",
+   "kind": "Vorlesung",
+   "score": 4.04
+  },
+  {
+   "deck": "statistik2-08",
+   "page": 10,
+   "title": "Stat2 7 Anpassungstests",
+   "kind": "Vorlesung",
+   "score": 3.58
+  }
+ ],
+ "statistik2-u10": [
+  {
+   "deck": "statistik2-08",
+   "page": 1,
+   "title": "Stat2 7 Anpassungstests",
+   "kind": "Vorlesung",
+   "score": 6.34
+  },
+  {
+   "deck": "statistik2-10",
+   "page": 36,
+   "title": "Stat2 9 w",
+   "kind": "Vorlesung",
+   "score": 6.23
+  },
+  {
+   "deck": "statistik2-04",
+   "page": 15,
+   "title": "Stat2 3 Konfidenzintervalle",
+   "kind": "Vorlesung",
+   "score": 3.46
+  }
+ ],
+ "statistik2-u11": [
+  {
+   "deck": "statistik2-08",
+   "page": 28,
+   "title": "Stat2 7 Anpassungstests",
+   "kind": "Vorlesung",
+   "score": 7.82
+  },
+  {
+   "deck": "statistik2-10",
+   "page": 37,
+   "title": "Stat2 9 w",
+   "kind": "Vorlesung",
+   "score": 4.43
+  }
+ ],
+ "statistik2-u12": [
+  {
+   "deck": "statistik2-09",
+   "page": 12,
+   "title": "Stat2 8 LinReg",
+   "kind": "Vorlesung",
+   "score": 4.95
+  },
+  {
+   "deck": "statistik2-03",
+   "page": 26,
+   "title": "Stat2 2 Parameterschaetzung",
+   "kind": "Vorlesung",
+   "score": 4.82
+  },
+  {
+   "deck": "statistik2-10",
+   "page": 39,
+   "title": "Stat2 9 w",
+   "kind": "Vorlesung",
+   "score": 4.76
+  }
+ ],
+ "statistik2-u13": [
+  {
+   "deck": "statistik2-09",
+   "page": 30,
+   "title": "Stat2 8 LinReg",
+   "kind": "Vorlesung",
+   "score": 6.22
+  },
+  {
+   "deck": "statistik2-10",
+   "page": 47,
+   "title": "Stat2 9 w",
+   "kind": "Vorlesung",
+   "score": 5.14
+  }
+ ]
+}

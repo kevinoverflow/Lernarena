@@ -1,0 +1,744 @@
+{
+ "id": "privatrecht",
+ "name": "Privatrecht für Nichtjuristen",
+ "short_name": "Privatrecht",
+ "exam_date": "2027-02-09",
+ "exam": {
+  "time": "",
+  "duration_min": null,
+  "points": null,
+  "format": "Klausur: Fälle und Fragen (Fallbearbeitung und Wissensfragen); Teilnahmeschein über Unterschriftenlisten",
+  "aids": "BGB (Beck-Texte, mindestens Ausgabe 2021), ggf. HGB (Ausdruck genügt); keine Kommentierungen, keine Ausdrucke von gesetze-im-internet.de; Unterstreichungen und farbige Hervorhebungen erlaubt, keine wörtlichen Abkürzungen oder Anmerkungen",
+  "notes": "Dauer und Punktzahl sind in den Unterlagen nicht genannt. Stoff nach den vorliegenden Mitschriften VL 1–11 (Allgemeiner Teil, Schuldrecht, Kaufrecht, besondere Vertragstypen, gesetzliche Schuldverhältnisse, Sachenrecht inkl. Kreditsicherung); VL 12 (Handels-/Gesellschaftsrecht, ZPO, IP) ist im Study Guide nur als Ausblick genannt. Rechtsstand: Sachmangel- und Gewährleistungsrecht nach der Reform vom 1.1.2022 (§§ 434, 475d, 477). Die Unterlagen nennen als Prüfungstermin abweichend den 1.7.2026; hier ist der 9.2.2027 gesetzt."
+ },
+ "workload_h": 17.25,
+ "priority": 1,
+ "overview": "Privatrecht für Nichtjuristen führt von der Falllösungstechnik über Willenserklärung, Vertragsschluss, Anfechtung und Stellvertretung in das Schuld- und Kaufrecht bis zu gesetzlichen Schuldverhältnissen und Sachenrecht. Klausurtaktisch zählt der sichere Aufbau: Anspruchsgrundlage nennen, Tatbestandsmerkmale subsumieren, Fristsetzung und Mahnung nicht vergessen. Die Kernnormen §§ 280, 286, 323, 433, 434, 437 und 823 müssen ohne Gesetz sitzen, weil die Zeit für das Nachschlagen der Systematik fehlt. Brandgefahr sind die Detailregeln des Verbrauchsgüterkaufs und die Abgrenzung von Besitz und Eigentum.",
+ "top_risks": [
+  "Fristsetzung (§§ 323, 281, 439) und Mahnung (§ 286) werden vergessen, obwohl Rücktritt und Schadensersatz statt der Leistung daran hängen.",
+  "Die Vermutung des § 280 I 2 wird auf die Pflichtverletzung ausgedehnt – vermutet wird nur das Vertretenmüssen.",
+  "§ 438 mit 3 Jahren statt 2 Jahren verjährt und § 477/§ 475d auf B2B-Fälle angewendet, obwohl sie nur für Verbrauchsgüterkäufe gelten.",
+  "Besitz und Eigentum werden vertauscht; § 932 wird ohne § 935 und § 985 ohne § 986 geprüft.",
+  "Anfechtung: Motivirrtum wird als Grund akzeptiert, Anfechtungserklärung und Frist (§ 121, § 124) fehlen."
+ ],
+ "units": [
+  {
+   "id": "privatrecht-u01",
+   "title": "Privatrecht, BGB-Systematik und Falllösungstechnik",
+   "hours": 1.0,
+   "goals": [
+    "Privatrecht von öffentlichem Recht und Strafrecht abgrenzen und die fünf Bücher des BGB benennen",
+    "Die vier Normtypen (Anspruchsgrundlage, Gestaltungsrecht, Wirknorm, Hilfsnorm) unterscheiden",
+    "Einen Anspruch in der Reihenfolge AGL – Tatbestand – Ergebnis – Untergang prüfen"
+   ],
+   "nuggets": [
+    {
+     "title": "Privatrecht",
+     "text": "Regelt Rechtsbeziehungen Gleichberechtigter (Person zu Person, Person zu Sache, Sache zu Sache)."
+    },
+    {
+     "title": "Rangregel",
+     "text": "Die besondere Vorschrift geht der allgemeinen vor (z. B. § 437 vor § 280 I)."
+    },
+    {
+     "title": "Vier Normtypen",
+     "text": "Anspruchsgrundlage (§ 280, § 433, § 823, § 985), Gestaltungsrecht (§ 323, § 119), Wirknorm (§ 929, § 275), Hilfsnorm (§ 276, § 249)."
+    },
+    {
+     "title": "Aufbau",
+     "text": "AGL nennen, Tatbestandsmerkmale definieren und subsumieren, Ergebnis; danach Untergang prüfen (Erfüllung, Anfechtung, Verjährung)."
+    },
+    {
+     "title": "Verjährung",
+     "text": "Regelmäßig 3 Jahre ab Schluss des Jahres von Entstehung und Kenntnis (§§ 195, 199 I)."
+    }
+   ],
+   "content_md": "## Worum es geht\nPrivatrecht ist der Teil der Rechtsordnung, der die Rechtsbeziehungen einzelner Gleichberechtigter zueinander, Einzelner zu Sachen sowie der Sachen untereinander regelt. Abgrenzung: Öffentliches Recht (die Stadt entzieht F die Fahrerlaubnis), Strafrecht (E erstattet Strafanzeige gegen Nachbarn N). Typisch privatrechtlich: Vermieter V verlangt von Mieter M die Miete.\n\n## BGB-Systematik\n| Buch | Inhalt | §§ |\n|---|---|---|\n| 1 | Allgemeiner Teil | 1–240 |\n| 2 | Schuldrecht (AT + BT) | 241–853 |\n| 3 | Sachenrecht | 854–1296 |\n| 4 | Familienrecht | 1297–1921 |\n| 5 | Erbrecht | 1922–2385 |\n\nWichtige Nebengesetze: HGB, GmbHG, UWG, MarkenG, ProdHaftG, StVG. Rangregel: Die besondere Vorschrift geht der allgemeinen vor.\n\n## Vier Normtypen\n- Anspruchsgrundlage (AGL): gewährt das Recht, etwas zu verlangen – § 280, § 433, § 823, § 985.\n- Gestaltungsrecht: einseitige Änderung eines Rechtsverhältnisses – § 323 (Rücktritt), § 119 (Anfechtung).\n- Wirknorm: führt unmittelbar zur Rechtsfolge – § 929 (Eigentumsübergang), § 275 (Unmöglichkeit).\n- Hilfsnorm: liefert Definitionen – § 276 (Fahrlässigkeit), § 249 (Art des Schadensersatzes).\n\n## Aufbau der Anspruchsprüfung\n1. Anspruchsgrundlage finden und nennen („Wer will was von wem woraus?“).\n2. Tatbestandsmerkmale nennen, Definitionen aus Hilfsnormen holen, subsumieren.\n3. Ergebnis formulieren.\nDanach prüfen, ob der Anspruch untergegangen oder gehindert ist: Erfüllung (§ 362 I), Anfechtung (§§ 119 ff.), Verjährung (§§ 194 ff.).\n\nVerjährung: regelmäßig 3 Jahre ab dem Schluss des Jahres, in dem der Anspruch entstand und der Gläubiger Kenntnis erlangte (§§ 195, 199 I). Rechte an Grundstücken: 10 Jahre; rechtskräftig festgestellte Ansprüche und Schadensersatz wegen Körperverletzung: 30 Jahre. In der Klausur genügen Stichpunkte; der Konjunktiv ist nicht vorgeschrieben.\n\n## Mini-Beispiel\nA kauft beim Großhändler G zehn Angeln zu je 200 €. G verlangt den Kaufpreis. AGL: § 433 II. Voraussetzungen: wirksamer Kaufvertrag (§§ 145 ff.), fällige Leistung (§ 271 I). Betrag: 10 × 200 € = 2.000 €. Ergebnis: G kann von A 2.000 € verlangen.\n\n## Klausurfalle\nWer mit „A muss zahlen, weil ...“ beginnt und die AGL nicht nennt, verliert die Strukturpunkte. Ebenso typisch: den Untergang des Anspruchs (Verjährung, Anfechtung, Erfüllung) nicht prüfen. Und: eine allgemeine Norm prüfen, obwohl eine spezielle eingreift (z. B. nur § 280 I statt § 437 Nr. 3).",
+   "check": [
+    {
+     "q": "Nenne die fünf Bücher des BGB mit Paragraphenbereich.",
+     "a": "AT §§ 1–240; Schuldrecht §§ 241–853; Sachenrecht §§ 854–1296; Familienrecht §§ 1297–1921; Erbrecht §§ 1922–2385."
+    },
+    {
+     "q": "Welcher Normtyp ist § 323 BGB, welcher § 929 BGB?",
+     "a": "§ 323 Gestaltungsrecht (Rücktritt); § 929 Wirknorm (Eigentumsübergang)."
+    },
+    {
+     "q": "Ein Anspruch entstand 2024, der Gläubiger kannte alle Umstände. Mit welchem Datum ist er verjährt?",
+     "a": "Mit Ablauf des 31.12.2027 (3 Jahre ab Jahresende, §§ 195, 199 I)."
+    },
+    {
+     "q": "G liefert 10 Angeln à 200 €; A zahlt nicht. Welche AGL und welcher Betrag?",
+     "a": "§ 433 II; 10 × 200 € = 2.000 €."
+    },
+    {
+     "q": "Welche vier Schritte hat die Anspruchsprüfung?",
+     "a": "AGL nennen – Tatbestandsmerkmale prüfen/subsumieren – Ergebnis – Untergang/Hindernisse prüfen."
+    }
+   ],
+   "sources": [
+    "privatrecht_vault/01-Noch-Offen/Privatrecht/CLEAN/vorlesungen/vl-01.md (VL 1)",
+    "privatrecht_vault/Privatrecht-Study-Guide.md, Abschnitte „Kernelemente des Rechts“ und „Falllösungstechnik“",
+    "privatrecht_vault/Privatrecht-Cheat-Sheet.md"
+   ]
+  },
+  {
+   "id": "privatrecht-u02",
+   "title": "Willenserklärung, Angebot und Annahme",
+   "hours": 1.5,
+   "goals": [
+    "Willenserklärung, Zugang und Auslegung prüfen",
+    "Vertragsschluss durch Angebot und Annahme sowie die Annahmefristen beherrschen",
+    "Invitatio ad offerendum, Schweigen und Dissens richtig einordnen"
+   ],
+   "nuggets": [
+    {
+     "title": "WE",
+     "text": "Private Willensäußerung, gerichtet auf Herbeiführung einer Rechtsfolge; braucht Rechtsbindungswillen."
+    },
+    {
+     "title": "Zugang § 130 I",
+     "text": "Wirksam, sobald die WE so in den Machtbereich des Empfängers gelangt, dass nach Verkehrsanschauung mit Kenntnisnahme zu rechnen ist."
+    },
+    {
+     "title": "Invitatio",
+     "text": "Regal, Schaufenster, Website sind kein Angebot; bei eBay ist das Einstellen nach den eBay-AGB ein verbindliches Angebot."
+    },
+    {
+     "title": "Schweigen",
+     "text": "Grundsätzlich keine Annahme; Ausnahmen: Rahmenvertrag, §§ 108 II, 177 II, 516 II, § 362 I HGB."
+    },
+    {
+     "title": "Dissens",
+     "text": "Offener Dissens § 154: kein Vertrag. Versteckter Dissens § 155: Vertrag gilt als geschlossen."
+    }
+   ],
+   "content_md": "## Willenserklärung\nEine Willenserklärung (WE) ist eine private Willensäußerung, die auf die Herbeiführung einer Rechtsfolge gerichtet ist. Sie setzt Rechtsbindungswillen voraus – deshalb keine WE: Niesen mit anschließender Kollision, Heiratsantrag (§ 1297 I). Grundsätzlich ist die WE formfrei (mündlich, schriftlich, konkludent); Ausnahmen: Schriftform § 126, Textform § 126b, öffentliche Beglaubigung § 129, notarielle Beurkundung § 128 (z. B. § 311b I beim Grundstückskauf).\n\nZugang (§ 130 I): Die WE wird wirksam, wenn sie im Machtbereich des Empfängers so ankommt, dass nach der Verkehrsanschauung mit Kenntnisnahme zu rechnen ist. Ein Widerruf, der vorher oder gleichzeitig zugeht, verhindert die Wirksamkeit. Telefonisch wirkt die WE sofort, im Briefkasten mit dem Einwurf. Auslegung: zu erforschen ist der wirkliche Wille (§ 133), bei Verträgen nach Treu und Glauben und Verkehrssitte (§ 157).\n\n## Angebot und Annahme\n- Angebot (§ 145): bindend; muss alle wesentlichen Vertragsbestandteile enthalten (Parteien, Leistung, Gegenleistung) und sofort annehmbar sein.\n- Invitatio ad offerendum: Schaufenster, Regal und Website sind kein Angebot. Bei eBay ist das Einstellen nach § 7 der eBay-AGB ein verbindliches Angebot.\n- Annahme (§§ 147 ff.): muss mit dem Angebot übereinstimmen; jede Abweichung ist nach § 150 II ein neues Angebot.\n- Schweigen ist grundsätzlich keine Annahme. Ausnahmen: anderslautende Vereinbarung (Rahmenvertrag), §§ 108 II, 177 II, 516 II, § 362 I HGB.\n- Fristen: § 147 I (Anwesende: sofort), § 147 II (Abwesende: bis Ablauf des Tages des Antragseingangs), § 148 (bestimmte Frist), § 146 (Ablehnung beendet die Bindung).\n\n## Dissens\nOffener Dissens (§ 154): Die Parteien sind sich über die Nichtübereinstimmung einig – der Vertrag kommt nicht zustande. Versteckter Dissens (§ 155): Vertrag gilt als geschlossen, wenn anzunehmen ist, dass er auch ohne die fehlende Einigung geschlossen worden wäre.\n\n## Mini-Beispiel\nV bietet K per E-Mail fünf Kisten Wein zu je 80 € an. K antwortet: „Ich nehme vier Kisten zu je 75 €.“ Das ist eine abweichende Annahme und damit nach § 150 II ein neues Angebot. Ein Vertrag über fünf Kisten zu 400 € ist nicht entstanden.\n\n## Klausurfalle\nDrei Klassiker: (1) Regal oder Website als Angebot behandelt; (2) Schweigen als Annahme gewertet; (3) Annahme nach Fristablauf übersehen (§ 146, § 148). Bei „Angebot gültig bis 14 Tage nach Erhalt“ endet die Bindung mit Fristablauf – eine spätere Antwort ist keine rechtzeitige Annahme mehr.",
+   "check": [
+    {
+     "q": "Ist das Auslegen von Ware im Supermarktregal ein Angebot?",
+     "a": "Nein, invitatio ad offerendum; der Kunde gibt das Angebot ab, die Kasse nimmt an."
+    },
+    {
+     "q": "V bietet K 5 Kisten zu je 80 € an; K antwortet „4 Kisten zu 75 €“. Vertragsschluss?",
+     "a": "Nein – abweichende Annahme ist neues Angebot (§ 150 II)."
+    },
+    {
+     "q": "Angebot gilt „bis 14 Tage nach Erhalt“; Antwort am 17. Tag. Wirksam?",
+     "a": "Nein, Bindung mit Fristablauf erloschen (§ 148); Annahme verspätet."
+    },
+    {
+     "q": "Nenne drei Fälle, in denen Schweigen eine Annahme ist.",
+     "a": "Vereinbarung (Rahmenvertrag), §§ 108 II, 177 II, 516 II BGB, § 362 I HGB."
+    },
+    {
+     "q": "Was ist der Unterschied zwischen offenem und verstecktem Dissens?",
+     "a": "§ 154: kein Vertrag; § 155: Vertrag gilt als geschlossen, wenn er auch ohne Einigung geschlossen worden wäre."
+    }
+   ],
+   "sources": [
+    "privatrecht_vault/01-Noch-Offen/Privatrecht/CLEAN/vorlesungen/vl-02.md (VL 2)",
+    "privatrecht_vault/01-Noch-Offen/Privatrecht/CLEAN/vorlesungen/vl-03.md (VL 3, Wiederholung)",
+    "privatrecht_vault/Privatrecht-Study-Guide.md, Abschnitt „Vertragsschluss“"
+   ]
+  },
+  {
+   "id": "privatrecht-u03",
+   "title": "Geschäftsfähigkeit, Form und nichtige Rechtsgeschäfte (§§ 104–138)",
+   "hours": 1.0,
+   "goals": [
+    "Die Stufen der Geschäftsfähigkeit und die Folgen für Minderjährige zuordnen",
+    "Formvorschriften und die Nichtigkeit nach § 125 prüfen",
+    "§ 134 und § 138 I, II mit den richtigen Voraussetzungen anwenden"
+   ],
+   "nuggets": [
+    {
+     "title": "Geschäftsunfähig",
+     "text": "Unter 7 Jahren oder dauerhafte Geistesstörung (§ 104); WE nichtig (§ 105 I)."
+    },
+    {
+     "title": "Beschränkt geschäftsfähig",
+     "text": "7–17 Jahre: Einwilligung vorher (§ 107), sonst schwebend unwirksam; Genehmigung nachher (§ 108, § 184)."
+    },
+    {
+     "title": "Taschengeld",
+     "text": "§ 110: Wirksam, wenn der Minderjährige die Leistung vollständig mit frei verfügbaren Mitteln bewirkt."
+    },
+    {
+     "title": "Form",
+     "text": "Formmangel führt zur Nichtigkeit (§ 125); Schriftform § 126, Textform § 126b, notarielle Beurkundung § 128, § 311b I."
+    },
+    {
+     "title": "§§ 134, 138",
+     "text": "§ 134 nur bei Verbotsgesetz mit Nichtigkeitszweck (keine Ordnungsvorschrift); § 138 I Sittenwidrigkeit; § 138 II Wucher = Zwangslage + auffälliges Missverhältnis."
+    }
+   ],
+   "content_md": "## Geschäftsfähigkeit (§§ 104 ff.)\n| Stufe | Wer | Folge für die WE |\n|---|---|---|\n| Geschäftsunfähig (§ 104) | unter 7 Jahren; dauerhafte Geistesstörung | nichtig, § 105 I |\n| Vorübergehende Störung (§ 105 II) | z. B. Vollrausch | nichtig |\n| Beschränkt geschäftsfähig (§ 106) | 7–17 Jahre | Einwilligung nötig, § 107 |\n| Voll geschäftsfähig | ab 18 Jahren | grundsätzlich wirksam |\n\nDie Einwilligung ist die vorherige Zustimmung (§ 183). Ohne Einwilligung ist der Vertrag schwebend unwirksam; die Genehmigung (§ 184) macht ihn wirksam, die Verweigerung unwirksam. Einseitige Rechtsgeschäfte sind ohne Einwilligung unwirksam (§ 111). Sonderfälle: § 110 Taschengeldparagraph, § 108 II (Aufforderung an den Vertreter), § 109 (Widerruf des Vertragspartners).\n\n## Form (§§ 125 ff.)\nEin Formmangel macht das Rechtsgeschäft nichtig (§ 125). Formen: Schriftform § 126, Textform § 126b, öffentliche Beglaubigung § 129, notarielle Beurkundung § 128 – letztere z. B. nach § 311b I für Grundstücksgeschäfte.\n\n## Verbotene und sittenwidrige Rechtsgeschäfte\n- § 134: Ein Verstoß gegen ein gesetzliches Verbot führt zur Nichtigkeit, wenn Sinn und Zweck der Norm das gebietet; bloße Ordnungsvorschriften genügen nicht. Beispiel: Kaufvertrag unter Verstoß gegen das BtMG.\n- § 138 I: Verstoß gegen die guten Sitten – nichtig.\n- § 138 II (Wucher): Ausbeutung der Zwangslage bei auffälligem Missverhältnis von Leistung und Gegenleistung.\n\n## Mini-Beispiel\nM ist 16 Jahre alt und kauft sich von seinem monatlichen Taschengeld (50 €) für 45 € bar ein T-Shirt. Mit der Übertragung des Geldes ist die Leistung vollständig bewirkt (§ 110) – der Kaufvertrag ist wirksam. Hätte M das Shirt auf Rechnung gekauft, wäre der Vertrag schwebend unwirksam und die Genehmigung der Eltern (§ 108) nötig.\n\n## Klausurfalle\n§ 110 greift nur bei vollständiger Bewirkung mit dem Taschengeld – Ratenzahlung oder Kauf auf Rechnung genügen nicht. Einwilligung (§ 107) ist vorher, Genehmigung (§ 108) nachher; das wird oft vertauscht. Bei § 134 muss die Nichtigkeit aus Sinn und Zweck der Norm begründet werden – nicht jede Ordnungsvorschrift macht nichtig. Bei § 138 II sind beide Elemente (Zwangslage und auffälliges Missverhältnis) darzulegen.",
+   "check": [
+    {
+     "q": "M (16) kauft ohne Zustimmung der Eltern ein E-Bike für 1.200 €. Rechtslage?",
+     "a": "Schwebend unwirksam (§ 107); Genehmigung der Eltern macht wirksam (§ 108), Verweigerung unwirksam."
+    },
+    {
+     "q": "M (16) kauft bar für 45 € vom Taschengeld (50 €). Wirksam?",
+     "a": "Ja, § 110 – Leistung vollständig mit frei verfügbaren Mitteln bewirkt."
+    },
+    {
+     "q": "Welche Form braucht der Grundstückskauf und welche Folge hat der Verstoß?",
+     "a": "Notarielle Beurkundung (§ 128, § 311b I); Formmangel → nichtig (§ 125)."
+    },
+    {
+     "q": "Welche zwei Elemente verlangt § 138 II?",
+     "a": "Ausbeutung der Zwangslage und auffälliges Missverhältnis von Leistung und Gegenleistung."
+    },
+    {
+     "q": "Warum reicht eine Ordnungsvorschrift für § 134 nicht?",
+     "a": "§ 134 verlangt ein Verbotsgesetz, dessen Sinn und Zweck die Nichtigkeit gebietet."
+    }
+   ],
+   "sources": [
+    "privatrecht_vault/01-Noch-Offen/Privatrecht/CLEAN/vorlesungen/vl-02.md (VL 2), vl-03.md (VL 3)",
+    "privatrecht_vault/Privatrecht-Study-Guide.md, Abschnitt „Geschäftsfähigkeit“ und „Nichtigkeitsgründe“"
+   ]
+  },
+  {
+   "id": "privatrecht-u04",
+   "title": "Anfechtung von Willenserklärungen (§§ 119–124, 142, 122)",
+   "hours": 1.5,
+   "goals": [
+    "Anfechtungsgründe von bloßen Willensmängeln (§§ 116–118) und vom Motivirrtum unterscheiden",
+    "Erklärung, Frist und Rechtsfolge der Anfechtung prüfen",
+    "Den Kunstsammler-Fall vollständig lösen und den Vertrauensschaden berechnen"
+   ],
+   "nuggets": [
+    {
+     "title": "Irrtümer",
+     "text": "Inhaltsirrtum § 119 I Alt. 1, Erklärungsirrtum § 119 I Alt. 2, Eigenschaftsirrtum § 119 II (nur verkehrswesentliche Eigenschaft)."
+    },
+    {
+     "title": "Motivirrtum",
+     "text": "Kein Anfechtungsgrund – z. B. Geschmacksirrtum beim Kleiderkauf."
+    },
+    {
+     "title": "Fristen",
+     "text": "§§ 119, 120: unverzüglich nach Kenntnis (§ 121); § 123: 1 Jahr ab Kenntnis oder Ende der Zwangslage (§ 124)."
+    },
+    {
+     "title": "Rechtsfolge",
+     "text": "Nichtigkeit von Anfang an (§ 142 I); Anfechtender schuldet Vertrauensschaden (§ 122), nicht das Erfüllungsinteresse."
+    },
+    {
+     "title": "§§ 116–118",
+     "text": "Geheimer Vorbehalt wirksam, außer Empfänger kennt ihn; Scheingeschäft und Scherzerklärung nichtig."
+    }
+   ],
+   "content_md": "## Anfechtungsgründe\n| Mangel | § | Folge |\n|---|---|---|\n| Inhaltsirrtum | § 119 I Alt. 1 | anfechtbar |\n| Erklärungsirrtum | § 119 I Alt. 2 | anfechtbar |\n| Eigenschaftsirrtum | § 119 II | anfechtbar, nur verkehrswesentliche Eigenschaft |\n| Übermittlungsirrtum | § 120 | anfechtbar |\n| arglistige Täuschung | § 123 I Alt. 1 | anfechtbar |\n| widerrechtliche Drohung | § 123 I Alt. 2 | anfechtbar |\n\nKein Anfechtungsgrund ist der Motivirrtum (z. B. Geschmacksirrtum beim Kleiderkauf). Abzugrenzen sind die Fälle der §§ 116–118: Geheimer Vorbehalt – die WE ist wirksam, es sei denn der Empfänger kennt den Vorbehalt (§ 116); Scheingeschäft (§ 117) und Scherzerklärung (§ 118) sind nichtig.\n\n## Prüfung der Anfechtung\n1. Anfechtungsgrund (§§ 119, 120 oder 123).\n2. Anfechtungserklärung gegenüber dem Anfechtungsgegner (§ 143 I).\n3. Frist: bei §§ 119, 120 unverzüglich, das heißt ohne schuldhaftes Zögern nach Kenntnis (§ 121); bei § 123 ein Jahr ab Kenntnis oder Ende der Zwangslage (§ 124).\n4. Rechtsfolge: Das Rechtsgeschäft ist von Anfang an nichtig (§ 142 I).\n5. Vertrauensschaden: Der Anfechtende ersetzt den Schaden, den der andere auf die Gültigkeit vertraut hat (§ 122) – nicht das Erfüllungsinteresse.\n\n## Mini-Beispiel (Kunstsammler)\nK und Galerist G schließen einen Kaufvertrag über eine Zeichnung, die beide für einen echten Picasso halten, zu 200.000 €. K zahlt. Vor der Lieferung erfährt K von der Fälschung. Die Echtheit ist eine verkehrswesentliche Eigenschaft; K kann nach § 119 II anfechten, unverzüglich nach Kenntnis (§ 121) und gegenüber G (§ 143). Folge: Der Vertrag ist von Anfang an nichtig (§ 142 I); K verlangt die 200.000 € über § 812 I 1 Alt. 1 zurück. G kann nach § 122 den Vertrauensschaden ersetzt verlangen, im Fall 1.000 € Transportkosten – nicht 200.000 € Gewinn.\n\n## Klausurfalle\nWer einen Motivirrtum, einen Preisirrtum oder eine reine Minderwertvorstellung als Anfechtungsgrund ausgibt, verliert die Punkte; § 119 II verlangt eine verkehrswesentliche Eigenschaft und Anhaltspunkte im Sachverhalt. Anfechtungserklärung und Frist werden oft vergessen. Und § 122 ist keine Erfüllungshaftung: zu ersetzen ist nur der Vertrauensschaden.",
+   "check": [
+    {
+     "q": "K hält eine Fälschung für einen Picasso (200.000 €) und zahlt. Kann er anfechten?",
+     "a": "Ja, § 119 II (Echtheit als verkehrswesentliche Eigenschaft), unverzüglich (§ 121), gegenüber G (§ 143)."
+    },
+    {
+     "q": "Welche Folge hat die Anfechtung und was kann K zurückverlangen?",
+     "a": "Nichtigkeit von Anfang an (§ 142 I); Rückforderung der 200.000 € aus § 812 I 1 Alt. 1."
+    },
+    {
+     "q": "G verlangt im Kunstsammler-Fall 200.000 € Gewinn nach § 122. Richtig?",
+     "a": "Nein – § 122 ersetzt nur den Vertrauensschaden, z. B. 1.000 € Transportkosten."
+    },
+    {
+     "q": "Warum ist ein Motivirrtum kein Anfechtungsgrund?",
+     "a": "Er betrifft nur den Beweggrund, nicht Inhalt, Erklärungshandlung oder verkehrswesentliche Eigenschaft."
+    },
+    {
+     "q": "Wie lange kann nach § 123 angefochten werden?",
+     "a": "Ein Jahr ab Kenntnis der Täuschung bzw. Ende der Zwangslage (§ 124)."
+    }
+   ],
+   "sources": [
+    "privatrecht_vault/01-Noch-Offen/Privatrecht/CLEAN/vorlesungen/vl-03.md (VL 3, Abschnitt 5 Anfechtung)",
+    "privatrecht_vault/01-Noch-Offen/Privatrecht/CLEAN/vorlesungen/vl-04.md (VL 4, Kunstsammler-Fall)",
+    "privatrecht_vault/Privatrecht-Study-Guide.md, Fall 1"
+   ]
+  },
+  {
+   "id": "privatrecht-u05",
+   "title": "Stellvertretung (§§ 164 ff., 177, 179)",
+   "hours": 1.25,
+   "goals": [
+    "Die vier Voraussetzungen der Stellvertretung nacheinander prüfen",
+    "Entstehung der Vertretungsmacht einschließlich Duldungs- und Anscheinsvollmacht erklären",
+    "Die Folgen fehlender Vertretungsmacht (§§ 177, 179) zuordnen"
+   ],
+   "nuggets": [
+    {
+     "title": "§ 164 I",
+     "text": "Die WE des Vertreters wirkt unmittelbar für und gegen den Vertretenen."
+    },
+    {
+     "title": "Vier Voraussetzungen",
+     "text": "Zulässigkeit, eigene WE des Vertreters, Handeln im Namen des Vertretenen, Vertretungsmacht."
+    },
+    {
+     "title": "Vollmacht",
+     "text": "Entsteht durch Gesetz, Organstellung (§ 26 BGB, § 35 I GmbHG), Rechtsgeschäft (Innen-/Außenvollmacht) oder Scheinvollmacht."
+    },
+    {
+     "title": "§ 177 I",
+     "text": "Ohne Vertretungsmacht ist der Vertrag schwebend unwirksam; Genehmigung oder Verweigerung des Vertretenen."
+    },
+    {
+     "title": "§ 179 I",
+     "text": "Der Vertreter haftet dem Vertragspartner nach Wahl auf Erfüllung oder Schadensersatz."
+    }
+   ],
+   "content_md": "## Wirkung\nDie Willenserklärung des Vertreters wirkt unmittelbar für und gegen den Vertretenen (§ 164 I). Der Vertrag kommt also direkt zwischen dem Vertretenen und dem Vertragspartner zustande.\n\n## Vier Voraussetzungen\n1. Zulässigkeit der Stellvertretung – grundsätzlich ja; unzulässig bei höchstpersönlichen Geschäften (Ehe, Testament).\n2. Eigene WE des Vertreters – er entscheidet selbst; ein Bote übermittelt nur die fremde WE.\n3. Handeln im Namen des Vertretenen – ausdrücklich oder konkludent. Handelt der Vertreter im eigenen Namen, kommt der Vertrag mit ihm selbst zustande (§ 164 II).\n4. Vertretungsmacht.\n\n## Entstehung der Vertretungsmacht\n- durch Gesetz: z. B. § 1626 I (Eltern), § 1357 I (Ehegatten),\n- durch Organstellung: § 26 BGB (Verein), § 35 I GmbHG (Geschäftsführer),\n- durch Rechtsgeschäft: Vollmacht, als Innen- oder Außenvollmacht,\n- scheinbare Vollmacht: Duldungs- oder Anscheinsvollmacht.\n\n## Fehlende Vertretungsmacht\nDer Vertrag ist schwebend unwirksam (§ 177 I). Der Vertretene kann genehmigen oder verweigern; fordert der Vertragspartner ihn zur Erklärung auf, gilt Schweigen als Verweigerung (§ 177 II). Der Vertreter haftet dem Vertragspartner nach Wahl auf Erfüllung oder Schadensersatz (§ 179 I).\n\n## Prüfungsaufbau in der Klausur\n1. Kommt der Vertrag mit dem Vertretenen oder mit dem Vertreter selbst zustande (§ 164 I oder § 164 II)?\n2. Bestand wirksame Vertretungsmacht – gesetzlich, durch Organstellung, Vollmacht oder Scheinvollmacht?\n3. Wenn nicht: schwebende Unwirksamkeit (§ 177 I) und Haftung des Vertreters (§ 179 I) prüfen.\n4. Scheinvollmacht nur bejahen, wenn der Sachverhalt ein Duldungs- oder Anscheinsverhalten beschreibt.\n\n## Mini-Beispiel\nE, Angestellter der X-GmbH, bestellt ohne Vollmacht Büromaterial für 2.000 €. Die Geschäftsführung verweigert die Genehmigung. Der Vertrag ist unwirksam; E haftet dem Lieferanten nach § 179 I auf Erfüllung oder Schadensersatz. Hat die GmbH vergleichbare Bestellungen des E wiederholt geduldet, kommt Anscheinsvollmacht in Betracht – dann wäre die GmbH gebunden.\n\n## Klausurfalle\nVollmacht und zugrunde liegendes Rechtsgeschäft werden getrennt geprüft. Wer im eigenen Namen handelt, löst § 164 II aus. Duldungsvollmacht setzt Duldung, Anscheinsvollmacht ein wiederholtes, vom Vertretenen nicht verhindertes Verhalten voraus – beides darf nicht ohne Sachverhalt vermutet werden. Und: Der Vertreter braucht Entscheidungsfreiheit, sonst ist er Bote.",
+   "check": [
+    {
+     "q": "Nenne die vier Voraussetzungen der Stellvertretung.",
+     "a": "Zulässigkeit, eigene WE des Vertreters, Handeln im Namen des Vertretenen, Vertretungsmacht."
+    },
+    {
+     "q": "E kauft ohne Vollmacht Material für 2.000 €; die GmbH verweigert die Genehmigung. Folgen?",
+     "a": "Vertrag schwebend unwirksam und durch Verweigerung unwirksam (§ 177 I); E haftet nach § 179 I."
+    },
+    {
+     "q": "Wodurch entsteht Vertretungsmacht kraft Organstellung?",
+     "a": "§ 26 BGB für den Verein, § 35 I GmbHG für die GmbH."
+    },
+    {
+     "q": "Wie unterscheidet sich der Vertreter vom Boten?",
+     "a": "Der Vertreter trifft eine eigene Entscheidung (eigene WE), der Bote übermittelt nur."
+    },
+    {
+     "q": "Was gilt, wenn der Vertreter im eigenen Namen auftritt?",
+     "a": "Der Vertrag kommt mit ihm selbst zustande (§ 164 II)."
+    }
+   ],
+   "sources": [
+    "privatrecht_vault/01-Noch-Offen/Privatrecht/CLEAN/vorlesungen/vl-03.md (VL 3, Abschnitt 6 Stellvertretung)",
+    "privatrecht_vault/Privatrecht-Study-Guide.md, Abschnitt „Stellvertretung“"
+   ]
+  },
+  {
+   "id": "privatrecht-u06",
+   "title": "AGB-Recht und Verbraucherschutz mit Widerrufsrecht",
+   "hours": 2.0,
+   "goals": [
+    "AGB definieren, Einbeziehung und Inhaltskontrolle in der richtigen Reihenfolge prüfen",
+    "Verbraucher und Unternehmer unterscheiden und die Informationspflichten benennen",
+    "Widerrufsfrist, Beginn und Rechtsfolgen an einem Fall durchrechnen"
+   ],
+   "nuggets": [
+    {
+     "title": "AGB § 305 I",
+     "text": "Für eine Vielzahl von Verträgen vorformulierte Bedingungen, die der Verwender der anderen Partei stellt."
+    },
+    {
+     "title": "Einbeziehung § 305 II",
+     "text": "Hinweis oder deutlicher Aushang, Kenntnisnahmemöglichkeit in zumutbarer Weise, Einverständnis."
+    },
+    {
+     "title": "Inhaltskontrolle",
+     "text": "§ 307 unangemessene Benachteiligung; § 308 Klauselverbote mit Wertungsmöglichkeit; § 309 ohne Wertungsmöglichkeit."
+    },
+    {
+     "title": "Widerruf",
+     "text": "14 Tage ab Erhalt der Ware und ordnungsgemäßer Belehrung (§ 356 II, III); Erlöschen spätestens 12 Monate + 14 Tage nach Vertragsschluss."
+    },
+    {
+     "title": "§ 476",
+     "text": "Im Verbrauchsgüterkauf sind Vereinbarungen zum Nachteil des Verbrauchers unwirksam."
+    }
+   ],
+   "content_md": "## AGB (§§ 305 ff.)\nAGB sind für eine Vielzahl von Verträgen vorformulierte Vertragsbedingungen, die eine Vertragspartei (der Verwender) der anderen stellt (§ 305 I). Individuell ausgehandelte Klauseln sind keine AGB.\n\nEinbeziehung (§ 305 II): (1) ausdrücklicher Hinweis oder deutlich sichtbarer Aushang, (2) Möglichkeit zur Kenntnisnahme in zumutbarer Weise, (3) Einverständnis der anderen Partei. Überraschende und ungewöhnliche Klauseln werden nach § 305c nicht Vertragsbestandteil; mehrdeutige Klauseln werden zulasten des Verwenders ausgelegt.\n\nInhaltskontrolle:\n- § 307: unangemessene Benachteiligung, auch durch Unverständlichkeit.\n- § 308: Klauselverbote mit Wertungsmöglichkeit (z. B. Rücktrittsvorbehalt ohne Grund, Änderung von Vertragsinhalten).\n- § 309: Klauselverbote ohne Wertungsmöglichkeit (z. B. Haftungsausschluss für Leben, Körper, Gesundheit oder bei grober Fahrlässigkeit).\n\nGegenüber Unternehmern gelten die §§ 305 ff. nur eingeschränkt (§ 310). Folge unwirksamer AGB: Der Vertrag bleibt im Übrigen wirksam; die Lücke wird durch die gesetzliche Regelung geschlossen.\n\n## Verbraucherschutz\nVerbraucher ist eine natürliche Person, die ein Rechtsgeschäft zu einem weder gewerblichen noch beruflichen Zweck abschließt (§ 13). Unternehmer handelt in Ausübung seiner gewerblichen oder beruflichen Tätigkeit (§ 14).\n\n- Haustürgeschäft (§ 312b): Vertrag außerhalb von Geschäftsräumen.\n- Fernabsatzvertrag (§ 312c): Vertragsschluss ausschließlich über Fernkommunikationsmittel (Brief, E-Mail, Telefon, Internet).\n- Informationspflichten: § 312d.\n\nWiderrufsrecht (§§ 312g, 355–357, 361):\n- 14 Tage nach Erhalt der Ware (§ 356 II),\n- Beginn erst mit ordnungsgemäßer Belehrung (§ 356 III),\n- Erlöschen spätestens 12 Monate und 14 Tage nach Vertragsschluss (§ 356 III 2),\n- Rechtsfolgen: Rückgewähr der Leistungen, Wertersatz nach § 357a; die Beweislast für die ordnungsgemäße Belehrung trägt der Unternehmer (§ 361).\n\n## Mini-Beispiel\nK kauft am 1.3. bei einem Haustürgeschäft einen Staubsauger für 300 €, erhält die Ware am 2.3. und wird ordnungsgemäß belehrt. Die 14-Tage-Frist beginnt mit dem 2.3.; der Widerruf am 10.3. ist fristgerecht. Der Unternehmer muss die 300 € zurückzahlen. Ohne Belehrung könnte K noch bis 12 Monate und 14 Tage nach Vertragsschluss widerrufen.\n\n## Klausurfalle\nReihenfolge: erst Einbeziehung (§ 305 II), dann Inhaltskontrolle – nicht einbezogene Klauseln werden nicht an § 307 gemessen. § 309 ist ohne Wertungsmöglichkeit zu prüfen, § 308 mit. Das Widerrufsrecht steht nur Verbrauchern zu, nicht im B2B; die Frist beginnt nicht mit Vertragsschluss, sondern mit Erhalt der Ware und ordnungsgemäßer Belehrung.",
+   "check": [
+    {
+     "q": "Welche drei Voraussetzungen hat die AGB-Einbeziehung?",
+     "a": "Hinweis/Aushang, Kenntnisnahmemöglichkeit in zumutbarer Weise, Einverständnis (§ 305 II)."
+    },
+    {
+     "q": "Klausel „Haftung für Körperverletzungen ausgeschlossen“ – wirksam?",
+     "a": "Nein, § 309 Klauselverbot ohne Wertungsmöglichkeit."
+    },
+    {
+     "q": "Eine AGB-Klausel ist unwirksam. Ist der Vertrag insgesamt nichtig?",
+     "a": "Nein – Vertrag bleibt wirksam, die gesetzliche Regelung tritt an die Stelle der Klausel."
+    },
+    {
+     "q": "K widerruft am 10.3. einen Haustürkauf vom 1.3. über 300 € (Ware am 2.3., belehrt). Fristgerecht?",
+     "a": "Ja, 14 Tage nach Erhalt und Belehrung (§ 356 II, III); Rückzahlung der 300 € (§ 357)."
+    },
+    {
+     "q": "Was regelt § 476 BGB?",
+     "a": "Abweichende Vereinbarungen zum Nachteil des Verbrauchers im Verbrauchsgüterkauf sind unwirksam."
+    }
+   ],
+   "sources": [
+    "privatrecht_vault/01-Noch-Offen/Privatrecht/CLEAN/vorlesungen/vl-04.md (VL 4)",
+    "privatrecht_vault/01-Noch-Offen/Privatrecht/CLEAN/vorlesungen/vl-05.md (VL 5, Wiederholung AGB)",
+    "privatrecht_vault/Privatrecht-Study-Guide.md, Abschnitte „AGB“ und „Verbraucherschutz“"
+   ]
+  },
+  {
+   "id": "privatrecht-u07",
+   "title": "Schuldverhältnis, Pflichtverletzung und § 280 I",
+   "hours": 1.25,
+   "goals": [
+    "Entstehung und Inhalt von Schuldverhältnissen (§§ 241, 311) erklären",
+    "Die vier Voraussetzungen des § 280 I prüfen und die Beweislast verteilen",
+    "Vertretenmüssen, Fahrlässigkeit und § 278 auf einen Fall anwenden"
+   ],
+   "nuggets": [
+    {
+     "title": "§ 241",
+     "text": "Abs. 1 Leistungspflicht; Abs. 2 Rücksicht auf Rechte, Rechtsgüter und Interessen des anderen Teils."
+    },
+    {
+     "title": "§ 280 I",
+     "text": "Schuldverhältnis + Pflichtverletzung + Vertretenmüssen + Schaden."
+    },
+    {
+     "title": "Vermutung",
+     "text": "§ 280 I 2 vermutet nur das Vertretenmüssen; der Gläubiger beweist Pflichtverletzung und Schaden."
+    },
+    {
+     "title": "Fahrlässigkeit",
+     "text": "Außer-Acht-Lassen der im Verkehr erforderlichen Sorgfalt (§ 276 II)."
+    },
+    {
+     "title": "§ 278",
+     "text": "Erfüllungsgehilfe: Der Schuldner haftet für dessen Verschulden wie für eigenes."
+    }
+   ],
+   "content_md": "## Pflichten und Entstehung\n§ 241 I: Kraft des Schuldverhältnisses ist der Gläubiger berechtigt, vom Schuldner eine Leistung zu fordern. § 241 II: Das Schuldverhältnis kann jeden Teil zur Rücksicht auf die Rechte, Rechtsgüter und Interessen des anderen Teils verpflichten.\n\nSchuldverhältnisse entstehen durch Rechtsgeschäft, also Vertrag (§ 311 I), durch Gesetz (z. B. § 823 I) und vorvertraglich durch Vertragsverhandlungen, Anbahnung oder geschäftliche Kontakte (§ 311 II – culpa in contrahendo).\n\nLeistungsort § 269 (Hol-, Bring- und Schickschuld; ohne Bestimmung der Sitz des Schuldners), Leistungszeit § 271 (sofort verlangbar), § 320 Einrede des nicht erfüllten Vertrags („Zug um Zug“), Erfüllung § 362.\n\n## Der zentrale Anspruch: § 280 I\nVoraussetzungen:\n1. Schuldverhältnis,\n2. Pflichtverletzung – Nichterfüllung, Schlechterfüllung oder Verletzung einer Rücksichtnahmepflicht aus § 241 II,\n3. Vertretenmüssen – Vorsatz oder Fahrlässigkeit (§ 276); fahrlässig handelt, wer die im Verkehr erforderliche Sorgfalt außer Acht lässt (§ 276 II),\n4. Schaden und Kausalität.\n\nDie Pflichtverletzung wird nicht vermutet, wohl aber das Vertretenmüssen (§ 280 I 2). Der Gläubiger beweist Schuldverhältnis, Pflichtverletzung und Schaden; der Schuldner muss sich entlasten. Die Haftung für Vorsatz kann nicht im Voraus ausgeschlossen werden (§ 276 III); die Art des Schadensersatzes regelt § 249.\n\n§ 280 II (Verzug) und § 280 III (Schadensersatz statt der Leistung) bauen auf § 280 I auf und fügen eine Zusatzvoraussetzung hinzu (§ 286 bzw. §§ 281–283).\n\n## Mini-Beispiel\nIm Supermarkt des L lässt Azubi A einen Flyerstand umfallen; Kunde K verletzt sich, seine Hose wird beschädigt. K hat gegen L einen Anspruch aus §§ 280 I, 311 II, 241 II. A handelte im Rahmen der vorvertraglichen Rücksichtnahmepflicht; sein Verschulden rechnet L nach § 278 zu; das Vertretenmüssen wird nach § 280 I 2 vermutet.\n\n## Klausurfalle\nDie Pflichtverletzung muss konkret benannt und subsumiert werden – „L hat seine Pflicht verletzt“ genügt nicht. Die Vermutung des § 280 I 2 betrifft nur das Vertretenmüssen, nicht die Pflichtverletzung. § 278 gilt für vertragliche und vorvertragliche Pflichten, nicht für die reine Deliktshaftung (§ 831). Und ein Schaden ohne konkrete Berechnung (z. B. 100 € Mehrkosten) bleibt unvollständig.",
+   "check": [
+    {
+     "q": "Nenne die vier Voraussetzungen des § 280 I.",
+     "a": "Schuldverhältnis, Pflichtverletzung, Vertretenmüssen, Schaden (kausal)."
+    },
+    {
+     "q": "Was vermutet § 280 I 2 – und was nicht?",
+     "a": "Vermutet wird nur das Vertretenmüssen; Pflichtverletzung und Schaden muss der Gläubiger beweisen."
+    },
+    {
+     "q": "Azubi A stößt im Supermarkt einen Stand um, Kunde K wird verletzt. AGL?",
+     "a": "§§ 280 I, 311 II, 241 II; § 278 rechnet das Verschulden des A dem L zu."
+    },
+    {
+     "q": "Wie ist Fahrlässigkeit definiert?",
+     "a": "Außer-Acht-Lassen der im Verkehr erforderlichen Sorgfalt (§ 276 II)."
+    },
+    {
+     "q": "Kann Haftung für Vorsatz vorher ausgeschlossen werden?",
+     "a": "Nein (§ 276 III)."
+    }
+   ],
+   "sources": [
+    "privatrecht_vault/01-Noch-Offen/Privatrecht/CLEAN/vorlesungen/vl-06.md (VL 6, § 280 BGB)",
+    "privatrecht_vault/Privatrecht-Cases.md, Fall 1",
+    "privatrecht_vault/Privatrecht-Study-Guide.md, Abschnitt „Leistungsstörungen“"
+   ]
+  },
+  {
+   "id": "privatrecht-u08",
+   "title": "Verzug, Rücktritt, Unmöglichkeit und Schadensersatz statt der Leistung",
+   "hours": 1.75,
+   "goals": [
+    "Verzug mit Mahnung, Ausnahmen und Verzugszinsen berechnen",
+    "Rücktritt und seine Rechtsfolgen nach § 346 prüfen",
+    "Unmöglichkeit (§ 275) mit § 283 und die Fristsetzung nach § 281 verbinden"
+   ],
+   "nuggets": [
+    {
+     "title": "Verzug § 286",
+     "text": "Fälligkeit + Nichtleistung + Mahnung; Mahnung entbehrlich nach § 286 II (kalendermäßige Zeit, Verweigerung u. a.)."
+    },
+    {
+     "title": "Zinsen § 288",
+     "text": "5 Prozentpunkte über Basiszinssatz, ohne Verbraucher 9; dazu 40 € Pauschale (§ 288 V)."
+    },
+    {
+     "title": "Rücktritt § 323",
+     "text": "Gegenseitiger Vertrag, nicht oder nicht vertragsgemäß erbracht, fruchtlose angemessene Frist; Erklärung § 349."
+    },
+    {
+     "title": "§ 346",
+     "text": "Rückgewähr von Leistungen und Nutzungen, Wertersatz bei Untergang, Verbrauch, Verschlechterung; Ausnahmen § 346 III."
+    },
+    {
+     "title": "§ 275 + § 283",
+     "text": "Unmöglichkeit schließt die Leistungspflicht aus; Schadensersatz statt der Leistung nach § 283."
+    }
+   ],
+   "content_md": "## Verzug (§§ 286, 288)\nVoraussetzungen: fällige Leistung, Nichtleistung, Mahnung. Der Mahnung bedarf es nicht, wenn eine Zeit nach dem Kalender bestimmt ist (§ 286 II Nr. 1), ein Ereignis die Leistung auslöst und eine angemessene Zeit kalendermäßig bestimmt ist (Nr. 2), der Schuldner ernsthaft und endgültig verweigert (Nr. 3) oder besondere Gründe den sofortigen Verzug rechtfertigen (Nr. 4). Bei Entgeltforderungen tritt Verzug spätestens 30 Tage nach Fälligkeit und Zugang der Rechnung ein (§ 286 III), gegenüber Verbrauchern nur mit Hinweis. Das Vertretenmüssen wird vermutet (§ 286 IV).\n\nRechtsfolgen: Schadensersatz neben der Leistung (§ 280 II), Verzugszinsen (§ 288): 5 Prozentpunkte über dem Basiszinssatz, bei Rechtsgeschäften ohne Verbraucher 9 Prozentpunkte; außerdem eine Pauschale von 40 € (§ 288 V); Rücktritt nach § 323.\n\nRechenbeispiel (Übungsfall VL 8, eigene Rechnung): Rechnung über 10.000 €, Basiszinssatz 3,37 %, Verzug vom 1.9. bis 30.9. = 30 Tage. Zinssatz 3,37 + 9 = 12,37 %. Zinsen: 10.000 € × 0,1237 × 30/365 = 101,67 €.\n\n## Rücktritt (§§ 323, 346)\nVoraussetzungen: gegenseitiger Vertrag, fällige Leistung nicht oder nicht vertragsgemäß erbracht, erfolgloses Ablaufen einer angemessenen Frist zur Leistung oder Nacherfüllung. Die Frist ist entbehrlich nach § 323 II (ernsthafte Verweigerung, wesentlicher Termin, besondere Umstände). Rücktrittserklärung § 349. Wirkungen nach § 346: Leistungen zurückgewähren, gezogene Nutzungen herausgeben, Wertersatz bei Untergang, Verbrauch oder Verschlechterung (§ 346 II); § 346 III enthält Ausnahmen (bestimmungsgemäße Ingebrauchnahme, vom Gläubiger zu vertretender Untergang).\n\n## Unmöglichkeit und Schadensersatz statt der Leistung\n§ 275 I: Kann der Schuldner nicht leisten, entfällt die Leistungspflicht; § 275 II grobes Missverhältnis des Aufwands, § 275 III unzumutbare höchstpersönliche Leistung. Schadensersatz statt der Leistung: § 283 bei Unmöglichkeit, § 281 nach fruchtloser Fristsetzung (entbehrlich nach § 281 II), § 282 bei Verletzung einer Pflicht nach § 241 II. § 313 (Störung der Geschäftsgrundlage) führt zur Vertragsanpassung.\n\n## Mini-Beispiele\n1) Teller: A stellt einen Teller für 150 € auf eBay Kleinanzeigen (invitatio); B bietet 150 €, A nimmt an. Der Teller zerbricht (Stückschuld). B kauft bei C für 200 €. Anspruch aus §§ 280 III, 283, 275 I: Mehrkosten 200 − 150 = 50 €; Fahrlässigkeit ist vermutet.\n2) Rücktritt: Lässt F in der Werkstatt eine Nachbesserung vereinbaren und läuft die Frist fruchtlos ab, kann er nach § 323 zurücktreten und die Vergütung zurückverlangen.\n\n## Klausurfalle\nMahnung und Fristsetzung sind die häufigsten Lücken. Bei einer Gattungsschuld ist die Leistung noch möglich – Unmöglichkeit ist dann falsch. Rücktritt verlangt kein Verschulden, Schadensersatz statt der Leistung schon. § 275 und § 283 gehören zusammen. Und § 323 II ersetzt die Fristsetzung nur in den genannten Ausnahmen.",
+   "check": [
+    {
+     "q": "Wann ist die Mahnung entbehrlich?",
+     "a": "§ 286 II: kalendermäßig bestimmte Zeit, Ereignis + angemessene Zeit, ernsthafte und endgültige Verweigerung, besondere Gründe."
+    },
+    {
+     "q": "Basiszinssatz 3,37 %, Rechnung 10.000 €, 30 Verzugstage, B2B. Zinsen?",
+     "a": "12,37 %; 10.000 × 0,1237 × 30/365 = 101,67 €."
+    },
+    {
+     "q": "Welche Voraussetzungen hat der Rücktritt nach § 323 I?",
+     "a": "Gegenseitiger Vertrag, fällige Leistung nicht/nicht vertragsgemäß erbracht, erfolglose angemessene Frist; Erklärung § 349."
+    },
+    {
+     "q": "A's Teller (150 €) zerbricht; B kauft bei C für 200 €. Anspruch?",
+     "a": "§§ 280 III, 283, 275 I: Mehrkosten 200 − 150 = 50 €."
+    },
+    {
+     "q": "Was regelt § 275 II?",
+     "a": "Ausschluss der Leistungspflicht, wenn der Aufwand in grobem Missverhältnis zum Leistungsinteresse steht."
+    }
+   ],
+   "sources": [
+    "privatrecht_vault/01-Noch-Offen/Privatrecht/CLEAN/vorlesungen/vl-06.md (VL 6)",
+    "privatrecht_vault/01-Noch-Offen/Privatrecht/CLEAN/vorlesungen/vl-08.md (VL 8, Übungsfälle 3 und 4)",
+    "privatrecht_vault/Privatrecht-Study-Guide.md, Abschnitte 5.2, 5.3, 5.4"
+   ]
+  },
+  {
+   "id": "privatrecht-u09",
+   "title": "Kaufrecht: Sachmangel, Nacherfüllung und Gewährleistungsrechte",
+   "hours": 1.75,
+   "goals": [
+    "Sach- und Rechtsmangel nach §§ 434, 435 prüfen und den Gefahrübergang bestimmen",
+    "Die Rechte des Käufers nach § 437 mit ihren Zusatzvoraussetzungen durchspielen",
+    "Minderung berechnen und die Sonderregeln des Verbrauchsgüterkaufs anwenden"
+   ],
+   "nuggets": [
+    {
+     "title": "§ 433",
+     "text": "Verkäufer: Übergabe, Eigentumsverschaffung, Freiheit von Sach- und Rechtsmängeln; Käufer: Kaufpreis, Abnahme."
+    },
+    {
+     "title": "§ 434",
+     "text": "Subjektiv Abs. 2, objektiv Abs. 3, Montage Abs. 4, Lieferung einer anderen Sache Abs. 5."
+    },
+    {
+     "title": "§ 437",
+     "text": "Nacherfüllung § 439, Rücktritt §§ 440, 323, Minderung § 441, Schadensersatz §§ 280, 281, 283, 311a."
+    },
+    {
+     "title": "Frist",
+     "text": "Rücktritt und Minderung setzen fruchtlose Nacherfüllungsfrist voraus; § 440 macht sie entbehrlich."
+    },
+    {
+     "title": "§§ 438, 477",
+     "text": "Verjährung: 5 Jahre Bauwerk, sonst 2 Jahre. § 477: im Verbrauchsgüterkauf Mangelvermutung 1 Jahr seit Gefahrübergang."
+    }
+   ],
+   "content_md": "## Pflichten und Mängel\n§ 433: Der Verkäufer übergibt die Sache und verschafft Eigentum; sie ist frei von Sach- und Rechtsmängeln. Der Käufer zahlt den Kaufpreis und nimmt ab.\n\nSachmangel § 434 (Fassung seit 1.1.2022): Die Sache entspricht bei Gefahrübergang nicht\n- der vereinbarten Beschaffenheit, der vorausgesetzten Verwendung oder dem vereinbarten Zubehör (§ 434 II),\n- den objektiven Anforderungen: gewöhnliche Verwendung, übliche Beschaffenheit, öffentliche Äußerungen, Probe, erwartetes Zubehör (§ 434 III),\n- bei Montage durch den Verkäufer oder nach fehlerhafter Anleitung (§ 434 IV), oder es wird eine andere Sache geliefert (§ 434 V).\nRechtsmangel § 435: Dritte können Rechte an der Sache geltend machen. Gefahrübergang: § 446 mit der Übergabe, § 447 beim Versendungskauf mit Auslieferung an den Spediteur oder Frachtführer. § 442: Kennt der Käufer den Mangel, sind seine Rechte ausgeschlossen.\n\n## Rechte des Käufers (§ 437)\n| Nr. | Recht | Norm |\n|---|---|---|\n| 1 | Nacherfüllung | §§ 437 Nr. 1, 439 |\n| 2 | Rücktritt | §§ 437 Nr. 2, 440, 323, 326 V |\n| 2 | Minderung | §§ 437 Nr. 2, 441 |\n| 3 | Schadensersatz | §§ 437 Nr. 3, 440, 280, 281, 283, 311a |\n\nNacherfüllung § 439: Wahlrecht des Käufers zwischen Nachbesserung und Neulieferung; die Kosten trägt der Verkäufer (§ 439 II); er kann die gewählte Art bei unverhältnismäßigen Kosten verweigern (§ 439 IV). Rücktritt und Minderung setzen voraus, dass eine angemessene Frist zur Nacherfüllung erfolglos abgelaufen ist; § 440 macht die Fristsetzung entbehrlich (z. B. ernsthafte Verweigerung). Verjährung § 438: 5 Jahre bei einem Bauwerk, sonst 2 Jahre; bei Arglist gilt die regelmäßige Frist.\n\n## Verbrauchsgüterkauf (§§ 474 ff.)\n§ 474: Verbraucher (§ 13) kauft eine bewegliche Sache vom Unternehmer (§ 14). § 477: Zeigt sich innerhalb eines Jahres seit Gefahrübergang ein Mangel, wird vermutet, dass die Sache schon bei Gefahrübergang mangelhaft war (Beweislastumkehr, neu seit 1.1.2022; vorher 6 Monate). § 475d: Für den Rücktritt ist die Fristsetzung entbehrlich, wenn der Unternehmer trotz angemessener Frist nicht nachgebessert hat, sich nach dem Versuch ein Mangel zeigt, der Mangel schwerwiegend ist oder er die Nacherfüllung verweigert. § 476: Abweichende Vereinbarungen zum Nachteil des Verbrauchers sind unwirksam.\n\nGewährleistung ist gesetzlich und verschuldensunabhängig; die Garantie (§ 443) ist eine vertragliche Zusatzverpflichtung.\n\n## Mini-Beispiele\n1) Minderung: Kaufpreis 12.000 €, Wert der Sache mangelfrei 15.000 €, mangelhaft 10.000 €. Geminderter Kaufpreis: 12.000 × 10.000/15.000 = 8.000 € (eigene Rechnung).\n2) Rücktritt mit Wertersatz: F kauft bei B eine Maschine für 10.000 €; der Mangel (Reparatur 1.000 €) ist erheblich, B verweigert die Nacherfüllung ernsthaft (§ 440). F tritt zurück und stellt die Maschine ungesichert an den Straßenrand; sie geht durch Vandalismus unter. F schuldet Wertersatz, weil er die gebotene Sorgfalt außer Acht ließ (§§ 346 II, III).\n\n## Klausurfalle\nErst Nacherfüllung und Frist prüfen, dann Rücktritt oder Minderung. § 438 gibt 2 Jahre, nicht 3; § 477 gilt nur im Verbrauchsgüterkauf und seit 2022 für 1 Jahr. § 434 II ist vor § 434 III zu prüfen. § 442 (Kenntnis) und die Verweigerung nach § 439 IV werden oft übersehen.",
+   "check": [
+    {
+     "q": "Welche vier Rechte hat der Käufer bei einem Mangel?",
+     "a": "Nacherfüllung (§ 439), Rücktritt (§§ 440, 323), Minderung (§ 441), Schadensersatz (§§ 280, 281, 283, 311a)."
+    },
+    {
+     "q": "Kaufpreis 12.000 €, Wert mangelfrei 15.000 €, mangelhaft 10.000 €. Geminderter Preis?",
+     "a": "12.000 × 10.000/15.000 = 8.000 € (§ 441)."
+    },
+    {
+     "q": "Wie lange verjähren Mängelansprüche beim Bauwerk und sonst?",
+     "a": "5 Jahre beim Bauwerk, sonst 2 Jahre (§ 438)."
+    },
+    {
+     "q": "Was regelt § 477 und für welche Verträge?",
+     "a": "Beweislastumkehr: Mangel innerhalb 1 Jahres seit Gefahrübergang vermutet – nur Verbrauchsgüterkauf (§ 474)."
+    },
+    {
+     "q": "Muss der Käufer die Nachbesserung hinnehmen oder kann er Neulieferung verlangen?",
+     "a": "Er hat die Wahl (§ 439 I); der Verkäufer kann nur bei unverhältnismäßigen Kosten verweigern (§ 439 IV)."
+    }
+   ],
+   "sources": [
+    "privatrecht_vault/01-Noch-Offen/Privatrecht/CLEAN/vorlesungen/vl-07.md (VL 7)",
+    "privatrecht_vault/01-Noch-Offen/Privatrecht/CLEAN/vorlesungen/vl-08.md (VL 8, Übungsfall 4)",
+    "privatrecht_vault/Privatrecht-Study-Guide.md, Abschnitt „Kaufvertrag“"
+   ]
+  },
+  {
+   "id": "privatrecht-u10",
+   "title": "Besondere Vertragstypen: Werk, Dienst, Miete, Darlehen, Leasing",
+   "hours": 1.5,
+   "goals": [
+    "Werkvertrag und Dienstvertrag nach dem geschuldeten Erfolg abgrenzen",
+    "Mängel-, Abnahme- und Kündigungsrechte beim Werkvertrag sowie die Mietminderung anwenden",
+    "Darlehen, Leasing und Factoring mit ihren Besonderheiten einordnen"
+   ],
+   "nuggets": [
+    {
+     "title": "Werkvertrag § 631",
+     "text": "Geschuldet ist die Herstellung eines Werks (Erfolg); Besteller zahlt Vergütung, Abnahme § 640, Fälligkeit § 641 I."
+    },
+    {
+     "title": "§ 648",
+     "text": "Besteller kann jederzeit kündigen; Unternehmer behält Vergütung abzüglich Erspartem, vermutet 5 % des nicht erbrachten Teils."
+    },
+    {
+     "title": "Dienstvertrag § 611",
+     "text": "Geschuldet ist die Tätigkeit, kein Erfolg; § 623 Schriftform der Kündigung, § 626 fristlos aus wichtigem Grund."
+    },
+    {
+     "title": "Miete § 536 I",
+     "text": "Mangel der Mietsache mindert die Miete kraft Gesetzes; bei Aufhebung der Tauglichkeit entfällt sie ganz."
+    },
+    {
+     "title": "Leasing",
+     "text": "Nicht im BGB geregelt; Leasingnehmer trägt Instandhaltungs-, Mängel- und Untergangsrisiko."
+    }
+   ],
+   "content_md": "## Werkvertrag (§§ 631 ff.)\nDer Unternehmer verspricht die Herstellung eines Werks – einen Erfolg –, der Besteller zahlt die Vergütung. Ohne Vereinbarung gilt die fiktive Vergütung (§ 632). Der Besteller hat abzunehmen (§ 640); mit der Abnahme wird die Vergütung fällig (§ 641 I). Mängel: § 633 (Sach- und Rechtsmangel), Rechte nach § 634 (Nacherfüllung, Rücktritt oder Minderung, Schadensersatz); Verjährung § 634a. Sicherung des Werklohns: Unternehmerpfandrecht § 647, Bauhandwerkersicherung § 650f, Bauhandwerkerhypothek § 650e. Kündigung § 648: Der Besteller kann bis zur Vollendung jederzeit kündigen; der Unternehmer erhält die vereinbarte Vergütung, muss sich Erspartes anrechnen lassen; vermutet werden 5 % des auf den nicht erbrachten Teil entfallenden Betrags. § 649 regelt den Kostenanschlag.\n\n## Dienstvertrag (§§ 611 ff.)\nGeschuldet sind Dienste, also eine Tätigkeit, kein Erfolg. Beendigung: § 620 (Ablauf der Zeit), § 623 (Kündigung in Schriftform), § 626 (fristlose Kündigung aus wichtigem Grund). Abgrenzung zum Werkvertrag: Dort ist der Erfolg geschuldet, hier die Tätigkeit.\n\n## Mietvertrag (§§ 535 ff.)\nDer Vermieter überlässt den Gebrauch gegen Miete. Mängel: Nach § 536 I ist die Miete kraft Gesetzes angemessen herabgesetzt oder entfällt ganz; § 536a gibt Schadensersatz. Außerordentliche fristlose Kündigung § 543, Vermieterpfandrecht § 562. Für Wohnraum in Studenten- oder Jugendwohnheimen sind bestimmte Schutzvorschriften ausgenommen (§ 549 III).\n\n## Darlehen, Leasing, Factoring\nDarlehen §§ 488 ff.: Der Darlehensgeber gewährt Geld, der Darlehensnehmer zahlt Zinsen und gibt das Darlehen zurück. Verbraucherdarlehen: Schriftform § 492, Widerrufsrecht, Informationspflichten. Wucher oder wucherähnliches Geschäft: § 138 II.\nLeasing ist nicht im BGB geregelt; der Leasingnehmer trägt Instandhaltungs-, Mängel- und Untergangsrisiko, wirtschaftlich oft „Kauf auf Zeit“. Factoring ist Kauf und Abtretung von Forderungen (§ 398). Weitere Typen: Pacht § 581, Leihe § 598, Franchise- und Lizenzvertrag.\n\n## Mini-Beispiele\n1) Kündigung: Besteller B kündigt einen Werkvertrag über 10.000 €, als 60 % erbracht sind. Auf den nicht erbrachten Teil (4.000 €) entfallen nach der Vermutung des § 648 5 % = 200 €, die dem Unternehmer neben der Vergütung für das Geleistete zustehen (eigene Rechnung).\n2) Mietminderung: Miete 800 €, die Tauglichkeit ist um 25 % gemindert. 800 × 0,25 = 200 €; M schuldet nur 600 € (§ 536 I, eigene Rechnung).\n\n## Klausurfalle\nDie Abgrenzung Werkvertrag/Dienstvertrag läuft über den geschuldeten Erfolg – Bauleistung ist Werkvertrag, Arzt- oder Anwaltsleistung regelmäßig Dienstvertrag. Die Abnahme (§ 640) wird vergessen, obwohl sie die Vergütung fällig macht. Leasing hat keine gesetzliche Regelung; die Risikoverteilung folgt aus dem Vertrag. Und § 536 I wirkt kraft Gesetzes, ohne Gestaltungserklärung.",
+   "check": [
+    {
+     "q": "Worin liegt der Unterschied zwischen Werk- und Dienstvertrag?",
+     "a": "Werkvertrag (§ 631): Erfolg geschuldet. Dienstvertrag (§ 611): Tätigkeit geschuldet."
+    },
+    {
+     "q": "Werkvertrag 10.000 €, 60 % erbracht, Kündigung. Was schuldet der Besteller nach § 648?",
+     "a": "Vergütung für das Geleistete + vermutete 5 % des nicht erbrachten Teils (4.000 €): 5 % = 200 €."
+    },
+    {
+     "q": "Miete 800 €, Tauglichkeit um 25 % gemindert. Was schuldet M?",
+     "a": "600 €; § 536 I mindert kraft Gesetzes (800 × 0,25 = 200 €)."
+    },
+    {
+     "q": "Was regelt § 640 BGB?",
+     "a": "Abnahmepflicht des Bestellers; mit der Abnahme wird die Vergütung fällig (§ 641 I)."
+    },
+    {
+     "q": "Wer trägt beim Leasing das Mängel- und Untergangsrisiko?",
+     "a": "Der Leasingnehmer; Leasing ist nicht im BGB geregelt."
+    }
+   ],
+   "sources": [
+    "privatrecht_vault/01-Noch-Offen/Privatrecht/CLEAN/vorlesungen/vl-09.md (VL 9)",
+    "privatrecht_vault/01-Noch-Offen/Privatrecht/CLEAN/vorlesungen/vl-10.md (VL 10, Darlehen/Leasing/Factoring)",
+    "privatrecht_vault/Privatrecht-Study-Guide.md, Abschnitt „Weitere Vertragstypen“"
+   ]
+  },
+  {
+   "id": "privatrecht-u11",
+   "title": "Gesetzliche Schuldverhältnisse: Bereicherung, Delikt, UWG",
+   "hours": 1.25,
+   "goals": [
+    "Den Bereicherungsanspruch aus § 812 I mit Leistungs- und Eingriffskondiktion prüfen",
+    "Die deliktischen Anspruchsgrundlagen §§ 823, 826, 831 unterscheiden",
+    "Die Zurechnung nach §§ 278 und 831 auseinanderhalten"
+   ],
+   "nuggets": [
+    {
+     "title": "§ 812 I",
+     "text": "Wer durch Leistung oder in sonstiger Weise auf Kosten eines anderen ohne rechtlichen Grund etwas erlangt, muss es herausgeben."
+    },
+    {
+     "title": "§ 818",
+     "text": "Herausgabe von Nutzungen und Ersatz (Abs. 1); Wertersatz bei unmöglicher Herausgabe (Abs. 2)."
+    },
+    {
+     "title": "§ 823 I",
+     "text": "Rechtsgutsverletzung (Leben, Körper, Gesundheit, Freiheit, Eigentum, sonstiges Recht), Widerrechtlichkeit, Vorsatz/Fahrlässigkeit, Schaden."
+    },
+    {
+     "title": "§ 831",
+     "text": "Eigene AGL für Verrichtungsgehilfen; Entlastung möglich, wenn Auswahl und Leitung sorgfältig waren."
+    },
+    {
+     "title": "§ 823 II, § 826",
+     "text": "Verstoß gegen ein Schutzgesetz (z. B. § 263 StGB) bzw. sittenwidrige vorsätzliche Schädigung."
+    }
+   ],
+   "content_md": "## Ungerechtfertigte Bereicherung (§§ 812 ff.)\nWer durch die Leistung eines anderen oder sonst auf dessen Kosten etwas ohne rechtlichen Grund erlangt, ist zur Herausgabe verpflichtet (§ 812 I 1). Zwei Fallgruppen: die Leistungskondiktion (bewusste Zuwendung, z. B. irrtümliche Doppelzahlung) und die Eingriffskondiktion („in sonstiger Weise“). Umfang: Nutzungen und Ersatz (§ 818 I), Wertersatz bei unmöglicher Herausgabe (§ 818 II). Typische Fälle sind die irrtümliche Doppelzahlung, der nichtige Vertrag trotz erbrachter Leistung und die Rückabwicklung nach Anfechtung oder Rücktritt.\n\n## Deliktsrecht (§§ 823 ff.)\n§ 823 I: Wer vorsätzlich oder fahrlässig Leben, Körper, Gesundheit, Freiheit, Eigentum oder ein sonstiges Recht eines anderen widerrechtlich verletzt, haftet auf Schadensersatz. Prüfung: Rechtsgutsverletzung, Widerrechtlichkeit, Vorsatz oder Fahrlässigkeit (§ 276 II), Schaden, Kausalität. Das Vermögen als solches ist kein Rechtsgut des § 823 I.\n§ 823 II: Verstoß gegen ein Schutzgesetz, z. B. § 263 StGB.\n§ 826: sittenwidrige vorsätzliche Schädigung.\n§ 831: Haftung für einen Verrichtungsgehilfen – eine eigenständige Anspruchsgrundlage. Der Geschäftsherr haftet nicht, wenn er bei Auswahl und Leitung die erforderliche Sorgfalt beobachtete (§ 831 I 2).\n§§ 828, 832: Deliktsfähigkeit und Aufsichtspflicht; Eltern haften nur bei Verletzung der Aufsichtspflicht. § 7 StVG: Halterhaftung als Gefährdungshaftung, auch bei Schwarzfahrt. § 252: entgangener Gewinn.\n\n## UWG\n§ 3 I UWG: Unlautere geschäftliche Handlungen sind unzulässig; nach § 3 III sind die im Anhang aufgeführten Handlungen gegenüber Verbrauchern stets unzulässig. Weiter: Rechtsbruch (§ 3a), gezielte Behinderung (§ 4 Nr. 4), irreführende Handlung (§ 5), Vorenthalten wesentlicher Informationen, unzumutbare Belästigung (§ 7).\n\n## Mini-Beispiele\n1) Doppelzahlung: K schuldet 1.200 € Miete und überweist versehentlich 2.400 €. Rückforderung: 2.400 − 1.200 = 1.200 € aus § 812 I 1 Alt. 1.\n2) Fahrradunfall: R fährt zu schnell und missachtet die Vorfahrt; das Fahrrad des A wird für 200 € beschädigt. § 823 I: Eigentumsverletzung, widerrechtlich, fahrlässig, Schaden 200 €.\n\n## Klausurfalle\n§ 831 und § 278 werden verwechselt: § 278 rechnet im Vertrag zu (ohne Entlastung), § 831 ist Delikt mit Entlastungsmöglichkeit. § 823 I schützt kein Vermögen als solches. Die Widerrechtlichkeit muss geprüft werden. Bei § 812 muss benannt werden, warum der rechtliche Grund fehlt (nichtiger Vertrag, Anfechtung, Rücktritt).",
+   "check": [
+    {
+     "q": "K schuldet 1.200 € und überweist 2.400 €. Wie viel kann er zurückverlangen und woraus?",
+     "a": "1.200 € aus § 812 I 1 Alt. 1 (Leistungskondiktion)."
+    },
+    {
+     "q": "Nenne die Tatbestandsmerkmale des § 823 I.",
+     "a": "Rechtsgutsverletzung, Widerrechtlichkeit, Vorsatz/Fahrlässigkeit, Schaden, Kausalität."
+    },
+    {
+     "q": "Was unterscheidet § 831 von § 278?",
+     "a": "§ 831: Delikt, Entlastung bei sorgfältiger Auswahl/Leitung. § 278: vertragliche Zurechnung ohne Entlastung."
+    },
+    {
+     "q": "R beschädigt fahrlässig A's Fahrrad (200 €). Anspruch?",
+     "a": "§ 823 I – Eigentumsverletzung, widerrechtlich, fahrlässig, Schaden 200 €."
+    },
+    {
+     "q": "Welche Fälle deckt § 812 I 1 ab?",
+     "a": "Leistungskondiktion (Alt. 1) und Eingriffskondiktion („in sonstiger Weise“, Alt. 2)."
+    }
+   ],
+   "sources": [
+    "privatrecht_vault/01-Noch-Offen/Privatrecht/CLEAN/vorlesungen/vl-10.md (VL 10)",
+    "privatrecht_vault/Privatrecht-Study-Guide.md, Abschnitt „Gesetzliche Schuldverhältnisse“",
+    "privatrecht_vault/Privatrecht-Cases.md, Fall 5"
+   ]
+  },
+  {
+   "id": "privatrecht-u12",
+   "title": "Sachenrecht: Eigentum, Besitz, gutgläubiger Erwerb und Kreditsicherung",
+   "hours": 1.5,
+   "goals": [
+    "Eigentum und Besitz unterscheiden und den Eigentumserwerb nach § 929 prüfen",
+    "Gutgläubigen Erwerb mit § 932 und die Sperre des § 935 beherrschen",
+    "Eigentumsvorbehalt, Sicherungsübereignung und weitere Kreditsicherheiten erklären"
+   ],
+   "nuggets": [
+    {
+     "title": "Eigentum vs. Besitz",
+     "text": "Eigentum: Herrschaftsmacht (§ 903). Besitz: tatsächliche Gewalt (§ 854 I); abgeleiteter Besitz § 868."
+    },
+    {
+     "title": "§ 929 S. 1",
+     "text": "Einigung + Übergabe; § 929 S. 2: Einigung genügt, wenn der Erwerber bereits Besitzer ist."
+    },
+    {
+     "title": "§ 932, § 935",
+     "text": "Gutgläubiger Erwerb vom Nichtberechtigten, außer bei Bösgläubigkeit/grober Fahrlässigkeit; § 935 sperrt bei gestohlenen oder abhandengekommenen Sachen."
+    },
+    {
+     "title": "§ 985, § 986",
+     "text": "Herausgabeanspruch des Eigentümers; der Besitzer kann ein Recht zum Besitz einwenden."
+    },
+    {
+     "title": "Kreditsicherung",
+     "text": "Personalsicherheit: Bürgschaft §§ 765, 766. Sachsicherheit: Eigentumsvorbehalt § 449, Sicherungsübereignung §§ 929 S. 1, 930."
+    }
+   ],
+   "content_md": "## Eigentum und Besitz\nEigentum ist die umfassende Herrschaftsmacht: Der Eigentümer kann nach Belieben mit der Sache verfahren und andere von jeder Einwirkung ausschließen (§ 903). Besitz ist die tatsächliche Gewalt über die Sache (§ 854 I); § 868 kennt den abgeleiteten Besitz (Besitzmittlungsverhältnis). Besitz ist tatsächlich, Eigentum rechtlich – beides kann auseinanderfallen.\n\n## Eigentumserwerb an beweglichen Sachen\n§ 929 S. 1: Einigung und Übergabe. § 929 S. 2: Die Einigung genügt, wenn der Erwerber die Sache bereits im Besitz hat.\nGutgläubiger Erwerb § 932: Auch wenn der Veräußerer nicht Eigentümer ist, wird der Erwerber Eigentümer, sofern er nicht bösgläubig ist. Bösgläubig ist, wer weiß oder infolge grober Fahrlässigkeit nicht weiß, dass die Sache dem Veräußerer nicht gehört (§ 932 II). § 935 I sperrt den gutgläubigen Erwerb bei gestohlenen, verlorenen oder sonst abhandengekommenen Sachen.\nEigentumsschutz: Herausgabe § 985, Einwendung des Besitzers § 986 (Recht zum Besitz), Beseitigung und Unterlassung § 1004.\nVerbindung und Verarbeitung: § 946 (Grundstück), § 947 (bewegliche Sachen), § 948 (Vermischung), § 950 (Verarbeitung), § 951 (Entschädigung). Grundstücke: §§ 873, 925.\n\n## Kreditsicherung\nPersonalsicherheiten: Bürgschaft §§ 765 ff. (der Bürge steht für die Verbindlichkeit eines Dritten ein; Schriftform § 766), Schuldbeitritt.\nSachsicherheiten: Eigentumsvorbehalt § 449 (Einigung nach § 929 S. 1 unter der aufschiebenden Bedingung des § 158 I, dass der Kaufpreis vollständig gezahlt wird), Sicherungsübereignung (§§ 929 S. 1, 930 – Eigentum geht auf den Gläubiger über, der Besitz bleibt beim Schuldner), Sicherungsabtretung, Pfandrechte (Hypothek, Grundschuld). Gesetzliche Pfandrechte: § 647 (Unternehmer), § 562 (Vermieter).\n\n## Mini-Beispiele\n1) Gutgläubiger Erwerb: A leiht dem B sein Fahrrad; B verkauft und übergibt es für 150 € an C, der B für den Eigentümer hält. C erwirbt nach § 932 Eigentum; A verliert sein Eigentum und muss sich an B halten. Hätte B das Fahrrad gestohlen, greift § 935 – C wird nicht Eigentümer, A kann nach § 985 gegen C vorgehen.\n2) Eigentumsvorbehalt: G liefert A zehn Angeln zu je 200 € (2.000 €) unter Eigentumsvorbehalt. Bis zur vollständigen Zahlung bleibt G Eigentümer (§ 449, § 158 I). Spült eine Flutwelle die Angeln weg, sind sie abhandengekommen; ein gutgläubiger Erwerb Dritter scheitert an § 935.\n3) Sicherungsübereignung: H übereignet seiner Bank den LKW zur Kreditsicherung, ohne ihn zu übergeben (§§ 929 S. 1, 930). Die Bank wird Eigentümerin, H bleibt Besitzer und nutzt den LKW weiter.\n\n## Klausurfalle\nBesitz und Eigentum werden vertauscht. § 932 verlangt guten Glauben im Zeitpunkt der Einigung und scheitert bei § 935. Der Eigentumsvorbehalt ist eine bedingte Einigung, kein Rücktrittsrecht. Bei § 985 ist § 986 zu prüfen. Und der Erwerber wird nur Eigentümer, wenn der Veräußerer Eigentümer ist – sonst über § 932, der bei § 935 endet.",
+   "check": [
+    {
+     "q": "Wie unterscheiden sich Eigentum und Besitz?",
+     "a": "Eigentum: Herrschaftsmacht (§ 903); Besitz: tatsächliche Gewalt (§ 854 I), abgeleitet § 868."
+    },
+    {
+     "q": "B hat das geliehene Rad gestohlen und an gutgläubigen C verkauft. Erwirbt C Eigentum?",
+     "a": "Nein, § 935 I sperrt den gutgläubigen Erwerb bei abhandengekommenen Sachen; A hat § 985 gegen C."
+    },
+    {
+     "q": "Welche Normen tragen die Sicherungsübereignung?",
+     "a": "§§ 929 S. 1, 930 – Eigentum geht auf den Gläubiger über, der Besitz bleibt beim Schuldner."
+    },
+    {
+     "q": "Was ist der Eigentumsvorbehalt rechtstechnisch?",
+     "a": "Einigung nach § 929 S. 1 unter der aufschiebenden Bedingung vollständiger Kaufpreiszahlung (§ 158 I, § 449)."
+    },
+    {
+     "q": "Welche Einwendung hat der Besitzer gegenüber § 985?",
+     "a": "Ein Recht zum Besitz (§ 986)."
+    }
+   ],
+   "sources": [
+    "privatrecht_vault/01-Noch-Offen/Privatrecht/CLEAN/vorlesungen/vl-11.md (VL 11)",
+    "privatrecht_vault/01-Noch-Offen/Privatrecht/CLEAN/vorlesungen/vl-01.md (VL 1, Angler-Fall)",
+    "privatrecht_vault/Privatrecht-Study-Guide.md, Abschnitt „Sachenrecht“"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,520 @@
+{
+ "id": "logistik",
+ "name": "Einführung in die Logistik (Modul Produktion und Logistik)",
+ "short_name": "Logistik",
+ "exam_date": "2027-02-11",
+ "exam": {
+  "time": "",
+  "duration_min": null,
+  "points": null,
+  "format": "Klausur mit Rechen- und Verständnisaufgaben (Aufgabentypen der Tutorien: Graphen-, Wege-, Transport-, Touren- und Materialbedarfsrechnung)",
+  "aids": "",
+  "notes": "Klausurteil Logistik der Modulprüfung 'Produktion und Logistik' am Do 11.02.2027. Kern sind die Tutorienaufgaben 1-21 (Aufgabeneinteilung WS26/27: Tutorium 1: 1-3a, 2: 3b-5, 3: 6-9, 4: 10-14, 5: 15-18, 6: 19-21). In den Unterlagen sind keine Angaben zu Uhrzeit, Dauer, Punktzahl oder Hilfsmitteln belegt."
+ },
+ "workload_h": 11.0,
+ "priority": 2,
+ "overview": "Grundlagen der Logistik (Begriffe, Ziele, Kennzahlen) plus die quantitativen Werkzeuge: Graphentheorie mit topologischer Sortierung, Minimalgerüste (Kruskal, Prim), kürzeste Wege (Dijkstra, Bellman, Tripelalgorithmus), Transport- und Zuordnungsprobleme (Vogel), Rundreise- und Tourenplanung (TSP, Sweep) sowie Beschaffung und Materialbedarfsrechnung (ABC, Gozinto). Klausurtaktisch zählt fast nur Routine: die Tutorienaufgaben 1-21 werden rechnerisch sauber abgefragt, inklusive Algorithmus-Schritte, Zwischenmatrizen und Ergebnisdeutung. Sicher mit Tutorienauftakt (Aufgaben 1-16) und den Touren-/Materialaufgaben 17-21 rechnen, nicht nur lesen. Formulierung der Merksätze ist Sekundärstoff, die Rechenverfahren sind der Kern.",
+ "top_risks": [
+  "Dijkstra nur bei c_ij >= 0 anwenden; negative Bewertungen oder negative Zyklen brauchen Bellman/Ford bzw. werden beim Tripelalgorithmus zur Zyklusdiagnose.",
+  "Bei zyklusfreiheit topologisch sortieren: eine Quelle abarbeiten, streichen, neu suchen - bleibt ein Pfeil ohne Quelle, ist der Digraph zyklisch und die Sortierung unzulässig.",
+  "Minimalgerüst und gerichtetes Minimalgerüst verwechseln: Kruskal/Prim arbeiten auf dem ungerichteten G = Z(G), Dijkstra auf dem Digraphen mit Wurzel q.",
+  "Vogel-Strafkosten werden nur aus unmarkierten Zeilen/Spalten gebildet; bei Gleichstand entscheidet der kleinste Zeilen- dann Spaltenindex, die Restmengenverteilung ist oft die Fehlerquelle.",
+  "ABC-Analyse zuerst nach Umsatz (Preis x Menge) sortieren und kumulieren, nicht nach Menge; Drehung von 70/90-Prozent-Grenzen beachten.",
+  "Sweep startet beim vorgegebenen Kunden und läuft im Uhrzeigersinn der Polarwinkel; Kapazität wird in ME addiert, nicht geschätzt."
+ ],
+ "units": [
+  {
+   "id": "logistik-u01",
+   "title": "Logistikbegriff, Entwicklungsphasen und logistische Kette",
+   "hours": 1.0,
+   "goals": [
+    "Die sieben 'r' und die Logistik als Führungs- und Dienstleistungsfunktion erklären",
+    "Die vier Entwicklungsphasen der Logistik (1970-2000) unterscheiden",
+    "Logistiksysteme nach Ausdehnung, Wertschöpfungsphase, Branche und Aufgaben klassifizieren",
+    "Die logistische Kette von Beschaffung bis Entsorgung mit Lagern und Flüssen skizzieren"
+   ],
+   "nuggets": [
+    {
+     "title": "Sieben r",
+     "text": "Richtige Objekte, Menge, Zeit, Ort, Qualität, Kosten und Informationen - letztes r sind die Informationen."
+    },
+    {
+     "title": "Zwei Rollen",
+     "text": "Logistik ist spezielle Dienstleistungsfunktion (physische Güter, Informationen, Personen) und spezielle Führungsfunktion mit vorwärts- und rückwärtsgerichteten Flüssen."
+    },
+    {
+     "title": "Phasen",
+     "text": "1970 material-/warenflussbezogene Dienstleistung, 1980 Koordinationsfunktion, 1990 Flussorientierung im Unternehmen, 2000 unternehmensübergreifende Flussorientierung (Supply Chain Management)."
+    },
+    {
+     "title": "Systemklassen",
+     "text": "Nach Ausdehnung: Makro-, Mikro-, Metalogistik; nach Funktion: Beschaffungs-, Produktions-, Distributions-, Ersatzteil- und Entsorgungslogistik."
+    },
+    {
+     "title": "Kette",
+     "text": "Unternehmenslogistik = Versorgungslogistik (Beschaffung, Produktion, Distribution) plus Entsorgungslogistik mit Redistribution, Aufbereitung und Wiedereinsatz."
+    }
+   ],
+   "content_md": "## Was Logistik ist\n\nLogistik sichert die Verfügbarkeit der **richtigen Objekte** in der **richtigen Menge**, zur **richtigen Zeit**, am **richtigen Ort**, in der **richtigen Qualität**, zu den **richtigen Kosten** und mit den **richtigen Informationen** (die sieben r). Sie wird zugleich als Dienstleistungsfunktion (Objekte: physische Güter, Informationen, Personen) und als Führungsfunktion verstanden, die vorwärts- und rückwärtsgerichtete Material-, Waren- und Informationsflüsse zwischen Lieferanten, Unternehmen und Kunden steuert. Die Aufgabenfelder heißen Planung, Gestaltung, Steuerung und Abwicklung.\n\n## Entwicklungsphasen\n\n| Phase | Zeitraum | Leitbild |\n|---|---|---|\n| 1 | 1970 | material- und warenflussbezogene Dienstleistung, funktionale Spezialisierung |\n| 2 | 1980 | Koordinationsfunktion, funktionsübergreifende Logistikketten |\n| 3 | 1990 | Flussorientierung im Unternehmen, Prozessmanagement |\n| 4 | 2000 | unternehmensübergreifende Flussorientierung, Supply Chain Management |\n\nTypische Auslöser der Phasen: steigende Variantenzahl und Gesamtkostendenken (Phase 1), Oelkrise und Automatisierung (2), Wettbewerbsintensität und sinkende Wertschöpfungstiefe (3), Globalisierung und globale Wertschöpfungsketten (4).\n\n## Klassifikation von Logistiksystemen\n\nLogistiksysteme sind Systeme zur **raum-zeitlichen Transformation von Gütern**. Sie werden nach Ausdehnung (Makro-, Mikro-, Metalogistik), nach Wertschöpfungsphase (Beschaffungs-, Produktions-, Distributions-, Ersatzteil-, Entsorgungslogistik), nach Branche (Handel, KEP, Verkehr, Krankenhaus) und nach speziellen Aufgaben (Textil-, Lebensmittel-, Tiefkühllogistik) gegliedert.\n\n## Die logistische Kette\n\nDie Unternehmenslogistik läuft vom Markt der Primär- und Sekundärrohstoffe über Beschaffungslager, Produktionsprozesse und Fertigwarenlager zum Absatzmarkt. Sie umfasst die **Versorgungslogistik** (Beschaffungs-, Produktions- und Distributionslogistik) sowie die **Entsorgungslogistik** mit den operativen Bereichen Redistribution, Aufbereitung und Wiedereinsatz. Ist Recycling technisch, ökonomisch und ökologisch tragfähig, schließen sich Versorgungs- und Entsorgungslogistik zum Kreislauf.\n\n## Mini-Beispiel: Logistikvolumen\n\nDie Anteile am Logistikvolumen in Deutschland (Daten 2019) lauten Transport 46 %, Lager und Umschlag 32 %, Bestände 15 %, administrative Aktivitäten 7 %. Probe: 46 + 32 + 15 + 7 = 100 %. Transport und Lager/Umschlag tragen also 78 % des Volumens - dort liegen die größten Kostenhebel. Megatrends wie Globalisierung, Digitalisierung, Additive Fertigung, E-Commerce, Individualisierung, Nachhaltigkeit, Servitization und demografischer Wandel verschieben diese Anteile.\n\n## Klausurfalle\n\nDie Phasen werden häufig mit den Zielen verwechselt: Phase 2 ist die **Koordinationsfunktion**, nicht die Flussorientierung (das ist Phase 3). Und die sieben r enden nicht mit den Kosten - das siebte r sind die Informationen. Bei der Kette sauber zwischen Versorgungs- und Entsorgungslogistik trennen; Redistribution, Aufbereitung und Wiedereinsatz gehören zur Entsorgung, nicht zur Distribution.\n",
+   "check": [
+    {
+     "q": "Nennen Sie die sieben r der Logistik.",
+     "a": "Richtige Objekte, Menge, Zeit, Ort, Qualität, Kosten, Informationen."
+    },
+    {
+     "q": "In welche Phase fällt die Logistik als unternehmensübergreifende Flussorientierung?",
+     "a": "Phase 4 ab 2000 (Supply Chain Management)."
+    },
+    {
+     "q": "Welche drei operativen Aufgaben hat die Entsorgungslogistik?",
+     "a": "Redistribution, Aufbereitung, Wiedereinsatz."
+    },
+    {
+     "q": "Wie groß ist der Anteil von Transport und Lager/Umschlag am Logistikvolumen 2019 zusammen?",
+     "a": "46 % + 32 % = 78 %."
+    }
+   ],
+   "sources": [
+    "Präsentation_EidL_2026_Teil 1.pdf S. 11-36",
+    "Tutorien/Aufgaben.pdf Aufg. 1-21 (Aufgabeneinteilung)"
+   ]
+  },
+  {
+   "id": "logistik-u02",
+   "title": "Logistikziele, Servicegrad und Gesamtkostendenken",
+   "hours": 1.0,
+   "goals": [
+    "Logistikleistung, Logistikkosten und Rentabilitätsziele unterscheiden",
+    "Alpha- und Beta-Servicegrad berechnen und interpretieren",
+    "Zielkonflikte und Zielprofile der Logistik erklären",
+    "Ganzheitlichkeit, Fluss-, Markt- und Zeitorientierung als Gestaltungsprinzipien anwenden"
+   ],
+   "nuggets": [
+    {
+     "title": "Ziel der Logistik",
+     "text": "Marktgerechte Logistikleistung bei minimalen Logistikkosten; Rentabilitätsziele sind kürzere Kapitalbindung und geringere anteilige Logistikkosten."
+    },
+    {
+     "title": "Leistungselemente",
+     "text": "Lieferzeit, Lieferzuverlässigkeit (Liefer-/Termintreue), Lieferflexibilität, Lieferqualität, Informationsfähigkeit."
+    },
+    {
+     "title": "Alpha-Servicegrad",
+     "text": "Anteil der Perioden ohne Fehlmenge an der Gesamtzahl der Perioden - sagt nichts über die Höhe der Fehlmengen."
+    },
+    {
+     "title": "Beta-Servicegrad",
+     "text": "1 minus mittlere nicht erfüllte Nachfrage pro Periode durch mittlere Gesamtnachfrage pro Periode - sagt nichts über den Zeitpunkt des Fehlbestands."
+    },
+    {
+     "title": "Gesamtkosten",
+     "text": "Ganzheitlichkeit heißt Gesamtkostendenken: isolierte Optimierung von Transport- oder Bestandskosten führt nicht zum Minimum der Summe."
+    }
+   ],
+   "content_md": "## Ziele der Logistik\n\nOberziel ist das Erbringen einer **marktgerechten Logistikleistung bei minimalen Logistikkosten**. Logistikleistung ist ein immaterielles Ergebnis mit Dienstleistungscharakter (Immaterialität, Nutzenstiftung, Integration des externen Faktors) und besteht aus fünf Elementen: Lieferzeit, Lieferzuverlässigkeit (Liefer-/Termintreue), Lieferflexibilität, Lieferqualität und Informationsfähigkeit. Logistikkosten entstehen durch physischen Materialfluss, Informationsfluss, Management, Bevorratung und mangelnde Prozesssicherheit. Rentabilitätsziele sind die Verkürzung der Kapitalbindungsdauer und die Reduzierung der anteiligen Logistikkosten.\n\n## Servicegrad: alpha und beta\n\nDer **alpha-Servicegrad** misst, in wie vielen Perioden kein Fehlbestand auftrat:\n\nalpha = Perioden ohne Fehlmenge / Gesamtanzahl Perioden\n\nDer **beta-Servicegrad** misst die Menge:\n\nbeta = 1 - (mittlere nicht erfüllte Nachfrage pro Periode) / (mittlere gesamte Nachfrage pro Periode)\n\n**Beispiel (Bestand S = 110 ME je Woche):** Nachfrage 80, 70, 120, 90, 130, 90 (Summe 580), Fehlmengen in Woche 3 und 5 mit 10 und 20 (Summe 30). Dann ist alpha = 4/6 = **66,7 %** (vier von sechs Perioden ohne Fehlmenge) und beta = 1 - 30/580 = **94,8 %**. Der beta-Wert ist deutlich besser, weil er die Höhe der Fehlmengen relativiert - genau die typische Klausurfalle: alpha bestraft jede Fehlperiode gleich, beta gewichtet nach Menge.\n\n## Zielkonflikte und Zielprofile\n\nKostenminimierung steht in Konkurrenz zu Qualitätserhöhung, Flexibilitätssteigerung und erwartungsgemäßer Lieferung. Ein Zielprofil gewichtet diese vier Achsen (hohe Qualität, niedrige Kosten, hohe Flexibilität, termingerechte Lieferung) und macht den Zielkonflikt sichtbar. Praxisbelege: schnelle Lieferversprechen (10 Minuten) kippten in Verluste; Apple führt Bestände als \"defect\".\n\n## Gestaltungsprinzipien\n\n- **Ganzheitlichkeit:** Systemdenken, keine isolierte Optimierung. Abbildung 10 zeigt den Trade-off: kleine Lieferlosgrößen senken Bestandskosten, erhöhen aber Transportkosten - das Optimum liegt bei den minimalen Gesamtkosten, nicht beim Minimum einer Kurve.\n- **Flussorientierung:** horizontales, prozessorientiertes Konzept; Bestände verdecken Störungen, ermöglichen aber auch konstante Auslastung.\n- **Marktorientierung:** Denken in Kundenvorteilen (strategisches Dreieck Kunde, Unternehmen, Wettbewerb).\n- **Zeitorientierung:** Geschwindigkeit, Pünktlichkeit, Reaktionsfähigkeit; wirkt auf Durchlauf-, Wiederbeschaffungs- und Lieferzeit.\n\nDie Logistikkonzeption ist normativ verankert, darauf bauen strategisches und operatives Logistikmanagement auf.\n\n## Klausurfalle\n\nBei alpha und beta immer die Bezugsgröße benennen: alpha = Perioden, beta = Mengen. Wer alpha mit 1 - 30/580 berechnet, verliert die Definition; wer bei beta die Perioden zählt, ebenso. Beim Gesamtkostendenken wird oft nur die eine Kurve minimiert - gefragt ist der Schnittpunkt bzw. die Summe.\n",
+   "check": [
+    {
+     "q": "Nachfrage 80, 70, 120, 90, 130, 90 bei Bestand 110: alpha und beta?",
+     "a": "alpha = 4/6 = 66,7 %; beta = 1 - 30/580 = 94,8 %."
+    },
+    {
+     "q": "Warum kann beta hoch sein, obwohl alpha niedrig ist?",
+     "a": "beta gewichtet die Fehlmenge relativ zur Gesamtnachfrage; eine Periode mit kleiner Fehlmenge drukct beta nur wenig, alpha zählt sie voll."
+    },
+    {
+     "q": "Was besagt Ganzheitlichkeit im Kostenkontext?",
+     "a": "Gesamtkostendenken: Isolierte Transport- oder Bestandskostenoptimierung verschlechtert die Summe."
+    },
+    {
+     "q": "Welche fünf Elemente trägt die Logistikleistung?",
+     "a": "Lieferzeit, Lieferzuverlässigkeit, Lieferflexibilität, Lieferqualität, Informationsfähigkeit."
+    }
+   ],
+   "sources": [
+    "Präsentation_EidL_2026_Teil 1.pdf S. 39-56"
+   ]
+  },
+  {
+   "id": "logistik-u03",
+   "title": "Graphen, Matrizen und topologische Sortierung",
+   "hours": 1.5,
+   "goals": [
+    "Graph und Digraph, schlichte Graphen und Gradbegriffe sicher verwenden",
+    "Adjazenz- und Inzidenzmatrix aufstellen und daraus Grade ablesen",
+    "Zusammenhangseigenschaften (stark, schwach, Komponenten) beurteilen",
+    "Zyklusfreiheit prüfen und eine topologische Sortierung durchführen",
+    "Baum, Gerüst, Eulersche und Hamiltonsche Linie abgrenzen"
+   ],
+   "nuggets": [
+    {
+     "title": "Schlicht",
+     "text": "Ein Graph ist schlicht, wenn er keine Schleifen und keine parallelen Kanten hat; (1,2) und (2,1) sind gegenläufig, nicht parallel."
+    },
+    {
+     "title": "Matrizen",
+     "text": "Adjazenzmatrix A: Zeilensumme = Ausgangsgrad g+, Spaltensumme = Eingangsgrad g-; Inzidenzmatrix H: +1 beim Anfangsknoten, -1 beim Endknoten, Lesart spaltenweise."
+    },
+    {
+     "title": "Zusammenhang",
+     "text": "Stark zusammenhängend: jeder erreicht jeden. Schwach: zusammenhängend, aber nicht jeder erreicht jeden - Schnelltest: alle Knoten verbunden, aber es gibt Quelle oder Senke."
+    },
+    {
+     "title": "Baum und Gerüst",
+     "text": "Baum: zusammenhängend, kreisfrei, n-1 Kanten. Gerüst (spannender Baum): Baum mit allen n Knoten des Graphen. Wald: k getrennte Bäume."
+    },
+    {
+     "title": "Euler und Hamilton",
+     "text": "Eulersche Linie nutzt jede Kante einmal (Briefträgerproblem); geschlossen nur bei lauter geraden Graden (Digraph: g+ = g-). Hamiltonsche Linie besucht jeden Knoten einmal (TSP)."
+    },
+    {
+     "title": "Topologisch sortieren",
+     "text": "Nur bei zyklenfreien Digraphen: Quelle mit kleinster Nummer wählen, streichen, wiederholen; bleibt ein Pfeil übrig, ohne dass eine Quelle existiert, ist der Digraph zyklisch."
+    }
+   ],
+   "content_md": "## Graph, Digraph, Grad\n\nEin **Graph** G = (V, E) verbindet Knoten durch ungerichtete Kanten ([1,2] = [2,1]), ein **Digraph** durch gerichtete Pfeile ((1,2) ungleich (2,1)). Ein Pfeil ist mit dem Anfangsknoten positiv, mit dem Endknoten negativ inzident. **Schlicht** heißt: keine Schleife, keine parallelen Kanten. Der **Grad** g zählt inzidente Kanten bzw. Pfeile; im Digraphen gibt es Ausgangsgrad g+ und Eingangsgrad g-. Eine **Quelle** hat nur hinausführende, eine **Senke** nur hereinführende Pfeile, ein **isolierter** Knoten hat Grad 0.\n\n## Matrizen\n\nDie **Adjazenzmatrix** A hat a_ij = 1, wenn i und j verbunden sind; beim Graphen ist sie symmetrisch. Im Digraphen gilt: Zeilensumme von A = g+(i), Spaltensumme = g-(i). Die **Inzidenzmatrix** H ist kanten- bzw. pfeilorientiert und wird spaltenweise gelesen: +1 beim Anfangsknoten, -1 beim Endknoten, sonst 0. Jede Spalte summiert sich also zu 0.\n\n## Zusammenhang\n\nEine **Kette** ist eine offene Kantenfolge ohne doppelten Knoten, ein **Kreis** geschlossen mit mindestens drei Kanten ([1,2,1] ist keiner). Ein Graph ist **zusammenhängend**, wenn jeder Knoten jeden erreicht, sonst zerfällt er in Komponenten. Im Digraphen unterscheidet man **stark** (jeder erreicht jeden) und **schwach** (nur der ungerichtete Zusammenhang). Schnelltest für schwach: alle Knoten sind verbunden, aber es gibt eine Quelle oder Senke.\n\n## Bäume, Gerüste, Eulersche und Hamiltonsche Linie\n\n**Baum:** zusammenhängend, kreisfrei, n-1 Kanten. n-1 Kanten allein genügen nicht - ein Kreis mit n-1 Kanten und ein isolierter Knoten sind kein Baum. **Gerüst:** Baum mit allen Knoten; das **Minimalgerüst** minimiert die Summe der Kantenbewertungen. **Bipartit:** Knoten in zwei Gruppen, Kanten nur zwischen den Gruppen. Ein **Wurzelbaum** hat eine Wurzel q als einzige Quelle, alle anderen Knoten genau einen eingehenden Pfeil. **Eulersche Linie:** jede Kante genau einmal; geschlossen existiert sie genau dann, wenn alle Grade gerade sind (im Digraphen g+ = g-), bei zwei ungeraden Knoten nur offen. **Hamiltonsche Linie:** jeder Knoten genau einmal; vollständige Graphen haben immer einen Hamiltonschen Kreis. Beide Begriffe sind unabhängig.\n\n## Topologische Sortierung\n\nVorgehen: eine Quelle wählen, sie mit der nächsten Nummer versehen und streichen, dann neu suchen. Sind keine Pfeile mehr da, dürfen die restlichen Knoten beliebig nummeriert werden. Findet man keine Quelle mehr, obwohl noch Pfeile existieren, enthält der Digraph einen Zyklus - dann ist keine topologische Sortierung möglich. Für ungerichtete Graphen prüft man Kreisfreiheit, indem man wiederholt Knoten mit Grad 1 streicht; bleibt keine Kante übrig, ist G kreisfrei.\n\n**Beispiel (Aufgabe 1):** Pfeile (1,2),(1,3),(1,4),(2,3),(2,6),(3,5),(3,6),(4,5),(6,5). Eingangsgrade: 1:0, 2:1, 3:2, 4:1, 5:3, 6:2. Einzige Quelle ist 1. Nach Streichen werden 2 und 4 zu Quellen; wählt man 2, danach 3, dann 4 und 6, ergibt sich die zulässige Nummerierung **1, 2, 3, 4, 6, 5** (auch 1, 2, 4, 3, 6, 5 ist zulässig). Die Lösung zeigt die Zwischenmengen: k = 0 Quelle 1, danach 2, dann 3, am Ende 4 und 5.\n\n## Klausurfalle\n\nZwei Fehler kosten Punkte: (1) Adjazenz- und Inzidenzmatrix verwechseln - A ist knotenorientiert mit 0/1, H pfeilorientiert mit +1/-1. (2) \"Schwach zusammenhängend\" mit \"nicht zusammenhängend\" verwechseln. Bei Euler zählt die Kante, bei Hamilton der Knoten; \"Haus vom Nikolaus\" ist offen Eulersch, weil zwei ungerade Knoten vorliegen.\n",
+   "check": [
+    {
+     "q": "Wie liest man g+ und g- aus der Adjazenzmatrix eines Digraphen ab?",
+     "a": "g+(i) = Zeilensumme, g-(j) = Spaltensumme."
+    },
+    {
+     "q": "Ein Digraph hat die Pfeile (1,2),(1,3),(1,4),(2,3),(2,6),(3,5),(3,6),(4,5),(6,5). Geben Sie eine topologische Sortierung an.",
+     "a": "z. B. 1, 2, 3, 4, 6, 5; einzige Quelle ist 1."
+    },
+    {
+     "q": "Wann existiert eine geschlossene Eulersche Linie?",
+     "a": "Wenn alle Knotengrade gerade sind (Digraph: g+ = g-)."
+    },
+    {
+     "q": "Wie viele Kanten hat ein Baum mit n Knoten, und warum reicht n-1 nicht?",
+     "a": "n-1; ein Kreis mit n-1 Kanten plus isolierter Knoten ist unzusammenhängend."
+    },
+    {
+     "q": "Was passiert beim topologischen Sortieren, wenn keine Quelle mehr vorhanden ist, aber noch Pfeile existieren?",
+     "a": "Der Digraph enthält einen Zyklus; topologische Sortierung unmöglich."
+    }
+   ],
+   "sources": [
+    "Präsentation_EidL_2026_Teil 1.pdf S. 84-109",
+    "Vorlesung/3. Vorlesung/Factsheet_3.2_kompakt.pdf",
+    "Vorlesung/3. Vorlesung/Topologische Sortierung.pdf",
+    "Tutorien/Aufgaben.pdf Aufg. 1-4, 14",
+    "Tutorien/Kurzlösungen_Aufgaben.pdf Aufg. 1-4, 14"
+   ]
+  },
+  {
+   "id": "logistik-u04",
+   "title": "Minimalgerüste mit Kruskal und Prim",
+   "hours": 1.5,
+   "goals": [
+    "Kruskal- und Prim-Algorithmus schrittweise ausführen",
+    "Kreisentstehung erkennen und Kanten korrekt verwerfen",
+    "Minimalgerüst-Längen berechnen und die Abbruchbedingung prüfen",
+    "Minimal- und Maximalgerüst sowie den Unterschied zu gerichteten Gerüsten erklären"
+   ],
+   "nuggets": [
+    {
+     "title": "Kruskal",
+     "text": "Alle Kanten aufsteigend sortieren, der Reihe nach aufnehmen, wenn kein Kreis entsteht; Abbruch bei n-1 Kanten."
+    },
+    {
+     "title": "Prim",
+     "text": "Von einem Startknoten aus jeweils die günstigste Kante zwischen der Baummenge W und der Restmenge V wählen."
+    },
+    {
+     "title": "Aufgabe 6",
+     "text": "Minimalgerüst Länge 13 über [3,4]=1, [4,5]=2, [1,6]=2, [2,3]=4, [4,6]=4; die Kante [3,5]=3 schließt einen Kreis und wird verworfen."
+    },
+    {
+     "title": "Aufgabe 5a",
+     "text": "In G = Z(G) ergibt Kruskal die Länge 21 mit den Kanten (2,3)=2, (1,2)=3, (5,6)=3, (3,5)=4, (5,7)=4, (4,5)=5."
+    },
+    {
+     "title": "Maximalgerüst",
+     "text": "Gleiches Vorgehen, aber Kante mit dem größten Wert wählen; zulässig ohne positive Kreise."
+    }
+   ],
+   "content_md": "## Aufgabe und Begriff\n\nEin **Gerüst** (spannender Baum) verbindet alle n Knoten mit n-1 Kanten und ist kreisfrei. Das **Minimalgerüst** minimiert die Summe der Kantenbewertungen, das Maximalgerüst maximiert sie. Beispiele sind Versorgungsnetze (Ortschaften mit minimaler Gesamtlänge verbinden). Voraussetzung: der Graph ist zusammenhängend und hat keine negativen Kreise.\n\n## Kruskal-Algorithmus\n\n1. Alle Kanten nach aufsteigender Bewertung sortieren.\n2. Kanten in dieser Reihenfolge auswählen, solange das entstehende Gerüst kreisfrei bleibt; sonst verwerfen.\n3. Abbruch, wenn n-1 Kanten aufgenommen sind oder alle Kanten geprüft wurden.\n\n**Beispiel Aufgabe 6** (Kanten mit Bewertung): [3,4]=1, [4,5]=2, [1,6]=2, [3,5]=3, [2,3]=4, [4,6]=4, [1,3]=5, [1,2]=6, [1,4]=6, [5,6]=7.\n- k=1: [3,4]=1 aufnehmen.\n- k=2: [4,5]=2 aufnehmen.\n- k=3: [1,6]=2 aufnehmen.\n- k=4: [3,5]=3 würde den Kreis 3-4-5 schließen, verwerfen.\n- k=5: [2,3]=4 aufnehmen.\n- k=6: [4,6]=4 aufnehmen, damit sind 5 = n-1 Kanten erreicht: Ende.\nSumme: 1 + 2 + 2 + 4 + 4 = **13**.\n\n## Prim-Algorithmus\n\n1. Startknoten w wählen, W = {w}, E* leer.\n2. Kante [u,v] mit u in W und v außerhalb von W wählen, die minimale Bewertung hat.\n3. Kante aufnehmen, v zu W hinzufügen; wiederholen, bis W alle Knoten enthält.\n\nPrim läuft über Knoten, Kruskal über Kanten - beide liefern dasselbe Minimalgerüst-Gewicht, aber nicht zwingend dieselbe Kantenmenge. Beim obigen Beispiel mit Start W = {3}: aus {3} führt die günstigste Kante [3,4]=1, danach aus {3,4} die Kante [4,5]=2. Aus {3,4,5} sind die günstigsten Kanten nach außen [4,6]=4 und [2,3]=4 (nicht [3,5]=3, das wäre ein Kreis); dann [1,6]=2 und zuletzt [2,3]=4. Summe 1 + 2 + 4 + 2 + 4 = 13.\n\n## Aufgabe 5a: Kruskal auf Z(G)\n\nDie Bewertungsmatrix C ist gerichtet; im symmetrisierten Graphen G = Z(G) wird eine Kante [i,j] mit dem kleineren der beiden Werte c_ij und c_ji bewertet (nur so stimmt die Musterlösung). Sortierte Kanten: [2,3]=2 (c23), [1,2]=3 (c12, nicht c21=6), [5,6]=3 (c65, da c56 unendlich), [3,5]=4 (c53), [5,7]=4 (c75), [4,5]=5 (c54), dann [4,6]=6, [4,7]=7, [2,4]=7 usw. Aufgenommen werden sechs Kanten (n=7): (2,3), (1,2), (5,6), (3,5), (5,7), (4,5) mit 2+3+3+4+4+5 = **21**. Die Musterlösung bestätigt Länge 21.\n\n## Klausurfalle\n\nDer häufigste Fehler ist, [3,5]=3 aufzunehmen, weil der Wert kleiner ist als 4 - der Kreis 3-4-5 verbietet es. Zweiter Fehler: bei gerichteter Matrix die falsche Richtung lesen. Drittens: n-1 Kanten sind notwendig, aber erst mit Kreisfreiheit und Zusammenhang hinreichend; ein Gerüst mit n-1 Kanten, das einen Rest isoliert, ist keines.\n",
+   "check": [
+    {
+     "q": "Aufgabe 6: Länge des Minimalgerüsts mit Kruskal?",
+     "a": "13 über [3,4]=1, [4,5]=2, [1,6]=2, [2,3]=4, [4,6]=4; [3,5]=3 als Kreis verworfen."
+    },
+    {
+     "q": "Warum wird [3,5]=3 in Aufgabe 6 verworfen?",
+     "a": "3, 4 und 5 sind bereits über [3,4] und [4,5] verbunden; die Kante schlösse einen Kreis."
+    },
+    {
+     "q": "Wie viele Kanten hat ein Minimalgerüst bei 7 Knoten, und welche Länge liefert Aufgabe 5a?",
+     "a": "6 Kanten; Länge 21."
+    },
+    {
+     "q": "Worin unterscheiden sich Kruskal und Prim im Vorgehen?",
+     "a": "Kruskal sortiert Kanten global und prüft auf Kreise; Prim wächst vom Startknoten und nimmt die günstigste Kante zwischen W und Rest."
+    }
+   ],
+   "sources": [
+    "Präsentation_EidL_2026_Teil2.pdf S. 7-13",
+    "Tutorien/Aufgaben.pdf Aufg. 5, 6",
+    "Tutorien/Kurzlösungen_Aufgaben.pdf Aufg. 5, 6"
+   ]
+  },
+  {
+   "id": "logistik-u05",
+   "title": "Kürzeste Wege: Dijkstra, Bellman und Tripelalgorithmus",
+   "hours": 1.5,
+   "goals": [
+    "Bewertungs- und Entfernungsmatrix aufstellen und lesen",
+    "Dijkstra mit Wurzel q durchführen und Vorgänger mitführen",
+    "Bellman für zyklenfreie Netze und den Tripelalgorithmus für alle Paare anwenden",
+    "Label-Setting und Label-Correcting sowie negative Zyklen unterscheiden"
+   ],
+   "nuggets": [
+    {
+     "title": "Dijkstra",
+     "text": "Label-Setting für c_ij >= 0: markierte Knoten mit kleinster Distanz endgültig wählen, Nachfolger relaxieren, jeden Knoten einmal."
+    },
+    {
+     "title": "Bellman",
+     "text": "Für zyklenfreie Netze topologisch sortieren, dann d_qj = min über Vorgänger k von d_qk + c_kj; für q > 1 gilt d_qj = unendlich für alle j < q."
+    },
+    {
+     "title": "Tripelalgorithmus",
+     "text": "Floyd: für jeden Umwegknoten k prüfen, ob d_ij über d_ik + d_kj kleiner wird; O(n^3), Ergebnis D und Wegematrix W."
+    },
+    {
+     "title": "Aufgabe 9",
+     "text": "P nach H: direkt 10, über Z2 und Z3 4+2+1 = 7 (auch Dijkstra liefert 7), über Z1 wäre es 5+2+1 = 8."
+    },
+    {
+     "title": "Aufgabe 8",
+     "text": "Vom Restaurant 1: d = (0, 340, 530, 1090, 1010, 1850); kürzester Weg zu Knoten 6 ist 1-3-5-6 mit 1850 m."
+    },
+    {
+     "title": "Negative Werte",
+     "text": "Dijkstra scheitert bei c_ij < 0; Tripelalgorithmus deckt negative Zyklen auf, wenn d_ii < 0 auftritt."
+    }
+   ],
+   "content_md": "## Bewertungs- und Entfernungsmatrix\n\nEin bewerteter Digraph hat C = (c_ij) mit c_ij = 0 auf der Diagonale, c_ij = c(i,j) für Pfeile und unendlich sonst. Die Distanz eines Weges ist die Summe der Pfeilbewertungen; die **Entfernungsmatrix** D enthält d_ij = min c(i nach j). Kosten, Distanz, Zeit oder Gewinn können Bewertungen sein.\n\n## Dijkstra (Baumalgorithmus, ein Startknoten)\n\n1. M = {q}, d_qj = unendlich für j ungleich q, d_qq = 0.\n2. Wähle i aus M mit minimalem d_qi.\n3. Entferne i aus M (endgültig markiert).\n4. Für alle Nachfolger j von i: falls j unerreicht, setze d_qj = d_qi + c_ij und Vorgänger V(j) = i; falls j noch in M ist und die neue Distanz kleiner ist, aktualisiere d und V(j).\n5. Wiederholen, bis M leer ist.\n\n**Beispiel (Aufgabe 5b, Wurzel 3):** Ergebnis d_3T = (7, 10, 0, 21, 16, 27, 12). Die 0 steht beim Startknoten 3, d_3T ist ein Vektor über alle Knoten in Reihenfolge. **Aufgabe 9 (P nach H):** C_0 enthält P-Z1 = 5, P-Z2 = 4, P-H = 10, Z1-Z3 = 2, Z2-Z3 = 2, Z1-H = Z2-H = 4, Z3-H = 1. Dijkstra liefert d_PH = 7 über P-Z2-Z3-H (4+2+1); der Weg über Z1 kostet 8, direkt 10.\n\n## Bellman (zyklenfreies Netz)\n\nIst der Digraph zyklenfrei, lässt er sich topologisch sortieren, und die kürzesten Wege sind in einem Durchgang berechenbar: d_1j = min über k in V(j) von (d_1k + c_kj). **Beispiel Aufgabe 8 (Dorfnetz, Wurzel 1):** d = (0, 340, 530, 1090, 1010, 1850). Knoten 4 erreicht man über 1-2-4 mit 340+750 = 1090 (über 1-3-4 wäre es 530+570 = 1100), Knoten 5 über 1-3-5 mit 530+480 = 1010, Knoten 6 über 1-3-5-6 mit 1010+840 = 1850. Der Lieferweg zum Knoten 6 ist also 1-3-5-6.\n\n## Tripelalgorithmus (Floyd, alle Paare)\n\nStart mit C als D0 und der Vorgängermatrix W0 (i bei Diagonale und Pfeil, sonst unendlich). Für k = 1 bis n prüfe für alle i, j: ist d_ik + d_kj kleiner als d_ij, so ersetze d_ij und setze w_ij = w_kj. Aufwand O(n^3). **Beispiel aus der Vorlesung:** c_12 = 5, c_13 = 2, c_14 = 4, c_23 = 3, c_32 = 2, c_34 = 1. Dann ist d_14 = 3 über 1-3-4 (2+1) statt direkt 4, d_24 = 4 über 2-3-4, d_12 = 4 über 1-3-2 (2+2). Umwege über Quelle und Senke können entfallen.\n\n## Verfahrensvergleich und Fallen\n\n**Label-Setting** (Dijkstra) prüft jeden erreichbaren Knoten genau einmal, erfordert c_ij >= 0. **Label-Correcting** (Ford) wählt beliebig und darf Knoten erneut markieren, erlaubt beliebige c_ij. Baumalgorithmen liefern Wege von einem Knoten zu allen, Matrixalgorithmen zwischen allen Paaren; beim Tripelalgorithmus ist die Wegematrix W das Gedächtnis: w_ij ist der direkte Vorgänger von j auf dem Weg i nach j. **Klausurfalle:** Bei negativen Bewertungen Dijkstra verbieten; bei Aufgabe 13 ist C_2 als Ausgangsmatrix für den Tripelalgorithmus geeignet, C_1 und C_3 nicht. Wer bei Bellman die Vorgängerknoten nicht mitführt, kann den Weg nicht rekonstruieren.\n",
+   "check": [
+    {
+     "q": "Aufgabe 9: Kürzester Weg P nach H und Kosten?",
+     "a": "P-Z2-Z3-H mit 4+2+1 = 7."
+    },
+    {
+     "q": "Aufgabe 8: Wie weit ist Knoten 6 vom Restaurant entfernt und über welchen Weg?",
+     "a": "1850 m über 1-3-5-6 (530+480+840)."
+    },
+    {
+     "q": "Welche Bedingung gilt für Dijkstra?",
+     "a": "Alle Kantenbewertungen c_ij >= 0 (Label-Setting)."
+    },
+    {
+     "q": "Tripelbeispiel: d_14 bei c_12=5, c_13=2, c_14=4, c_34=1?",
+     "a": "3 über 1-3-4."
+    },
+    {
+     "q": "Woran erkennt der Tripelalgorithmus einen negativen Zyklus?",
+     "a": "An einem negativen Diagonaleintrag d_ii < 0."
+    }
+   ],
+   "sources": [
+    "Präsentation_EidL_2026_Teil2.pdf S. 14-33",
+    "Tutorien/Aufgaben.pdf Aufg. 7-13",
+    "Tutorien/Kurzlösungen_Aufgaben.pdf Aufg. 7-13"
+   ]
+  },
+  {
+   "id": "logistik-u06",
+   "title": "Transportproblem und Vogel'sche Approximation",
+   "hours": 1.5,
+   "goals": [
+    "Das klassische Transportproblem als LP mit Angebots- und Bedarfsrestriktionen formulieren",
+    "Lösbarkeit und Ganzzahligkeit begründen",
+    "Die Vogel'sche Approximation mit Strafkosten und Markierungen durchrechnen",
+    "Ergebnisse interpretieren und Kosten kontrollieren"
+   ],
+   "nuggets": [
+    {
+     "title": "Modell",
+     "text": "min Summe c_ij x_ij unter Zeilensummen = a_i, Spaltensummen = b_j, x_ij >= 0; lösbar wenn Summe Angebot = Summe Bedarf."
+    },
+    {
+     "title": "Ganzzahligkeit",
+     "text": "Die Datenmatrix A ist total unimodular (Determinanten -1, 0, 1) und hat Rang m+n-1; ganzzahlige a_i, b_j erzwingen ganzzahlige Lösung."
+    },
+    {
+     "title": "Strafkosten",
+     "text": "Differenz zwischen zweitkleinstem und kleinstem Kostenelement jeder unmarkierten Zeile und Spalte; größte Strafkosten zuerst."
+    },
+    {
+     "title": "Aufgabe 16",
+     "text": "Busse: F schickt 2 nach F und 1 nach K, KA 1 nach HH und 2 nach K, S 1 nach HH und 2 nach M - Gesamtweg 2580 km."
+    },
+    {
+     "title": "Aufgabe 15",
+     "text": "Umlagerung von Fünf- und Dreitonnenbestand: minimal 7 Kosteneinheiten bei Aufteilung 1-1:2, 1-2:1, 1-3:2, 2-2:1, 2-4:2."
+    }
+   ],
+   "content_md": "## Das klassische Transportproblem\n\nGegeben sind m Anbieter mit Angebot a_i, n Nachfrager mit Bedarf b_j und Kosten c_ij pro transportierter Einheit. Gesucht ist die Transportmenge x_ij, die die Gesamtkosten minimiert:\n\nmin Summe über i, j von c_ij x_ij, mit Zeilensummen x = a_i, Spaltensummen x = b_j, x_ij >= 0.\n\nDas ist ein Zuordnungsproblem (Anbieter zu Nachfragern), kein Reihenfolgeproblem. **Lösbarkeit:** a_i, b_j >= 0 und Summe a_i = Summe b_j. Jede Spalte der Datenmatrix hat genau zwei Einsen (Angebots- und Bedarfsrestriktion), die Matrix ist total unimodular mit Rang m+n-1; deshalb ist die Lösung bei ganzzahligen Daten automatisch ganzzahlig. Buffer-Fälle erfordern Ausgleich (Dummy-Zeile oder -Spalte).\n\n## Vogel'sche Approximation (Eröffnungsverfahren)\n\n1. x_ij = 0, alle Zeilen und Spalten unmarkiert.\n2. Für jede unmarkierte Zeile Strafkosten delta_c = zweitkleinstes minus kleinstes Kostenelement; dasselbe für jede unmarkierte Spalte.\n3. Zeile oder Spalte mit den höchsten Strafkosten wählen. Bei Gleichstand: kleinster Zeilenindex, danach kleinster Spaltenindex. In ihr das niedrigste unmarkierte Kostenelement wählen.\n4. x_pq = min(a_p, b_q), a_p und b_q reduzieren; Zeile markieren, wenn a_p = 0, sonst Spalte, wenn b_q = 0 (nie beides).\n5. Abbruch, wenn m-1 Zeilen oder n-1 Spalten markiert sind; Restmengen auf die übrige Zeile/Spalte verteilen.\n\n## Aufgabe 16: Busse zu Startorten\n\nDrei Garagen F, KA, S mit je 3 Bussen, Bedarf F 2, HH 2, K 3, M 2 (Summe 9). Kosten in km: F: 0/520/180/420, KA: 140/640/320/280, S: 210/700/390/210. Die Strafkosten der Zeilen betragen anfangs 180 (F: 180 minus 0), 140 (KA: 280 minus 140) und 0 (S: 210 kommt zweimal vor); die höchsten Strafkosten hat also Zeile F, dort wird das günstigste Element 0 in Spalte F gewählt, x_FF = min(3, 2) = 2. Wegen der vielen Gleichstände entscheidet anschliessend der kleinste Zeilen- bzw. Spaltenindex. Eine zulässige Lösung: F schickt 2 nach F und 1 nach K, KA schickt 1 nach HH und 2 nach K, S schickt 1 nach HH und 2 nach M. Probe: F 2+1 = 3, KA 1+2 = 3, S 1+2 = 3; Spalten F 2, HH 2, K 3, M 2. Kosten: 2 mal 0 + 1 mal 180 + 1 mal 640 + 2 mal 320 + 1 mal 700 + 2 mal 210 = 180 + 640 + 640 + 700 + 420 = **2580 km**. Die Musterlösung nennt 2580 und weist darauf hin, dass mehrere Lösungen gleich gut sein können.\n\n## Aufgabe 15: Umlagerung in vier Lagern\n\nBestand 5 t in Lager 1, 3 t in Lager 2, Ziel je 2 t in allen vier Lagern (Summe 8). Kosten c_ij: Zeile 1: 0/1/1/4, Zeile 2: 1/0/1/2, Zeile 3: 1/1/0/1, Zeile 4: 4/2/1/0. Die optimale Lösung der Musterlösung kostet **7**: Lager 1 liefert 2 nach 1 (0), 1 nach 2 (1) und 2 nach 3 (2), Lager 2 liefert 1 nach 2 (0) und 2 nach 4 (2 mal 2 = 4). Summe 0 + 1 + 2 + 0 + 4 = 7. Hinweis der Lösung: bei gleicher Ersparnis mit dem kleinsten Zeilenindex starten.\n\n## Klausurfalle\n\nStrafkosten werden nur aus **unmarkierten** Zeilen und Spalten gebildet - markierte Zeilen bleiben außen vor, auch wenn ihre Kosten kleiner wären. Nach Schritt 4 wird nie Zeile und Spalte gleichzeitig markiert. Und die Kostenprobe machen: Zeilen- und Spaltensummen müssen Angebot und Bedarf exakt treffen, sonst ist eine Restmenge verrutscht.\n",
+   "check": [
+    {
+     "q": "Wie sind die Strafkosten bei Vogel definiert?",
+     "a": "Zweitkleinstes minus kleinstes Kostenelement der unmarkierten Zeile bzw. Spalte."
+    },
+    {
+     "q": "Aufgabe 16: Wie lautet die Verteilung und der Gesamtweg?",
+     "a": "F: 2 nach F, 1 nach K; KA: 1 nach HH, 2 nach K; S: 1 nach HH, 2 nach M; 2580 km."
+    },
+    {
+     "q": "Aufgabe 15: Wie lauten die minimalen Gesamtkosten?",
+     "a": "7 (Lager 1: 2/1/2, Lager 2: 1/0/2 auf die Lager 1 bis 4)."
+    },
+    {
+     "q": "Warum ist die Lösung bei ganzzahligen Angeboten und Bedarfen ganzzahlig?",
+     "a": "Die Datenmatrix ist total unimodular (Rang m+n-1)."
+    },
+    {
+     "q": "Wann bricht Vogel ab?",
+     "a": "Wenn m-1 Zeilen oder n-1 Spalten markiert sind; Restmengen auf die verbleibende Zeile/Spalte."
+    }
+   ],
+   "sources": [
+    "Präsentation_EidL_2026_Teil2.pdf S. 40-50",
+    "Tutorien/Aufgaben.pdf Aufg. 15, 16",
+    "Tutorien/Kurzlösungen_Aufgaben.pdf Aufg. 15, 16"
+   ]
+  },
+  {
+   "id": "logistik-u07",
+   "title": "Rundreise- und Tourenplanung (TSP, bester Nachfolger, Sweep)",
+   "hours": 1.5,
+   "goals": [
+    "Rundreiseprobleme nach Kanten- und Knotenorientierung unterscheiden",
+    "Das Verfahren des besten Nachfolgers für das TSP ausführen",
+    "Tourenplanung von der Rundreiseplanung abgrenzen",
+    "Den Sweep-Algorithmus mit Polarkoordinaten und Kapazität durchrechnen"
+   ],
+   "nuggets": [
+    {
+     "title": "Begriffe",
+     "text": "Depot: Start und Ende der Fahrt; Tour: Menge der auf einer Fahrt bedienten Kunden; Tourenplan: Aggregation der Touren für die Aufträge."
+    },
+    {
+     "title": "Zwei Teilprobleme",
+     "text": "Zuordnungsproblem (welcher Kunde zu welcher Tour) und Reihenfolgeproblem (TSP innerhalb der Tour)."
+    },
+    {
+     "title": "Bester Nachfolger",
+     "text": "Von i_j-1 zum nächstgelegenen noch unbesuchten Knoten, bis alle besucht sind; am Ende Rückkehr zu i_1, Länge L + c_in i1."
+    },
+    {
+     "title": "Aufgabe 18",
+     "text": "TSP-Lösung ab Knoten 1: 1-3-2-4-5-1 mit Länge 16."
+    },
+    {
+     "title": "Sweep",
+     "text": "Kunden nach aufsteigendem Polarwinkel um das Depot sortieren, dann Touren füllen, bis die nächste Lieferung die Kapazität Q überschreiten würde."
+    },
+    {
+     "title": "Aufgabe 19",
+     "text": "Q = 100, Start bei Kunde 6: Touren 0-6-9-0 (90), 0-1-3-5-10-0 (95), 0-2-7-4-0 (80), 0-8-0 (25)."
+    }
+   ],
+   "content_md": "## Rundreiseprobleme\n\nRundreiseprobleme werden nach der Orientierung getrennt: **kantenorientiert** ist das Chinese Postman Problem (jede Kante mindestens einmal), **knotenorientiert** das Traveling Salesman Problem (jeder Knoten genau einmal). Das TSP ist symmetrisch oder asymmetrisch. Der Unterschied zur Tourenplanung: die Rundreise besucht vorgegebene Orte in einer Runde zurück zum Start, die Tourenplanung verteilt zusätzlich viele Kundenaufträge auf mehrere Fahrzeuge mit Kapazitätsrestriktion.\n\n## Verfahren des besten Nachfolgers (TSP)\n\nStart mit einem Knoten i_1, Länge L = 0. In jeder Iteration gehe man von i_j-1 zum günstigsten noch nicht besuchten Knoten i_j (bei Gleichheit beliebig). Sind alle besucht, kehrt die Tour zu i_1 zurück; die Gesamtlänge ist L + c(i_n, i_1). Das Verfahren ist ein Eröffnungsverfahren, liefert also eine zulässige, nicht zwingend optimale Tour. **Aufgabe 18:** Startknoten 1, Tour 1-3-2-4-5-1 mit Länge **16**. **Aufgabe 17:** Der kürzeste spannende Baum hat Länge 37, die Tour des besten Nachfolgers (Startknoten 1) höchstens 62 - die Baumschranke ist die typische Sofortlösung, wenn nur eine Obergrenze gefragt ist.\n\n## Tourenplanung: Standardproblem\n\nGegeben: ein Depot mit beliebig vielen gleichartigen Fahrzeugen, Kapazität Q, Kundenbedarfe q_i (keine Teillieferungen), Zeitrestriktion, Fahrzeit proportional zur Entfernung. Gesucht: Tourenplan, der alle Kunden in einer Periode bedient. Ziele: Fahrstrecke minimieren, Fahrzeuganzahl minimieren, variable Kosten minimieren. Planungssituationen: tägliche Planung (Daten bekannt, aber zeitkritisch) und Standard-Touren (mittlere Bedarfe, z. B. Schulbus).\n\n## Sweep-Algorithmus (Gillett/Miller)\n\nDaten: Depot im Ursprung, Kundekoordinaten, Radius r_i = Wurzel(x_i^2 + y_i^2), Polarwinkel phi_i = arctan(y_i/x_i). Sortiere die Kunden nach aufsteigendem Polarwinkel (gegen den Uhrzeigersinn). Dann: Zuordnung (Kunden der Reihe nach in eine Tour, bis die Kapazität überschritten würde) und Reihenfolge (kürzeste Route je Tour, etwa mit r-opt). Das Verfahren liefert n Tourenpläne, einen je Startkunde; gute Ergebnisse bei gleichmäßig verteilten Kunden und zentralem Depot (\"Blütenblattstruktur\").\n\n**Aufgabe 19 (Bäckerei, Q = 100 ME, Start Kunde 6):** Kunde 6 hat (-1,3), Bedarf 50. Polarwinkel: 6 = 108,4 Grad, 9 = 156,8, 1 = 170,5, 3 = 189,5, 5 = 206,6, 10 = 256,0, 2 = 315,0, 7 = 11,3, 4 = 45,0, 8 = 76,0. Reihenfolge ab 6 also 6, 9, 1, 3, 5, 10, 2, 7, 4, 8. Bedarfe: 6 = 50, 9 = 40 (Summe 90), nach Kunde 1 (20) wäre 110 größer als 100, also neue Tour. So entstehen:\n- Tour 1: 0-6-9-0, Kapazität 90\n- Tour 2: 0-1-3-5-10-0, Kapazität 20+20+50+5 = 95\n- Tour 3: 0-2-7-4-0, Kapazität 10+60+10 = 80\n- Tour 4: 0-8-0, Kapazität 25\n\nGesamtbedarf 290 ME, also sind mindestens drei Touren nötig; Sweep liefert vier.\n\n## Klausurfalle\n\nPolarwinkel im korrekten Quadranten berechnen (arctan liefert nur -90 bis 90 Grad, Vorzeichen von x und y beachten) und im **geforderten Startknoten** beginnen, dann zyklisch weiter. Bei Kapazitäten die Summe exakt prüfen: 95 ist zulässig, 110 nicht. Und \"Tourenplan\" nicht mit \"Tour\" verwechseln: der Plan ist die Menge aller Touren.\n",
+   "check": [
+    {
+     "q": "Aufgabe 18: Tour und Länge des besten Nachfolgers ab Knoten 1?",
+     "a": "1-3-2-4-5-1, Länge 16."
+    },
+    {
+     "q": "Aufgabe 19: Welche Touren und Kapazitäten ergeben sich ab Kunde 6?",
+     "a": "0-6-9-0 (90), 0-1-3-5-10-0 (95), 0-2-7-4-0 (80), 0-8-0 (25)."
+    },
+    {
+     "q": "Worin liegt der Unterschied zwischen TSP und Tourenplanung?",
+     "a": "TSP: eine Rundreise über vorgegebene Orte; Tourenplanung: Zuordnung vieler Kunden zu mehreren kapazitätsbeschränkten Touren plus Reihenfolge."
+    },
+    {
+     "q": "Wie berechnet Sweep den Polarwinkel und in welche Richtung wird sortiert?",
+     "a": "phi = arctan(y/x), aufsteigend (gegen den Uhrzeigersinn)."
+    },
+    {
+     "q": "Welche zwei Teilprobleme löst der Sweep-Algorithmus nacheinander?",
+     "a": "Zuordnung der Kunden zu Touren, dann Reihenfolge (r-opt)."
+    }
+   ],
+   "sources": [
+    "Präsentation_EidL_2026_Teil2.pdf S. 51-64",
+    "Tutorien/Aufgaben.pdf Aufg. 17-19",
+    "Tutorien/Kurzlösungen_Aufgaben.pdf Aufg. 17-19"
+   ]
+  },
+  {
+   "id": "logistik-u08",
+   "title": "Beschaffung, ABC-Analyse und Gozinto-Graph",
+   "hours": 1.5,
+   "goals": [
+    "Beschaffungslogistik und Sourcing-Strategien in den acht Dimensionen einordnen",
+    "Ein Scoring-Verfahren gewichtet auswerten",
+    "Bedarfsarten und Nettobedarf berechnen",
+    "ABC-Analyse mit Lorenzkuve durchführen und Gozinto-Graph aufstellen",
+    "Sekundärbedarf aus dem Erzeugniszusammenhang ermitteln"
+   ],
+   "nuggets": [
+    {
+     "title": "Beschaffungslogistik",
+     "text": "Planung, Steuerung und physische Behandlung des Material- und Kaufteileflusses von Lieferanten bis zur Bereitstellung für die Produktion inklusive Informationsfluss."
+    },
+    {
+     "title": "Sourcing",
+     "text": "Acht Dimensionen: Lieferantenanzahl (Sole, Single, Parallel, Double, Dual, Multiple), Beschaffungsobjekt, -zeit, -subjekt, Technologie, -areal, Leistungserbringung, Zentralisierungsgrad."
+    },
+    {
+     "title": "Bedarfsarten",
+     "text": "Primär-, Sekundär-, Tertiär- und Zusatzbedarf; Nettobedarf = max(Bruttobedarf minus disponibler Bestand; 0)."
+    },
+    {
+     "title": "Gozinto",
+     "text": "Jedes Erzeugnis erscheint genau einmal; a_ij ist die Menge ME von Produkt i je ME von Produkt j. Der Erzeugnisbaum darf Erzeugnisse mehrfach zeigen."
+    },
+    {
+     "title": "ABC-Grenzen",
+     "text": "Klasse A bis 70 %, B bis 90 % des kumulierten Wertanteils, C der Rest; in Aufgabe 21 sind 3 und 8 A, 4 und 2 B."
+    },
+    {
+     "title": "Aufgabe 20",
+     "text": "Smoker: je 2 Schrauben für KD und GD, je 4 für FB und FG, also 12 Schrauben pro Smoker und 1200 für 100 Smoker."
+    }
+   ],
+   "content_md": "## Beschaffungslogistik und Sourcing\n\nBeschaffungslogistik ist die Planung, Steuerung und physische Behandlung des Material- und Kaufteileflusses von den Lieferanten bis zur Bereitstellung für die Produktion, einschließlich des Informationsflusses. Der Beschaffungsprozess läuft in den Phasen Bedarfsermittlung, Ausschreibung, Lieferantenauswahl, Auftragserteilung, Bestellüberwachung, Wareneingang, Rechnungsprüfung und Zahlung; strategisch kommen Normen, Ziele, Marktanalyse und Lieferantenmanagement hinzu.\n\nSourcing-Strategien werden in acht Dimensionen beschrieben: Lieferantenanzahl (Sole, Single, Parallel, Double, Dual, Multiple), Beschaffungsobjekt (Unit, Modular, System), Beschaffungszeit (Stock, Demand Tailored, Just-in-Time/Just-in-Sequence), Beschaffungssubjekt (Individual, Cooperative), Technologie (Manual, Electronic), Beschaffungsareal (Local/Regional, National, Global), Leistungserbringung (Internal, External) und Zentralisierungsgrad (Central, Decentral, Hybrid). Hoher Wert und hohe Komplexität führen zu Single/System/JiT, geringer Wert und geringe Komplexität zu Multiple/Unit/Stock.\n\n## Scoring-Verfahren\n\nKriterien werden gewichtet und die Punktzahlen der Lieferanten gewichtet summiert. Beispiel aus der Vorlesung: Bei L1 ergeben die Unterkriterien der Mengenleistung (Gewichte je 25 %) den Teilwert 11, gewichtet mit 5 % also 0,550; über alle acht Hauptkriterien summiert sich L1 auf **11,653**, L2 auf **10,785** - L1 ist damit der bessere Lieferant. Probe: 0,05 mal 11 + 0,25 mal 12,8 + 0,20 mal 11,5 + 0,15 mal 10,25 + 0,10 mal 13,9 + 0,10 mal 13,5 + 0,10 mal 11,25 + 0,05 mal 4,0 = 11,6525.\n\n## Bedarfsarten und Nettobedarf\n\nPrimärbedarf sind fertige Erzeugnisse, Sekundärbedarf Baugruppen und Einzelteile, Tertiärbedarf Betriebsstoffe und Zusatzbedarf Ausschuss. Bruttobedarf ist der periodenbezogene Gesamtbedarf, **Nettobedarf = max(Bruttobedarf minus disponibler Bestand; 0)**, wobei disponibler Bestand = Lagerbestand + Bestellbestand + Werkstattbestand - Vormerkbestand - Sicherheitsbestand.\n\n## Erzeugniszusammenhang\n\nDer **Gozinto-Graph** stellt Erzeugnisse als Knoten und Mengenbeziehungen als Pfeile a_ij dar (Menge von i je ME von j); jedes Erzeugnis erscheint genau einmal. Der **Erzeugnisbaum** löst die Struktur nach Fertigungsstufen auf und darf Erzeugnisse mehrfach nennen. **Aufgabe 20 (Smoker):** Der Grill besteht aus Feuerbox, Garkammer, Kamin und Fahrgestell. Die Feuerbox hat Deckel KD (2 Schrauben), die Garkammer Deckel GD (2 Schrauben), Feuerbox und Fahrgestell sind je mit 4 Schrauben befestigt. Je Smoker also 2 + 2 + 4 + 4 = 12 Schrauben, für 100 Smoker **1200 Schrauben**.\n\n## ABC-Analyse\n\nVorgehen: Jahresverbrauchsmenge mal Preis, absteigend sortieren, Wertanteile und Positionsanteile kumulieren, Lorenzkuve zeichnen. Grenzen in Aufgabe 21: 70 % und 90 %. **Beispiel Aufgabe 21:** Gesamtwert 2.247.300. Teil 3 (600 mal 1500 = 900.000) hat 40,05 %, Teil 8 (500 mal 1200 = 600.000) 26,70 %, kumuliert 66,75 % - beide sind A. Teil 4 (300.000, kumuliert 80,10 %) und Teil 2 (160.000, kumuliert 87,22 %) bilden B, alle übrigen C (Teil 1 erreicht 91,00 %). Handlungsfolgen: A-Teile intensive Marktbeobachtung, programmorientierte Disposition, niedrige Bestände, permanente Inventur; C-Teile vereinfachte Bestellabwicklung, hohe Bestände, Stichprobeninventur. Die **XYZ-Analyse** ergänzt die Wertbetrachtung um die Vorhersagbarkeit (X konstant, Y trendmäßig/saisonal, Z unregelmäßig).\n\n## Klausurfalle\n\nZwei Punkte: Erstens wird die ABC-Analyse oft nach Stückzahl statt nach Umsatz sortiert - Teil 9 hat die größte Menge (10.000), ist aber C. Zweitens wird beim Gozinto-Graph vergessen, dass Schrauben auf mehreren Ebenen vorkommen und im Erzeugnisbaum mehrfach erscheinen dürfen; die Summe 12 je Smoker ist die Kontrolle.\n",
+   "check": [
+    {
+     "q": "Aufgabe 21: Welche Teile sind A, B, C?",
+     "a": "A: 3, 8 (kumuliert 66,75 %); B: 4, 2 (bis 87,22 %); C: 1, 10, 7, 9, 6, 5."
+    },
+    {
+     "q": "Aufgabe 20: Wie viele Schrauben für 100 Smoker?",
+     "a": "12 je Smoker (2 KD, 2 GD, 4 FB, 4 FG), also 1200."
+    },
+    {
+     "q": "Wie lautet die Nettobedarf-Formel?",
+     "a": "Nettobedarf = max(Bruttobedarf - disponibler Bestand; 0)."
+    },
+    {
+     "q": "Welcher Lieferant gewinnt beim Scoring und mit welchem Wert?",
+     "a": "L1 mit 11,653 gegen L2 mit 10,785."
+    },
+    {
+     "q": "Was unterscheidet Gozinto-Graph und Erzeugnisbaum?",
+     "a": "Gozinto: jedes Erzeugnis genau einmal, redundanzfrei; Baum: Auflösung nach Fertigungsstufen, Erzeugnisse können mehrfach auftreten."
+    }
+   ],
+   "sources": [
+    "Präsentation_EidL_2026_Teil3.pdf S. 1-28",
+    "Tutorien/Aufgaben.pdf Aufg. 20, 21",
+    "Tutorien/Kurzlösungen_Aufgaben.pdf Aufg. 20, 21"
+   ]
+  }
+ ]
+}
