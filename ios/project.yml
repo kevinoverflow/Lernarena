@@ -1,0 +1,31 @@
+name: Lernarena
+options:
+  bundleIdPrefix: de.kevin
+  createIntermediateGroups: true
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  Lernarena:
+    type: application
+    platform: iOS
+    sources:
+      - path: Lernarena
+      - path: ../fonts-ttf
+        includes: ["*.ttf"]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.kevin.lernarena
+        PRODUCT_NAME: Lernarena
+        SWIFT_VERSION: "5.10"
+        SWIFT_EMIT_LOC_STRINGS: "NO"
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGNING_REQUIRED: "NO"
+        CODE_SIGN_IDENTITY: ""
+        ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: "YES"
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_UIRequiresFullScreen: "YES"
+        GENERATE_INFOPLIST_FILE: "NO"
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks"
+    info:
+      path: Lernarena/Info.plist
