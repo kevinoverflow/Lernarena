@@ -23,6 +23,11 @@ Du baust auf diesem Mac eine native iOS-App **„Lernarena"** in SwiftUI (Xcode,
    - Das Backend ist lokal startbar (`python3 app/server.py 8770`), die Web-App mit `cd react && npm ci && bash release.sh`
      baubar – du kannst also eine eigene Instanz zum Debuggen/Vergleichen hochziehen (eigener Port, eigener
      `LERN_STATE_FILE`, damit du Kevins echten Lernstand nicht anfasst; KI braucht einen Key, sonst 503).
+   - **Arbeitsstand:** `main` enthält API v1, Web-App-Quellcode, Daten und Doku. `ios/` ist noch leer und
+     **dein Zielordner**: Xcode-Projekt als `ios/Lernarena.xcodeproj` (Quellen `ios/Lernarena/…`, siehe Abschnitt 2),
+     eigener Branch `ios` (`git checkout -b ios`), Commits mit deiner Git-Identität, am Ende `git push -u origin ios`.
+     `main` nicht überschreiben; Kevin merged `ios` selbst. Dieses Dokument liegt auch im Repo unter `app/IOS_PROMPT.md`
+     (dort gilt der Stand im Repo, falls du es lokal änderst: nach dem Klonen ist deine Kopie die aktuelle).
 
 1. **Die Live-Website** — `http://100.69.66.54:8770` (alternativ `http://hermes.tailebb8ec.ts.net:8770`).
    Öffne sie im Browser (Mac, Fenster ca. 390×844, Dark Mode). **Schau sie dir wirklich an und klicke dich durch alle Bereiche und Dialoge**, bevor du baust: Start, Training, Karten, Stoff (Leser, Kernpunkte, Erklärung, Glossar, Lückentext, Spickzettel, Konzeptkarte, Feynman), Folien, Visuals, Klausur, Statistik, Wochenplan, KI-Tutor, Suche, Hilfe, Mehr. Mach Screenshots pro Screen als Referenz für Optik, Texte, Abstände und Interaktionen. Die Texte der Web-App (Deutsch) sind 1:1 zu übernehmen – erfinde keine neuen Formulierungen, wo die Website welche hat.
@@ -34,19 +39,32 @@ Du baust auf diesem Mac eine native iOS-App **„Lernarena"** in SwiftUI (Xcode,
 
 ## 2. Technischer Rahmen
 
-- Xcode-Projekt **Lernarena** (Verzeichnis z. B. `~/Developer/Lernarena`), SwiftUI-App-Lifecycle, Bundle-ID `de.kevin.lernarena`, Deployment Target iOS 17.0 (iPhone, nur Hochformat), Appearance dark (erzwungen).
+- Xcode-Projekt **Lernarena** im Repo unter `ios/` (`ios/Lernarena.xcodeproj`, Quellen `ios/Lernarena/App|Core|Features`), SwiftUI-App-Lifecycle, Bundle-ID `de.kevin.lernarena`, Deployment Target iOS 17.0 (iPhone, nur Hochformat), Appearance dark (erzwungen), Signing „Team: None / Automatically“ ist ok (nur Simulator nötig).
 - Swift 5.9+/6-tauglich, keine Third-Party-Pakete nötig (SwiftUI, Combine/async-await, Observation/`@Observable`, URLSession, WKWebView, AVSpeechSynthesizer, CoreHaptics/UIImpactFeedbackGenerator). Wenn du JSON-Codable-Typen aus `openapi.json` generieren willst, ist das okay; sonst handgeschriebene `Codable`-Structs.
 - **ATS**: Server ist HTTP im Tailnet. In `Info.plist` `NSAppTransportSecurity` → `NSExceptionDomains` für `hermes.tailebb8ec.ts.net` und `100.69.66.54` mit `NSExceptionAllowsInsecureHTTPLoads = true` (oder `NSAllowsArbitraryLoads`). Server-URL in der App änderbar halten (Server-Screen, Standard `http://100.69.66.54:8770`).
 - Projektstruktur analog Vavy: `Lernarena/App/` (App-Einstieg, Router/TabView, Theme), `Lernarena/Core/` (API-Client, Models, Store/Observable AppState, State-Sync, Logic: XP/Level/Mastery/SR/Quests/Readiness, Haptik, Speech, WebDoc-View), `Lernarena/Features/<Bereich>/…` (Start, Training, Session, Karten, Stoff, Folien, Visuals, Klausur, Stats, Week, Tutor, Suche, Mehr, Komponenten).
-- Assets: Schriften als `.ttf`/`.otf` bündeln (iOS liest kein woff2). Die woff2-Dateien liegen unter `http://100.69.66.54:8770/fonts/` (Space Grotesk, Instrument Serif, JetBrains Mono, Source Serif 4). Konvertieren mit `fonttools` (`pipx install fonttools brotli`, `fonttools ttLib.woff2 decompress …`) oder von Google Fonts als TTF laden; Namen in `Info.plist` (`UIAppFonts`) registrieren. In WKWebView gelten weiter die Server-Fonts.
+- **Assets/Schriften**: iOS liest kein woff2. Die fertigen **statischen TTFs liegen im Repo unter `fonts-ttf/`**
+  (11 Dateien: Space Grotesk 400/500/600/700, Instrument Serif Regular+Italic, JetBrains Mono 400/500/700,
+  Source Serif 4 400/600 – Latin-Subset inkl. Deutsch, OFL). Einfach ins Xcode-Target ziehen (Copy Bundle Resources),
+  in `Info.plist` unter `UIAppFonts` eintragen und per PostScript-Namen laden – die Tabelle mit allen Namen und
+  `Info.plist`-Snippet steht in `fonts-ttf/README.md` (z. B. `Font.custom("SpaceGrotesk-SemiBold", size: 17)`,
+  `Font.custom("InstrumentSerif-Regular", size: 38)`). Source Serif 4 nur als natives Fallback – Lesetext läuft
+  ohnehin in der WKWebView mit den Server-Fonts (`/fonts/*.woff2`). Selbst erzeugen (falls nötig):
+  `fonttools ttLib.woff2 decompress app/fonts/…woff2 -o x.ttf` + `fonttools varLib.instancer x.ttf wght=400 -o y.ttf`
+  (fonttools + brotli), danach Namenseinträge mit fontTools setzen. Zusätzliche Sonderzeichen außerhalb Latin-1
+  (z. B. Griechisch in Formeln) kommen aus der WebView bzw. System-Fallback.
 - Keine Platzhalter-Screens abliefern: jeder Screen ist funktional und gegen die API/den State getestet (Simulator bauen, starten, Screenshots).
+- **Netzwerk**: Der Simulator nutzt das Netz des Macs – Tailscale auf dem Mac reicht für Website/API (`http://100.69.66.54:8770`).
+  Auf einem echten iPhone zusätzlich die Tailscale-App (gleicher Account) aktivieren. Für Entwicklung ohne Tailnet:
+  Repo klonen und lokal starten (`cd Lernarena && LERN_STATE_FILE=/tmp/le-state.json python3 app/server.py 8780 127.0.0.1`),
+  Server-URL in der App auf `http://127.0.0.1:8780` zeigen (KI-Tasks antworten dort ohne API-Key mit 503; für KI-Tests den echten Server nutzen).
 
 ## 3. Arbeitsweise
 
-1. Zuerst Website im Browser erkunden (alle Screens, Screenshots, Texte notieren) + `API.md` lesen + Vavy-Repo klonen und dessen Struktur ansehen (`Vavy/App`, `Features/Lesson`, `Features/Evaluation`, `Features/Components`).
-2. API mit `curl` prüfen (`/api/v1/health`, `/api/v1/meta`, `/api/v1/units/makro-u01`, `/api/v1/render/unit/makro-u01`).
-3. Projekt aufsetzen, Theme/Fonts/Komponenten-Kit zuerst, dann Screen für Screen mit Parität zur Website; nach jedem Bereich im Simulator gegen die Website vergleichen (Layout, Farben, Texte, Zustände).
-4. Logik (XP, Level, Mastery, SR, Quests, Readiness, Notenschlüssel) wie in Abschnitt 7 beschrieben; im Zweifel Verhalten der Website beobachten und State-Schlüssel gegen den Server abgleichen.
+1. **Repo klonen** (`Lernarena`, Branch `main`), Branch `ios` anlegen. Lies zuerst `README.md`, `app/API.md` und die Logik-Quellen `react/src/lib/logic.js`, `util.js`, `store.js` sowie `react/src/styles/app.css` (`:root`-Tokens). Vavy-Repo klonen und dessen Struktur ansehen (`Vavy/App`, `Features/Lesson`, `Features/Evaluation`, `Features/Components`).
+2. **Website im Browser erkunden** (alle Screens, Dialoge, Screenshots, Texte notieren; ca. 390×844, Dark Mode).
+3. API mit `curl` prüfen (`/api/v1/health`, `/api/v1/meta`, `/api/v1/units/makro-u01`, `/api/v1/render/unit/makro-u01`).
+4. Projekt aufsetzen, Theme/Fonts/Komponenten-Kit zuerst, dann Screen für Screen mit Parität zur Website (Texte/Logik aus `react/src/views/*.jsx` und `lib/logic.js` übernehmen); nach jedem Bereich im Simulator gegen die Website vergleichen (Layout, Farben, Texte, Zustände). Die Spielregeln in Abschnitt 7 sind eine Zusammenfassung – bei Abweichungen gilt der Code in `react/src/lib/logic.js`.
 
 ## 4. API-Kurzreferenz (API v1)
 
@@ -128,9 +146,9 @@ Basis-URL `BASE = http://100.69.66.54:8770`. Nur Tailnet/lokal, **kein Login**. 
 
 Tokens (aus `react/src/styles/app.css` / Theme der Website; im Browser mit DevTools prüfen und abgleichen):
 
-- **Flächen**: App-Hintergrund `#0b0d0c`; Panels/Karten `#121513` (panel) und `#1a1f1c` (panel2); Linien `rgba(235,233,225,0.09)`; Track `#232a26`.
+- **Flächen** (verifiziert an der Live-Seite / `react/src/styles/app.css` `:root`): App-Hintergrund `#0b0d0c`; Panels/Karten `#121513` (panel), `#171b19` (panel2), `#1a1f1c` (erhaben/hover); Hairlines `#252b27` (bzw. rgba(235,233,225,0.09)); Track `#232a26`.
 - **Akzent**: Orange `#ff5b23` (go), heller Rand `#ff7a4c`, Soft `rgba(255,91,35,0.16)`.
-- **Text**: Ink hell `#e8e5da` / `#f1ede1`; gedimmt `#a1aca3`; Labels/Code warm `#ffb08a`; Status: ok `#7fc396` (soft 14 %), warn `#e2b25a`, bad `#ff8a7c`. Lesepapier (WebView): Text `#e8e5da`, Strong `#f1ede1`, Akzente orange.
+- **Text**: Ink hell `#e8e5da` / `#f1ede1`; muted `#a1aca3`; dim `#8a958c`; Labels/Code warm `#ffb08a`; Status: ok `#7fc396` (soft 14 %), warn `#e2b25a`, bad `#ff8a7c`. Lesepapier (WebView): Text `#e8e5da`, Strong `#f1ede1`, Akzente orange. Maße/Typo-Details (Radii, Font-Größen, Abstände) direkt aus `app.css` bzw. per DevTools an der Live-Seite ablesen.
 - **Schriften**: Space Grotesk = UI-Texte, Buttons, Labels; Instrument Serif = Display (große Titel, Kennzahlen wie „78 %"); JetBrains Mono = Meta-Labels (UPPERCASE, letterSpacing), Timer, Zahlen; Source Serif 4 = Lesetext (via WKWebView, `theme: reading`). In Swift: als Custom-Fonts bündeln; Serif-Titel 34–38 pt, große Kennzahlen in Instrument Serif 60–80 pt.
 - **Form**: Karten mit `cornerRadius` ~14–18, Hairline-Ränder statt Schatten, großzügige Abstände (16–20 pt horizontal), Buttons mit abgerundeter Kapsel/Pill-Form, Primärbutton orange mit dunklem Text, Sekundär tinted/ghost; Chips klein mit 1-px-Rahmen und Soft-Background; Fortschrittsbalken dünn (6 pt), abgerundet.
 - **Navigation** (Website-Optik + iOS-nativ): 5 Tabs **Start, Training, Karten, Stoff, Mehr** (Ionicons der Website → SF Symbols: house, dumbbell, rectangle.stack, books.vertical, ellipsis; gefüllt wenn aktiv, orange). Tab-Roots mit **großem kollabierenden Titel** (Instrument Serif, ~38 pt, links im Scrollinhalt) der beim Scrollen durch eine kompakte Blur-Leiste (44 pt, Space Grotesk semibold 17 pt, **zentriert**) mit Hairline ersetzt wird; Header-Icons rechts (z. B. Suche). Gepushte Screens mit nativem Stack (`NavigationStack`, Zurück-Pfeil, Swipe-Back, klarer Titel). Sheets als `.sheet` mit großem Serif-Titel links + „Fertig" rechts (wie Website-Sheets/Übersicht).
@@ -202,8 +220,8 @@ Nicht übernehmen: helles System-Design, SF-System-Color-Look, kleine Standard-L
 - Funktionstests im Simulator: Einheit lesen (Markierung +10 XP), Quickie-Session mit einer Frage beantworten (Prüfen → Auto-Abgleich → Selbstbewertung → XP) und prüfen, dass `GET /api/v1/state` die Änderung enthält (gleiche Schlüssel wie Web); danach Produktiv-State aus dem Backup wiederherstellen.
 - KI-Tutor antwortet mit gerendertem LaTeX; Visual `islm` zeigt 6 Regler und reagiert; Folienbild lädt; Konzeptkarte rendert; Glossarbegriff im Leser zeigt Popup.
 - Konfliktfall getestet: PUT mit falschem `If-Match` → 412 → Merge + Retry.
-- Kein Screen ist ein Platzhalter; alle Texte deutsch wie Website; keine Secrets im Repo.
+- Kein Screen ist ein Platzhalter; alle Texte deutsch wie Website; keine Secrets im Repo; Projekt auf Branch `ios` gepusht, Screenshots in `ios/docs/screenshots/`.
 
 ## 9. Liefern
 
-Xcode-Projekt + Quellcode im oben genannten Ordner (im Lernarena-Repo unter `ios/` ablegen und auf einem eigenen Branch, z. B. `ios`, pushen – nicht `main` überschreiben, außer es ist abgesprochen), `README.md` der App (Start, Struktur, API-URL, Hinweise zu Schriften/ATS, wie man den Simulator gegen den Tailnet-Server laufen lässt), Screenshots unter `docs/screenshots/`. Kein Commit/Push in fremde Repos, keine Änderungen am Server oder an der Web-App.
+Xcode-Projekt + Quellcode unter `ios/` im Lernarena-Repo, gepusht auf Branch `ios` (`git push -u origin ios`; `main` nicht anfassen), `ios/README.md` der App (Start, Struktur, API-URL, Hinweise zu Schriften/ATS, wie man den Simulator gegen den Tailnet-Server bzw. eine lokale Instanz laufen lässt), Screenshots unter `ios/docs/screenshots/`. Commits mit klaren Nachrichten und deiner Git-Identität (auf dem Mac konfiguriert; falls nicht: `git -c user.name=… -c user.email=…`). Kein Push in fremde Repos (Vavy nicht pushen), keine Änderungen am Server oder an der Web-App.

@@ -25,6 +25,7 @@ react/      Web-App (Vite + React 19)
   src/styles/app.css   Design-Tokens & Styles (Dunkel-Theme, Orange-Akzent, Typografie)
   public/          app_data.js, visuals.js, fonts (Build-Inputs)
 subjects/   Rohdaten subject.json je Fach (Einheiten mit content_md/nuggets/check, Prüfungsdaten)
+fonts-ttf/  statische TTF-Instanzen der Web-Fonts für die native SwiftUI-App (Namen/Tabelle in fonts-ttf/README.md)
 ```
 
 ## Backend starten
