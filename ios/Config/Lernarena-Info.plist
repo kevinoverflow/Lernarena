@@ -34,6 +34,11 @@
 	</array>
 	<key>NSAppTransportSecurity</key>
 	<dict>
+		<!-- Server läuft als plain HTTP im Tailnet. NSExceptionDomains akzeptiert keine
+		     IP-Literal-Keys (100.69.66.54 wird ignoriert), deshalb NSAllowsArbitraryLoads.
+		     Persönliche App, traffic geht nur ins Tailnet. -->
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
 		<key>NSExceptionDomains</key>
 		<dict>
 			<key>hermes.tailebb8ec.ts.net</key>
@@ -41,11 +46,6 @@
 				<key>NSExceptionAllowsInsecureHTTPLoads</key>
 				<true/>
 				<key>NSIncludesSubdomains</key>
-				<true/>
-			</dict>
-			<key>100.69.66.54</key>
-			<dict>
-				<key>NSExceptionAllowsInsecureHTTPLoads</key>
 				<true/>
 			</dict>
 		</dict>

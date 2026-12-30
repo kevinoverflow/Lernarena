@@ -27,9 +27,7 @@ targets:
         CODE_SIGNING_REQUIRED: "YES"
         CODE_SIGNING_ALLOWED: "YES"
         ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: "YES"
-        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
-        INFOPLIST_KEY_UIRequiresFullScreen: "YES"
+        # Info.plist liegt als Datei in Config/ (xcodegen generiert keines, damit es die Datei nicht überschreibt)
         GENERATE_INFOPLIST_FILE: "NO"
+        INFOPLIST_FILE: Config/Lernarena-Info.plist
         LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks"
-    info:
-      path: Lernarena/Info.plist

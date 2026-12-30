@@ -183,3 +183,8 @@ func deNum(_ n: Double) -> String {
     f.maximumFractionDigits = 4
     return f.string(from: n as NSNumber) ?? "\(n)"
 }
+extension URL {
+    static var documentsDirectory: URL {
+        FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+    }
+}

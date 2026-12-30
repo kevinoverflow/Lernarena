@@ -5,6 +5,7 @@ import SwiftUI
 /// Session-Übersicht, Badge-Popup, Toasts, XP-Floats).
 struct RootView: View {
     @Environment(AppState.self) private var app
+    @Environment(BugCenter.self) private var bugCenter
 
     var body: some View {
         let bSearch = Binding(get: { app.searchSheet }, set: { app.searchSheet = $0 })
@@ -16,7 +17,11 @@ struct RootView: View {
             .tint(Theme.go)
             .background(Theme.bg)
             .preferredColorScheme(.dark)
-            .onAppear { configureAppearance(); applyShotHook() }
+            .onAppear {
+                configureAppearance()
+                applyShotHook()
+                bugCenter.contextProvider = feedbackContext
+            }
             .sheet(isPresented: bSearch) { SearchSheet() }
             .sheet(isPresented: bHelp) { HelpSheet() }
             .sheet(isPresented: bFeyn) { FeynmanSheet() }
@@ -100,6 +105,18 @@ struct RootView: View {
     }
 
 
+    /// Was beim Shake auf dem Screen war, damit sich der Report reproduzieren lässt.
+    private func feedbackContext() -> [String: String] {
+        var context = BugCenter.baseContext()
+        context["screen.tab"] = app.tab.rawValue
+        context["screen.route"] = app.navPaths[app.tab]?.last?.id ?? "-"
+        context["server"] = app.api.baseString
+        context["state.xp"] = "\(Int(app.sNum("xp")))"
+        context["state.level"] = "\(app.lvlInfo().L)"
+        context["sync.status"] = app.syncStatus
+        return context
+    }
+
     /// Dev-Hook (nur Simulator/Screenshots): Tab/Route über UserDefaults setzen,
     /// z. B. `xcrun simctl spawn booted defaults write de.kevin.lernarena lernarena.shotTab Training`.
     private func applyShotHook() {
@@ -143,6 +160,15 @@ struct RootView: View {
                 app.recordAnswer(q, "correct")
                 app.addXp(10)
                 app.toast("funcTest: \(q.id) beantwortet")
+            }
+        case "shake": NotificationCenter.default.post(name: .deviceDidShake, object: nil)
+        case "bugList": app.go(.more, .bugList)
+        case "bugSave":
+            // Test: echten Screenshot sichern, damit der Ablagepfad geprüft werden kann
+            if let w = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).flatMap(\.windows).first(where: { $0.isKeyWindow }) {
+                let img = UIGraphicsImageRenderer(bounds: w.bounds).image { _ in w.drawHierarchy(in: w.bounds, afterScreenUpdates: false) }
+                var ctx = BugCenter.baseContext(); ctx["screen.tab"] = app.tab.rawValue
+                _ = try? bugCenter.save(screenshot: img, annotated: img, category: .bug, note: "Test-Report (automatisch)", context: ctx)
             }
         case "search": app.searchSheet = true
         case "help": app.helpSheet = true
@@ -206,6 +232,7 @@ struct RootView: View {
         case .tutor: TutorView()
         case .sheet(let subject): SheetView(subject: subject)
         case .server: ServerView()
+        case .bugList: BugListView()
         case .__none, .__none2: EmptyView()
         }
     }

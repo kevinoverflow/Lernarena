@@ -17,6 +17,7 @@ struct MoreRootView: View {
             ("Suche", "Einheiten, Glossar, Karten, Fragen, Folien", "magnifyingglass", .__none),
             ("Hilfe", "Übersicht, Rechenregeln, Daten & Sync", "questionmark.circle", .__none2),
             ("Server & Sync", "API-URL, Verbindung, Fortschritt synchronisieren", "server.rack", .server),
+            ("Bug-Reports", "iPhone schütteln → Screenshot annotieren & sichern", "ladybug", .bugList),
         ]
     }
 

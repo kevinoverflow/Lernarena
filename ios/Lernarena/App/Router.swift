@@ -41,6 +41,7 @@ enum Route: Hashable, Identifiable {
     case week
     case tutor
     case server
+    case bugList
     case __none, __none2   // Platzhalter für Suche/Hilfe (werden als Sheets geöffnet)
 
     var id: String {
@@ -68,6 +69,7 @@ enum Route: Hashable, Identifiable {
         case .week: return "week"
         case .tutor: return "tutor"
         case .server: return "server"
+        case .bugList: return "bugList"
         case .__none: return "none"
         case .__none2: return "none2"
         }

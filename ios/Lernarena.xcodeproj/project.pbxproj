@@ -21,6 +21,7 @@
 		65E67079D274B19495961671 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B84CDD9D62C32E3B09B31A7 /* HomeView.swift */; };
 		66745B75D1DAF9CA5A8D8687 /* MoreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EBF003A4CAA6352B8FDFD72 /* MoreView.swift */; };
 		67CF6D4DFB6C26B0D54E6F36 /* JetBrainsMono-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9DCB8BFBDC6DAEACBCA75B80 /* JetBrainsMono-Bold.ttf */; };
+		779DD7CA00D13FF46B252978 /* FeedbackCenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3CB1D587F8C638DEEA22150 /* FeedbackCenter.swift */; };
 		7BF3B62BCE6E8F9933335B19 /* TutorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD1464A68F3A0312A185CE0D /* TutorView.swift */; };
 		7EBB3F8212E6029EEAB326AC /* SheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46DB537E43CCB4636489C64E /* SheetView.swift */; };
 		801654CF38B91216E5BA6D07 /* FolienView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F2B96FA64F01FE31CBC7521 /* FolienView.swift */; };
@@ -80,7 +81,7 @@
 		B0B9B2101455FF29CFD610FA /* LernarenaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LernarenaApp.swift; sourceTree = "<group>"; };
 		B7F4B2E211BA7D1BC3BAF6CD /* SpaceGrotesk-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SpaceGrotesk-Regular.ttf"; sourceTree = "<group>"; };
 		BD1464A68F3A0312A185CE0D /* TutorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TutorView.swift; sourceTree = "<group>"; };
-		CB805FE2FA4EADA6C95BA3B5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		C3CB1D587F8C638DEEA22150 /* FeedbackCenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackCenter.swift; sourceTree = "<group>"; };
 		CFD3E2CA0306BE4D169026A9 /* SourceSerif4-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SourceSerif4-SemiBold.ttf"; sourceTree = "<group>"; };
 		D97B53F6B5B6F0A4E8262B8A /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		E7F06A0EB294C82688B64E74 /* Logic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Logic.swift; sourceTree = "<group>"; };
@@ -111,7 +112,6 @@
 			isa = PBXGroup;
 			children = (
 				77D629B3B420DB0468D888EF /* Assets.xcassets */,
-				CB805FE2FA4EADA6C95BA3B5 /* Info.plist */,
 				9E9CAAB85B964DC3CAD949E5 /* App */,
 				97AF4F4DCDCBFFD8F875FC7D /* Core */,
 				E9FCB83B95615E681BBE64F5 /* Features */,
@@ -176,6 +176,7 @@
 			children = (
 				5431484ADC08D172B50140ED /* CardsView.swift */,
 				58E8FD3819F66648E86A4DF6 /* Components.swift */,
+				C3CB1D587F8C638DEEA22150 /* FeedbackCenter.swift */,
 				3F2B96FA64F01FE31CBC7521 /* FolienView.swift */,
 				4B84CDD9D62C32E3B09B31A7 /* HomeView.swift */,
 				5F892810B4EF8EA56D95D35D /* KlausurView.swift */,
@@ -278,6 +279,7 @@
 				60A980564A5F4AE6CA629E95 /* CardsView.swift in Sources */,
 				FC45F4F61BE04E32941A3082 /* Components.swift in Sources */,
 				E068564C36686F15D3B34852 /* Feedback.swift in Sources */,
+				779DD7CA00D13FF46B252978 /* FeedbackCenter.swift in Sources */,
 				FB52EACF962507F188592E2B /* FlowState.swift in Sources */,
 				801654CF38B91216E5BA6D07 /* FolienView.swift in Sources */,
 				65E67079D274B19495961671 /* HomeView.swift in Sources */,
@@ -434,9 +436,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = N5Y8ATPCRD;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = Lernarena/Info.plist;
-				INFOPLIST_KEY_UIRequiresFullScreen = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_FILE = "Config/Lernarena-Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = de.kevin.lernarena;
 				PRODUCT_NAME = Lernarena;
@@ -458,9 +458,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = N5Y8ATPCRD;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = Lernarena/Info.plist;
-				INFOPLIST_KEY_UIRequiresFullScreen = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_FILE = "Config/Lernarena-Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = de.kevin.lernarena;
 				PRODUCT_NAME = Lernarena;

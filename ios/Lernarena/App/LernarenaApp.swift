@@ -4,6 +4,7 @@ import UIKit
 @main
 struct LernarenaApp: App {
     @State private var app = AppState.shared
+    @State private var bugCenter = BugCenter()
 
     init() {
         configureAppearance()
@@ -13,6 +14,7 @@ struct LernarenaApp: App {
         WindowGroup {
             RootView()
                 .environment(app)
+                .environment(bugCenter)
                 .task { await app.boot() }
         }
     }

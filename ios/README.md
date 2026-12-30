@@ -29,7 +29,11 @@ Default `http://100.69.66.54:8770` (Tailnet; alternativ `http://hermes.tailebb8e
 
 Device-Install braucht ein Provisioning Profile → in Xcode einmalig die Apple-ID hinterlegen (Xcode → Settings → Accounts, kevinoverflow@icloud.com); das vorhandene Zertifikat „Apple Development" (Personal Team `N5Y8ATPCRD`) wird in `project.yml` per Automatic Signing gesetzt, Xcode legt das Profil automatisch an (`-allowProvisioningUpdates` am CLI). Auf dem iPhone dann „diesem Computer vertrauen" bestätigen und die App in Einstellungen → Allgemein → VPN & Geräteverwaltung freigeben. Tailscale-App auf dem iPhone aktivieren, damit `http://100.69.66.54:8770` erreichbar ist.
 
-**ATS**: `Info.plist` enthält `NSAppTransportSecurity → NSExceptionDomains` für `hermes.tailebb8ec.ts.net` und `100.69.66.54` mit `NSExceptionAllowsInsecureHTTPLoads` (Server ist plain HTTP im Tailnet).
+**ATS**: Server ist plain HTTP im Tailnet. `NSExceptionDomains` akzeptiert keine IP-Literal-Keys (`100.69.66.54` wird von ATS ignoriert), deshalb `NSAllowsArbitraryLoads` in `Config/Lernarena-Info.plist` (persönliche App, nur Tailnet-Traffic) plus Exception für `hermes.tailebb8ec.ts.net`. **Achtung:** `xcodegen generate` überschreibt ein Info.plist unter `info.path` – deshalb liegt die Datei in `Config/Lernarena-Info.plist` und wird nur per `INFOPLIST_FILE` referenziert (`GENERATE_INFOPLIST_FILE=NO`).
+
+## Bug-Reports per Shake (Port aus Vavy)
+
+`Features/FeedbackCenter.swift`: Shake-Geste (Simulator: Device › Shake) → Screenshot des Key-Window → Vollbild-Editor mit PencilKit-Annotation (Stift/Marker/Radierer/Undo), Kategorie (Bug/Idee/Design/Inhalt), Notiz. Ablage in `Documents/BugReports/<id>/` (screenshot.png, annotated.png, report.json, report.md – in der Dateien-App sichtbar und per ShareLink teilbar). Toggle + Liste unter **Mehr → Bug-Reports** (`lernarena.shakeBug`, default an). Kontext (Tab/Route, Server, XP, Gerät) kommt aus `RootView.feedbackContext()`.
 
 ## Schriften
 
