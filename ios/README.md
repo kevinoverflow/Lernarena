@@ -31,9 +31,13 @@ Device-Install braucht ein Provisioning Profile → in Xcode einmalig die Apple-
 
 **ATS**: Server ist plain HTTP im Tailnet. `NSExceptionDomains` akzeptiert keine IP-Literal-Keys (`100.69.66.54` wird von ATS ignoriert), deshalb `NSAllowsArbitraryLoads` in `Config/Lernarena-Info.plist` (persönliche App, nur Tailnet-Traffic) plus Exception für `hermes.tailebb8ec.ts.net`. **Achtung:** `xcodegen generate` überschreibt ein Info.plist unter `info.path` – deshalb liegt die Datei in `Config/Lernarena-Info.plist` und wird nur per `INFOPLIST_FILE` referenziert (`GENERATE_INFOPLIST_FILE=NO`).
 
+## Navigation
+
+4 Tabs (statt 5 wie im Web-Layout): **Start** (Dashboard: nächste Klausur, Empfehlung, Heute laut Plan, Quests, Fortschritt), **Lernen** (Hub `LearnHubView` mit allen Werkzeugen: Training, Karten, Klausur, Boss, Stoff/Lesen/Lückentext/Glossar/Spickzettel, Folien, Visuals, KI-Tutor), **Statistik** (KPIs, Heatmap, Readiness; Wochenplan in der Toolbar), **Mehr** (Profilkarte, Bug-Reports, Server & Sync, Hilfe, Suche). Suche/Hilfe bleiben Sheets, erreichbar über die Toolbar-Icons auf Start und Lernen. Jede Tab hat eigene NavigationStack (`navPaths`); Session-Routen (session/cardsRun/exam…) werden beim Tab-Wechsel aus dem Stack entfernt.
+
 ## Bug-Reports per Shake (Port aus Vavy)
 
-`Features/FeedbackCenter.swift`: Shake-Geste (Simulator: Device › Shake) → Screenshot des Key-Window → Vollbild-Editor mit PencilKit-Annotation (Stift/Marker/Radierer/Undo), Kategorie (Bug/Idee/Design/Inhalt), Notiz. Ablage in `Documents/BugReports/<id>/` (screenshot.png, annotated.png, report.json, report.md – in der Dateien-App sichtbar und per ShareLink teilbar). Toggle + Liste unter **Mehr → Bug-Reports** (`lernarena.shakeBug`, default an). Kontext (Tab/Route, Server, XP, Gerät) kommt aus `RootView.feedbackContext()`.
+`Features/FeedbackCenter.swift`: Shake-Geste (Simulator: Device › Shake) → Screenshot des Key-Window → Vollbild-Editor mit PencilKit-Annotation (Stift/Marker/Radierer/Undo), Kategorie (Bug/Idee/Design/Inhalt), Notiz. Ablage in `Documents/BugReports/<id>/` (screenshot.png, annotated.png, report.json, report.md – in der Dateien-App sichtbar und per ShareLink teilbar). Toggle + Liste unter **Mehr → Bug-Reports** (`lernarena.shakeBug`, default an), „+“ in der Toolbar für manuelle Reports. Tippen auf einen Report öffnet `BugDetailView` (annotiertes Bild, Notiz, Kontext, Teilen/Löschen). Kontext (Tab/Route, Server, XP, Gerät) kommt aus `RootView.feedbackContext()`.
 
 ## Schriften
 

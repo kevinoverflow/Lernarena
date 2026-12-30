@@ -61,7 +61,7 @@ struct StoffListView: View {
                             let n = s.units.first { app.sDict("read")[$0.id] == nil } ?? s.units[0]
                             app.ui.readUnit = n.id
                         }.btn(small: true)
-                        Button("Spickzettel") { app.go(.more, .sheet(subject: app.ui.stoffSub)) }.btn(small: true)
+                        Button("Spickzettel") { app.go(.learn, .sheet(subject: app.ui.stoffSub)) }.btn(small: true)
                     }
                 }
                 .padding(14).panel().padding(.top, 10)
@@ -119,7 +119,7 @@ struct ReaderView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 SubjectChips(current: app.ui.stoffSub) { id in
-                    app.ui.stoffSub = id; app.ui.readUnit = nil; app.go(.stoff, .stoffList)
+                    app.ui.stoffSub = id; app.ui.readUnit = nil; app.go(.learn, .stoffList)
                 }
                 StoffModePicker().padding(.top, 10)
 

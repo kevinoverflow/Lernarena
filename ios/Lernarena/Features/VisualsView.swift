@@ -72,7 +72,7 @@ struct VisualDetailView: View {
                         if let u = app.byId[v.sub]?.units.first(where: { u in (v.match ?? []).contains { m in u.title.lowercased().contains(m.lowercased()) } }) {
                             Button("Zur Einheit: \(String(u.title.prefix(60)))") {
                                 app.ui.stoffSub = v.sub
-                                app.go(.stoff, .reader(subject: v.sub, unit: u.id))
+                                app.go(.learn, .reader(subject: v.sub, unit: u.id))
                             }.btn(small: true)
                         }
                     }

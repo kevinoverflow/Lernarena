@@ -443,6 +443,7 @@ struct BugListView: View {
                                        description: Text("Schüttel das iPhone auf einem beliebigen Screen, um ihn zu melden."))
             }
             ForEach(center.items) { item in
+                NavigationLink(value: Route.bugDetail(item.id)) {
                 HStack(spacing: 12) {
                     if let image = UIImage(contentsOfFile: item.annotatedURL.path) {
                         Image(uiImage: image).resizable().scaledToFit()
@@ -465,12 +466,88 @@ struct BugListView: View {
                 .swipeActions {
                     Button("Löschen", role: .destructive) { center.delete(item) }
                 }
+                }
             }
         }
         .listStyle(.insetGrouped)
         .scrollContentBackground(.hidden)
         .background(Theme.bg)
         .navigationTitle("Bug-Reports")
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button { center.begin() } label: { Image(systemName: "plus") }
+                    .accessibilityLabel("Neuen Bug-Report erstellen")
+            }
+        }
         .onAppear { center.reload() }
+    }
+}
+
+// MARK: - Report-Detail
+
+/// Ein gespeicherter Report in voller Größe: annotiertes Bild, Notiz, Kontext, Teilen/Löschen.
+struct BugDetailView: View {
+    let id: String
+    @Environment(BugCenter.self) private var center
+    @Environment(AppState.self) private var app
+    @Environment(\.dismiss) private var dismiss
+
+    private var item: BugItem? { center.items.first { $0.id == id } }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 14) {
+                if let item, let image = UIImage(contentsOfFile: item.annotatedURL.path) {
+                    Image(uiImage: image).resizable().scaledToFit()
+                        .clipShape(.rect(cornerRadius: 3))
+                        .overlay(RoundedRectangle(cornerRadius: 3).strokeBorder(Theme.line2))
+                }
+                if let item {
+                    HStack(spacing: 8) {
+                        Label(item.category.label, systemImage: item.category.symbol)
+                            .font(.ui(12, .bold)).foregroundStyle(.white)
+                            .padding(.horizontal, 10).frame(minHeight: 28)
+                            .background(Theme.go, in: .capsule)
+                        Text(item.date.formatted(date: .abbreviated, time: .shortened))
+                            .font(.ui(11.5)).foregroundStyle(Theme.dim)
+                        Spacer()
+                    }
+                    if !item.note.isEmpty {
+                        Text(item.note).font(.ui(15)).foregroundStyle(Theme.ink)
+                    }
+                    if !item.context.isEmpty {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Kontext").secTitle()
+                            ForEach(item.context.keys.sorted(), id: \.self) { k in
+                                HStack {
+                                    Text(k).font(.mono(10.5)).foregroundStyle(Theme.mute)
+                                    Spacer()
+                                    Text(item.context[k] ?? "").font(.mono(10.5)).foregroundStyle(Theme.ink)
+                                }
+                            }
+                        }
+                        .padding(12).panel()
+                    }
+                    HStack(spacing: 10) {
+                        ShareLink(items: [item.annotatedURL, item.markdownURL]) {
+                            Label("Teilen", systemImage: "square.and.arrow.up").btn(.primary)
+                        }
+                        Button(role: .destructive) {
+                            center.delete(item)
+                            dismiss()
+                        } label: {
+                            Label("Löschen", systemImage: "trash").btn(.ghost)
+                        }
+                    }
+                } else {
+                    ContentUnavailableView("Report nicht gefunden", systemImage: "ladybug")
+                }
+            }
+            .padding(.horizontal, 16)
+            .padding(.bottom, 30)
+        }
+        .background(Theme.bg)
+        .navigationTitle("Bug-Report")
+        .navigationBarTitleDisplayMode(.inline)
     }
 }

@@ -464,7 +464,7 @@ extension AppState {
         s.dailyMix = daily; s.fixedPool = fixedPool; s.unitOnly = unitOnly
         touchDay()
         ui.session = s
-        go(.training, .session)
+        go(.learn, .session)
         return s
     }
 
@@ -513,7 +513,7 @@ extension AppState {
         r.pool = pool
         ui.cardsRun = r
         touchDay()
-        go(.cards, .cardsRun)
+        go(.learn, .cardsRun)
     }
 
     // MARK: Klausur-Simulation starten
@@ -539,7 +539,7 @@ extension AppState {
         let e = ExamState(subject: sid, gen: genQs != nil, qs: items, totalMin: cfg.min, totalPts: total)
         touchDay()
         ui.examSim = e
-        go(.more, .examRun)
+        go(.learn, .examRun)
         return e
     }
 }

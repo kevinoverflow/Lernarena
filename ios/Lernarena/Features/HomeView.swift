@@ -58,13 +58,13 @@ struct HomeView: View {
             if dm > 0 { return ("\(dm) gespeicherte Fehler warten – die jetzt zu wiederholen bringt am meisten.", "Fehler üben", { app.startMistakes(10, "ALL") }) }
             if dq > 0 { return ("\(dq) Fragen sind heute zur Wiederholung fällig (Spaced Repetition).", "Fällig üben", { app.startSR(10, "ALL") }) }
             if let nu = nextUnit, let r = nu.r, let s = nu.s {
-                return ("Nächster Planblock heute: \(nu.l ?? "").", "Jetzt lesen", { app.ui.stoffSub = s; app.go(.stoff, .reader(subject: s, unit: r)) })
+                return ("Nächster Planblock heute: \(nu.l ?? "").", "Jetzt lesen", { app.ui.stoffSub = s; app.go(.learn, .reader(subject: s, unit: r)) })
             }
             if !dailyDone { return ("Heute noch kein Tagesmix – 10 gemischte Fragen als Aufwärmen.", "Tagesmix", { app.startDaily() }) }
             if dcNow > 0 && app.sNum("cardsKnown") > 0 {
-                return ("\(dcNow) Karten sind fällig – kurz durchgehen hält den Stoff frisch.", "Karten", { app.ui.cardSubject = "privatrecht"; app.go(.cards, .cardsSetup) })
+                return ("\(dcNow) Karten sind fällig – kurz durchgehen hält den Stoff frisch.", "Karten", { app.ui.cardSubject = "privatrecht"; app.go(.learn, .cardsSetup) })
             }
-            return ("Alles im grünen Bereich – starte einen Boss-Kampf oder eine neue Einheit.", "Boss-Kampf", { app.go(.training, .bossSetup) })
+            return ("Alles im grünen Bereich – starte einen Boss-Kampf oder eine neue Einheit.", "Boss-Kampf", { app.go(.learn, .bossSetup) })
         }()
 
         // Hero
@@ -87,12 +87,12 @@ struct HomeView: View {
             // Schnellaktionen
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
-                    quick("Boss") { app.go(.training, .bossSetup) }
-                    quick("Stoff") { app.go(.stoff, .stoffList) }
-                    quick("Visuals") { app.go(.more, .visualsList) }
+                    quick("Boss") { app.go(.learn, .bossSetup) }
+                    quick("Stoff") { app.go(.learn, .stoffList) }
+                    quick("Visuals") { app.go(.learn, .visualsList) }
                     quick("Tagesmix\(dailyDone ? " ✓" : "")") { app.startDaily() }
-                    quick("Folien") { app.go(.more, .folienList) }
-                    quick("Plan") { app.go(.more, .week) }
+                    quick("Folien") { app.go(.learn, .folienList) }
+                    quick("Plan") { app.go(.stats, .week) }
                 }
             }.padding(.top, 12)
         }
@@ -110,10 +110,10 @@ struct HomeView: View {
                 Text("\(fmtD(nx.exam_date)) · \(c2.min) Min · \(c2.pts) Punkte · Prüfungsreife \(app.readiness(nx).pct)%")
                     .font(.mono(10)).foregroundStyle(Theme.mute).textCase(.uppercase).tracking(0.8)
                 HStack(spacing: 8) {
-                    Button("Simulation starten") { app.ui.examSub = nx.id; app.go(.more, .klausurSetup) }.btn(.primary, small: true)
-                    Button("Kernpunkte") { app.ui.stoffSub = nx.id; app.ui.stoffMode = "lesen"; app.ui.readUnit = nil; app.go(.stoff, .stoffList) }.btn(small: true)
-                    Button("Spickzettel") { app.go(.more, .sheet(subject: nx.id)) }.btn(small: true)
-                    Button("Karten") { app.ui.cardSubject = nx.id; app.go(.cards, .cardsSetup) }.btn(small: true)
+                    Button("Simulation starten") { app.ui.examSub = nx.id; app.go(.learn, .klausurSetup) }.btn(.primary, small: true)
+                    Button("Kernpunkte") { app.ui.stoffSub = nx.id; app.ui.stoffMode = "lesen"; app.ui.readUnit = nil; app.go(.learn, .stoffList) }.btn(small: true)
+                    Button("Spickzettel") { app.go(.learn, .sheet(subject: nx.id)) }.btn(small: true)
+                    Button("Karten") { app.ui.cardSubject = nx.id; app.go(.learn, .cardsSetup) }.btn(small: true)
                 }
             }
             .padding(14).panel().padding(.top, 14)
@@ -136,7 +136,7 @@ struct HomeView: View {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("Heute frei").font(.ui(15, .semibold))
                     Text("Keine Blöcke im Plan. Die Wiederholungen stehen unten.").font(.ui(12.5)).foregroundStyle(Theme.mute)
-                    Button("Wochenplan öffnen") { app.go(.more, .week) }.btn(small: true).padding(.top, 4)
+                    Button("Wochenplan öffnen") { app.go(.stats, .week) }.btn(small: true).padding(.top, 4)
                 }
             }
         }
@@ -147,7 +147,7 @@ struct HomeView: View {
             if dq > 0 || dm > 0 || dcNow > 0 {
                 dueRow("Fällige Fragen (Spaced Repetition): \(dq)", disabled: dq == 0, btn: "Start") { app.startSR(10, "ALL") }
                 dueRow("Gespeicherte Fehler: \(dm)", disabled: dm == 0, btn: "Üben") { app.startMistakes(10, "ALL") }
-                dueRow("Fällige Karten: \(dcNow)", disabled: dcNow == 0, btn: "Karten") { app.ui.cardSubject = "privatrecht"; app.go(.cards, .cardsSetup) }
+                dueRow("Fällige Karten: \(dcNow)", disabled: dcNow == 0, btn: "Karten") { app.ui.cardSubject = "privatrecht"; app.go(.learn, .cardsSetup) }
                 Text("Richtig beantwortet → nächste Wiederholung in 1, 3, 7, 14, 30 Tagen. Falsch → nach 10 Minuten und in die Fehlerliste.")
                     .font(.ui(12)).foregroundStyle(Theme.dim)
             } else {
@@ -205,7 +205,7 @@ struct HomeView: View {
                 let cards = s.units.reduce(0) { $0 + ($1.cards?.count ?? 0) }
                 TapPanel {
                     app.ui.setupSubject = s.id
-                    app.go(.training, .trainSetup)
+                    app.go(.learn, .trainSetup)
                 } content: {
                     HStack(spacing: 0) {
                         Color(hex: s.color).frame(width: 3)

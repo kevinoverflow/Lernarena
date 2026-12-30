@@ -94,6 +94,12 @@ struct StatsView: View {
         }
         .background(Theme.bg)
         .navigationTitle("Statistik")
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button { app.go(.stats, .week) } label: { Image(systemName: "calendar") }
+            }
+        }
+        .navigationTitle("Statistik")
     }
 
     private func kpi(_ v: String, _ label: String) -> some View {

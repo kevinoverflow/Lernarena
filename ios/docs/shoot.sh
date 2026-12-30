@@ -24,28 +24,31 @@ shot() { # $1 = name, rest = defaults pairs
 }
 
 shot 01-home
-shot 02-training lernarena.shotTab Training
-shot 03-train-setup lernarena.shotTab Training lernarena.shotRoute trainSetup
-shot 04-boss-setup lernarena.shotTab Training lernarena.shotRoute bossSetup
-shot 05-session lernarena.shotTab Training lernarena.shotRoute session
-shot 06-cards lernarena.shotTab Karten
-shot 07-cards-run lernarena.shotTab Karten lernarena.shotRoute cardsRun
-shot 08-stoff lernarena.shotTab Stoff
-shot 09-reader lernarena.shotTab Stoff lernarena.shotRoute reader
-shot 10-cloze lernarena.shotTab Stoff lernarena.shotRoute cloze
-shot 11-glossary lernarena.shotTab Stoff lernarena.shotRoute glossary
-shot 12-mehr lernarena.shotTab Mehr
-shot 13-folien-list lernarena.shotTab Mehr lernarena.shotRoute folienList
-shot 14-folien lernarena.shotTab Mehr lernarena.shotRoute folien
-shot 15-visuals lernarena.shotTab Mehr lernarena.shotRoute visuals
-shot 16-visual-islm lernarena.shotTab Mehr lernarena.shotRoute visual
-shot 17-klausur lernarena.shotTab Mehr lernarena.shotRoute klausur
-shot 18-exam-run lernarena.shotTab Mehr lernarena.shotRoute examRun
-shot 19-stats lernarena.shotTab Mehr lernarena.shotRoute stats
-shot 20-week lernarena.shotTab Mehr lernarena.shotRoute week
-shot 21-tutor lernarena.shotTab Mehr lernarena.shotRoute tutor
+shot 02-learn lernarena.shotTab Lernen
+shot 03-train-setup lernarena.shotTab Lernen lernarena.shotRoute trainSetup
+shot 04-boss-setup lernarena.shotTab Lernen lernarena.shotRoute bossSetup
+shot 05-session lernarena.shotTab Lernen lernarena.shotRoute session
+shot 06-cards-setup lernarena.shotTab Lernen lernarena.shotRoute cardsSetup
+shot 07-cards-run lernarena.shotTab Lernen lernarena.shotRoute cardsRun
+shot 08-stoff-list lernarena.shotTab Lernen lernarena.shotRoute stoffList
+shot 09-reader lernarena.shotTab Lernen lernarena.shotRoute reader
+shot 10-cloze lernarena.shotTab Lernen lernarena.shotRoute cloze
+shot 11-glossary lernarena.shotTab Lernen lernarena.shotRoute glossary
+shot 13-folien-list lernarena.shotTab Lernen lernarena.shotRoute folienList
+shot 14-folien lernarena.shotTab Lernen lernarena.shotRoute folien
+shot 15-visuals lernarena.shotTab Lernen lernarena.shotRoute visuals
+shot 16-visual-islm lernarena.shotTab Lernen lernarena.shotRoute visual
+shot 17-klausur lernarena.shotTab Lernen lernarena.shotRoute klausur
+shot 18-exam-run lernarena.shotTab Lernen lernarena.shotRoute examRun
+shot 19-stats lernarena.shotTab Statistik
+shot 20-week lernarena.shotTab Statistik lernarena.shotRoute week
+shot 21-tutor lernarena.shotTab Lernen lernarena.shotRoute tutor
 shot 22-server lernarena.shotTab Mehr lernarena.shotRoute server
-shot 23-sheet lernarena.shotTab Mehr lernarena.shotRoute sheet
+shot 23-sheet lernarena.shotTab Lernen lernarena.shotRoute sheet
+shot 26-shake-editor lernarena.shotRoute shake
+shot 27-buglist lernarena.shotTab Mehr lernarena.shotRoute bugSaveBuglist
+shot 28-bugdetail lernarena.shotTab Mehr lernarena.shotRoute bugDetail
 shot 24-search lernarena.shotRoute search
 shot 25-help lernarena.shotRoute help
+shot 12-mehr lernarena.shotTab Mehr
 echo DONE

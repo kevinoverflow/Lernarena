@@ -57,16 +57,16 @@ struct PlanBlockRow: View {
             HStack(spacing: 6) {
                 if block.k == "unit" || block.k == "overflow_unit" {
                     if let r = block.r, let s = block.s {
-                        Button("Lesen") { app.ui.stoffSub = s; app.go(.stoff, .reader(subject: s, unit: r)) }
+                        Button("Lesen") { app.ui.stoffSub = s; app.go(.learn, .reader(subject: s, unit: r)) }
                             .btn(small: true)
                         Button("5 Fragen") { app.ui.stoffSub = s; app.startUnitQuiz(r) }
                             .btn(small: true)
                     }
                 } else if block.k == "cards" {
-                    Button("Karten") { app.ui.cardSubject = block.s ?? "privatrecht"; app.go(.cards, .cardsSetup) }
+                    Button("Karten") { app.ui.cardSubject = block.s ?? "privatrecht"; app.go(.learn, .cardsSetup) }
                         .btn(small: true)
                 } else if block.k == "review" || block.k == "mock" {
-                    Button("Trainieren") { app.ui.setupSubject = block.s ?? "privatrecht"; app.ui.setupMode = "standard"; app.go(.training, .trainSetup) }
+                    Button("Trainieren") { app.ui.setupSubject = block.s ?? "privatrecht"; app.ui.setupMode = "standard"; app.go(.learn, .trainSetup) }
                         .btn(small: true)
                 }
             }

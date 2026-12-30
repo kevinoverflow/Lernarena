@@ -5,20 +5,17 @@ import SwiftUI
 struct MoreRootView: View {
     @Environment(AppState.self) private var app
 
-    private var tools: [(String, String, String, Route)] {
+    private var tools: [(String, String, String, Route?)] {
         [
-            ("Klausur-Simulation", "Timer, Punkte, Notenschlüssel, Auswertung", "doc.text.magnifyingglass", .klausurSetup),
-            ("Vorlesungsfolien & Skripte", "\(app.deckById.count) Dokumente · \(app.deckById.values.reduce(0) { $0 + $1.pages }) Seiten", "doc.on.doc", .folienList),
-            ("Visuals", "\(app.visuals.count) interaktive Modelle", "slider.horizontal.3", .visualsList),
-            ("KI-Tutor", "freier Chat zum Stoff, mit Formeln", "bubble.left.and.bubble.right", .tutor),
-            ("Statistik", "Heatmap, Prüfungsreife, Prognose, Schwächen", "chart.bar", .stats),
-            ("Wochenplan", "78 Tage, Abhaken, direkt starten", "calendar", .week),
-            ("Spickzettel", "alles Wichtige eines Fachs auf einen Blick", "doc.text", .sheet(subject: app.ui.stoffSub)),
-            ("Suche", "Einheiten, Glossar, Karten, Fragen, Folien", "magnifyingglass", .__none),
-            ("Hilfe", "Übersicht, Rechenregeln, Daten & Sync", "questionmark.circle", .__none2),
+            ("Bug-Reports", bugCount > 0 ? "\(bugCount) gespeichert · schütteln zum Melden" : "schütteln zum Melden", "ladybug", .bugList),
             ("Server & Sync", "API-URL, Verbindung, Fortschritt synchronisieren", "server.rack", .server),
-            ("Bug-Reports", "iPhone schütteln → Screenshot annotieren & sichern", "ladybug", .bugList),
+            ("Hilfe", "Übersicht, Rechenregeln, Daten & Sync", "questionmark.circle", nil),
+            ("Suche", "Einheiten, Glossar, Karten, Fragen, Folien", "magnifyingglass", nil),
         ]
+    }
+
+    private var bugCount: Int {
+        (try? FileManager.default.contentsOfDirectory(atPath: BugCenter.directory.path))?.count ?? 0
     }
 
     var body: some View {
@@ -49,11 +46,9 @@ struct MoreRootView: View {
             Section("Werkzeuge") {
                 ForEach(Array(tools.enumerated()), id: \.offset) { _, t in
                     Button {
-                        switch t.3 {
-                        case .__none: app.searchSheet = true
-                        case .__none2: app.helpSheet = true
-                        default: app.go(.more, t.3)
-                        }
+                        if t.0 == "Suche" { app.searchSheet = true }
+                        else if t.0 == "Hilfe" { app.helpSheet = true }
+                        else if let r = t.3 { app.go(.more, r) }
                     } label: {
                         HStack(spacing: 12) {
                             Image(systemName: t.2).foregroundStyle(Theme.go).frame(width: 22)
@@ -77,7 +72,7 @@ struct MoreRootView: View {
                 } label: { row("Tagesmix starten", "10 gemischte Fragen, +20 XP Bonus", "sparkles") }
                 .buttonStyle(.plain).listRowBackground(Theme.panel)
                 Button {
-                    app.go(.training, .bossSetup)
+                    app.go(.learn, .bossSetup)
                 } label: { row("Boss-Kampf", "10 schwere Aufgaben, 3 Herzen, 15:00", "flame") }
                 .buttonStyle(.plain).listRowBackground(Theme.panel)
             }

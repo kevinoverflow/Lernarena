@@ -20,7 +20,7 @@ struct TrainSetupView: View {
                         Text("Unterbrochene Session: \(app.byId[res.subject]?.short ?? res.subject) · Frage \(min(res.answered + 1, res.count))/\(res.count) · Reihe \(res.correct) richtig")
                             .font(.ui(13))
                         Spacer()
-                        Button("Weiter") { app.ui.session = res; app.ui.resume = nil; app.go(.training, .session) }.btn(.primary, small: true)
+                        Button("Weiter") { app.ui.session = res; app.ui.resume = nil; app.go(.learn, .session) }.btn(.primary, small: true)
                         Button("verwerfen") { app.ui.resume = nil }.btn(.ghost, small: true)
                     }
                     .padding(12).panel().padding(.bottom, 10)
@@ -51,7 +51,7 @@ struct TrainSetupView: View {
                     Button("Erste Einheit lesen") {
                         app.ui.resumeWanted = true
                         app.ui.stoffSub = s.id
-                        app.go(.stoff, .reader(subject: s.id, unit: f.id))
+                        app.go(.learn, .reader(subject: s.id, unit: f.id))
                     }.btn(small: true).padding(.top, 6)
                 }
 
@@ -109,7 +109,7 @@ struct TrainSetupView: View {
                 let first = s.units.first { app.sDict("read")[$0.id] == nil } ?? s.units[0]
                 app.toast("Lies zuerst eine Einheit – wir öffnen \(s.short) E1.")
                 app.ui.stoffSub = s.id
-                app.go(.stoff, .reader(subject: s.id, unit: first.id))
+                app.go(.learn, .reader(subject: s.id, unit: first.id))
                 return
             }
             app.startSession(mode: "training", count: n)
@@ -304,7 +304,7 @@ struct QuestionCardView: View {
                         Button("Einheit im Stoff öffnen") {
                             app.ui.resume = session
                             app.ui.stoffSub = question.sub ?? session.subject
-                            app.go(.stoff, .reader(subject: question.sub ?? session.subject, unit: u.id))
+                            app.go(.learn, .reader(subject: question.sub ?? session.subject, unit: u.id))
                         }.btn(small: true)
                     }
                 }
@@ -691,7 +691,7 @@ struct SummaryView: View {
                             Button("Nochmal") {
                                 app.startSession(mode: s.mode, count: r.total, subject: s.subject, diff: s.diff)
                             }.btn(.primary)
-                            Button("Start") { app.ui.session = nil; app.navPaths[.training] = []; app.tab = .home }.btn()
+                            Button("Start") { app.ui.session = nil; app.navPaths[.learn] = []; app.tab = .home }.btn()
                         }.padding(.top, 8)
                     }
                     .padding(24)

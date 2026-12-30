@@ -1,16 +1,15 @@
 import SwiftUI
 
 enum AppTab: String, Hashable, CaseIterable, Identifiable {
-    case home = "Start", training = "Training", cards = "Karten", stoff = "Stoff", more = "Mehr"
+    case home = "Start", learn = "Lernen", stats = "Statistik", more = "Mehr"
     var id: String { rawValue }
     var label: String { rawValue }
     var title: String { rawValue }
     var icon: String {
         switch self {
         case .home: return "house.fill"
-        case .training: return "dumbbell.fill"
-        case .cards: return "rectangle.stack.fill"
-        case .stoff: return "books.vertical.fill"
+        case .learn: return "graduationcap.fill"
+        case .stats: return "chart.bar"
         case .more: return "ellipsis"
         }
     }
@@ -42,6 +41,7 @@ enum Route: Hashable, Identifiable {
     case tutor
     case server
     case bugList
+    case bugDetail(String)
     case __none, __none2   // Platzhalter für Suche/Hilfe (werden als Sheets geöffnet)
 
     var id: String {
@@ -70,6 +70,7 @@ enum Route: Hashable, Identifiable {
         case .tutor: return "tutor"
         case .server: return "server"
         case .bugList: return "bugList"
+        case .bugDetail(let id): return "bugDetail-\(id)"
         case .__none: return "none"
         case .__none2: return "none2"
         }

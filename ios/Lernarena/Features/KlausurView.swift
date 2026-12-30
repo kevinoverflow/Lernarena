@@ -374,7 +374,7 @@ struct ExamResultView: View {
                                     Text("Musterlösung: ").font(.ui(12, .semibold)) + Text(String(it.q.a.prefix(260))).font(.ui(12))
                                     Button("Einheit öffnen") {
                                         app.ui.stoffSub = it.q.sub ?? e.subject
-                                        app.go(.stoff, .reader(subject: it.q.sub ?? e.subject, unit: it.q.unit ?? ""))
+                                        app.go(.learn, .reader(subject: it.q.sub ?? e.subject, unit: it.q.unit ?? ""))
                                     }.btn(small: true)
                                 }
                                 .padding(12).panel()
@@ -382,12 +382,12 @@ struct ExamResultView: View {
                         }
 
                         HStack(spacing: 10) {
-                            Button("Neue Simulation") { app.ui.examSim = nil; app.go(.more, .klausurSetup) }.btn(.primary)
+                            Button("Neue Simulation") { app.ui.examSim = nil; app.go(.learn, .klausurSetup) }.btn(.primary)
                             Button("Schwachstellen trainieren") {
                                 app.ui.examSim = nil
                                 app.ui.setupSubject = e.subject
                                 app.ui.setupMode = "mistakes"
-                                app.go(.training, .trainSetup)
+                                app.go(.learn, .trainSetup)
                             }.btn()
                             Button("Start") { app.ui.examSim = nil; app.navPaths[.more] = []; app.tab = .home }.btn()
                         }

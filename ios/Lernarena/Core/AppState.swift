@@ -41,7 +41,7 @@ final class AppState {
 
     // MARK: Globales UI
     var tab: AppTab = .home
-    var navPaths: [AppTab: [Route]] = [.home: [], .training: [], .cards: [], .stoff: [], .more: []]
+    var navPaths: [AppTab: [Route]] = [.home: [], .learn: [], .stats: [], .more: []]
     var toasts: [ToastItem] = []
     var flies: [FlyItem] = []
     var badgePopup: [BadgeDef]? = nil

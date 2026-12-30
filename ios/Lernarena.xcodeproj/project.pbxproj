@@ -14,6 +14,7 @@
 		271E04169249C495840D14ED /* SpaceGrotesk-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 385A25DB3291E9FE086381DB /* SpaceGrotesk-SemiBold.ttf */; };
 		2E0DAB8D1AB1C9CFC4CEA23F /* InstrumentSerif-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F3ED13413ABFE172684C7258 /* InstrumentSerif-Regular.ttf */; };
 		415EF4EB4DB3C425A55993AC /* KlausurView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F892810B4EF8EA56D95D35D /* KlausurView.swift */; };
+		48097F9506DC924A23CD4A90 /* LearnHubView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC753BD7AD20ADC828A5ECE3 /* LearnHubView.swift */; };
 		537843CC051FFC234D1AD59A /* SpaceGrotesk-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 6494DFD9819A2147D0E68202 /* SpaceGrotesk-Bold.ttf */; };
 		60A980564A5F4AE6CA629E95 /* CardsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5431484ADC08D172B50140ED /* CardsView.swift */; };
 		61DD4214C7389A20173AAE1B /* SourceSerif4-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9E9A456AEB6397522B8F220C /* SourceSerif4-Regular.ttf */; };
@@ -78,6 +79,7 @@
 		9E9EAD80358F0EBA979F2F69 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		A9F6FDCA5D7AFF68EFD68E65 /* Router.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Router.swift; sourceTree = "<group>"; };
 		ABD92D7E8657D8C1B8B3838B /* JetBrainsMono-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "JetBrainsMono-Medium.ttf"; sourceTree = "<group>"; };
+		AC753BD7AD20ADC828A5ECE3 /* LearnHubView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnHubView.swift; sourceTree = "<group>"; };
 		B0B9B2101455FF29CFD610FA /* LernarenaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LernarenaApp.swift; sourceTree = "<group>"; };
 		B7F4B2E211BA7D1BC3BAF6CD /* SpaceGrotesk-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SpaceGrotesk-Regular.ttf"; sourceTree = "<group>"; };
 		BD1464A68F3A0312A185CE0D /* TutorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TutorView.swift; sourceTree = "<group>"; };
@@ -180,6 +182,7 @@
 				3F2B96FA64F01FE31CBC7521 /* FolienView.swift */,
 				4B84CDD9D62C32E3B09B31A7 /* HomeView.swift */,
 				5F892810B4EF8EA56D95D35D /* KlausurView.swift */,
+				AC753BD7AD20ADC828A5ECE3 /* LearnHubView.swift */,
 				0EBF003A4CAA6352B8FDFD72 /* MoreView.swift */,
 				8EB85416E70FE7F6AAD9AC3F /* Overlays.swift */,
 				46DB537E43CCB4636489C64E /* SheetView.swift */,
@@ -284,6 +287,7 @@
 				801654CF38B91216E5BA6D07 /* FolienView.swift in Sources */,
 				65E67079D274B19495961671 /* HomeView.swift in Sources */,
 				415EF4EB4DB3C425A55993AC /* KlausurView.swift in Sources */,
+				48097F9506DC924A23CD4A90 /* LearnHubView.swift in Sources */,
 				DD92FE11E0148422C5C69672 /* LernarenaApp.swift in Sources */,
 				8086943D21AB17EF7103D3CF /* Logic.swift in Sources */,
 				F5D66C239EBFECC53077BF99 /* Models.swift in Sources */,

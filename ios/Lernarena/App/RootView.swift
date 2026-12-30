@@ -136,24 +136,26 @@ struct RootView: View {
         let ud = UserDefaults.standard
         if let t = ud.string(forKey: "lernarena.shotTab"), let tab = AppTab(rawValue: t) { app.tab = tab }
         switch ud.string(forKey: "lernarena.shotRoute") {
-        case "trainSetup": app.go(.training, .trainSetup)
-        case "bossSetup": app.go(.training, .bossSetup)
+        case "trainSetup": app.go(.learn, .trainSetup)
+        case "bossSetup": app.go(.learn, .bossSetup)
         case "session": app.startSession(mode: "training", count: 5, subject: app.ui.setupSubject, diff: "adaptiv")
+        case "cardsSetup": app.go(.learn, .cardsSetup)
         case "cardsRun": app.startCards(5)
-        case "reader": app.ui.stoffSub = "makro"; app.go(.stoff, .reader(subject: "makro", unit: "makro-u01"))
-        case "cloze": app.ui.stoffSub = "makro"; app.ui.stoffMode = "cloze"; app.go(.stoff, .cloze)
-        case "glossary": app.ui.stoffMode = "glossar"; app.go(.stoff, .glossary)
-        case "folienList": app.go(.more, .folienList)
-        case "folien": app.go(.more, .folienViewer(deck: "makro-10", page: 1))
-        case "visuals": app.go(.more, .visualsList)
-        case "visual": app.go(.more, .visualDetail(id: "islm"))
-        case "klausur": app.go(.more, .klausurSetup)
+        case "stoffList": app.go(.learn, .stoffList)
+        case "reader": app.ui.stoffSub = "makro"; app.go(.learn, .reader(subject: "makro", unit: "makro-u01"))
+        case "cloze": app.ui.stoffSub = "makro"; app.ui.stoffMode = "cloze"; app.go(.learn, .cloze)
+        case "glossary": app.ui.stoffMode = "glossar"; app.go(.learn, .glossary)
+        case "folienList": app.go(.learn, .folienList)
+        case "folien": app.go(.learn, .folienViewer(deck: "makro-10", page: 1))
+        case "visuals": app.go(.learn, .visualsList)
+        case "visual": app.go(.learn, .visualDetail(id: "islm"))
+        case "klausur": app.go(.learn, .klausurSetup)
         case "examRun": app.startExam("makro")
-        case "stats": app.go(.more, .stats)
-        case "week": app.go(.more, .week)
-        case "tutor": app.go(.more, .tutor)
+        case "stats": app.go(.stats, .stats)
+        case "week": app.go(.stats, .week)
+        case "tutor": app.go(.learn, .tutor)
         case "server": app.go(.more, .server)
-        case "sheet": app.go(.more, .sheet(subject: "makro"))
+        case "sheet": app.go(.learn, .sheet(subject: "makro"))
         case "funcTest":
             // Schreibt eine echte Antwort in den State (Test → wird danach per Backup wiederhergestellt)
             if let q = app.qPool("makro", nil).first {
@@ -163,6 +165,16 @@ struct RootView: View {
             }
         case "shake": NotificationCenter.default.post(name: .deviceDidShake, object: nil)
         case "bugList": app.go(.more, .bugList)
+        case "bugSaveBuglist":
+            if let w = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).flatMap(\.windows).first(where: { $0.isKeyWindow }) {
+                let img = UIGraphicsImageRenderer(bounds: w.bounds).image { _ in w.drawHierarchy(in: w.bounds, afterScreenUpdates: false) }
+                var ctx = BugCenter.baseContext(); ctx["screen.tab"] = app.tab.rawValue
+                _ = try? bugCenter.save(screenshot: img, annotated: img, category: .bug, note: "Navigation checkt sich komisch an", context: ctx)
+            }
+            app.go(.more, .bugList)
+        case "bugDetail":
+            app.go(.more, .bugList)
+            if let first = bugCenter.items.first { app.go(.more, .bugDetail(first.id)) }
         case "bugSave":
             // Test: echten Screenshot sichern, damit der Ablagepfad geprüft werden kann
             if let w = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).flatMap(\.windows).first(where: { $0.isKeyWindow }) {
@@ -199,9 +211,8 @@ struct RootView: View {
     private func TabRoot(tab: AppTab) -> some View {
         switch tab {
         case .home: HomeView()
-        case .training: TrainingRootView()
-        case .cards: CardsRootView()
-        case .stoff: StoffRootView()
+        case .learn: LearnHubView()
+        case .stats: StatsView()
         case .more: MoreRootView()
         }
     }
@@ -233,6 +244,7 @@ struct RootView: View {
         case .sheet(let subject): SheetView(subject: subject)
         case .server: ServerView()
         case .bugList: BugListView()
+        case .bugDetail(let id): BugDetailView(id: id)
         case .__none, .__none2: EmptyView()
         }
     }

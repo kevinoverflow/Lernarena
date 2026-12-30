@@ -29,7 +29,7 @@ extension AppState {
                 if hit(u.title) || hit(txt) {
                     units.append(SearchHit(title: u.title, sub: s.short) { [weak self] in
                         self?.ui.stoffSub = s.id
-                        self?.go(.stoff, .reader(subject: s.id, unit: u.id))
+                        self?.go(.learn, .reader(subject: s.id, unit: u.id))
                     })
                 }
             }
@@ -45,7 +45,7 @@ extension AppState {
                     self?.ui.stoffSub = s.id
                     self?.ui.stoffMode = "glossar"
                     self?.ui.gQuery = g.t
-                    self?.go(.stoff, .glossary)
+                    self?.go(.learn, .glossary)
                 })
                 if gloss.count >= 6 { break }
             }
@@ -58,7 +58,7 @@ extension AppState {
                 for c in u.cards ?? [] where hit(c.f) || hit(c.b) {
                     cards.append(SearchHit(title: String(c.f.prefix(90)), sub: String(c.b.prefix(110))) { [weak self] in
                         self?.ui.cardSubject = s.id
-                        self?.go(.cards, .cardsSetup)
+                        self?.go(.learn, .cardsSetup)
                     })
                     if cards.count >= 7 { break }
                 }

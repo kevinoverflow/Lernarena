@@ -12,7 +12,7 @@ struct SheetView: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 10) {
                         HStack {
-                            Button("← Zurück") { app.go(.stoff, .stoffList) }.btn(small: true)
+                            Button("← Zurück") { app.go(.learn, .stoffList) }.btn(small: true)
                             Spacer()
                             Text("Spickzettel \(s.short) · Stand \(fmtD(today()))")
                                 .font(.mono(10)).foregroundStyle(Theme.mute).textCase(.uppercase)

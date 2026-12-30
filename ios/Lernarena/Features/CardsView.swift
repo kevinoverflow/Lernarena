@@ -71,7 +71,7 @@ struct CardsRunView: View {
                         }
                         HStack(spacing: 10) {
                             Button("Neue Runde") { app.startCards(10) }.btn(.primary)
-                            Button("Start") { app.ui.cardsRun = nil; app.navPaths[.cards] = []; app.tab = .home }.btn()
+                            Button("Start") { app.ui.cardsRun = nil; app.navPaths[.learn] = []; app.tab = .home }.btn()
                         }
                     }
                     .padding(26).panel()
