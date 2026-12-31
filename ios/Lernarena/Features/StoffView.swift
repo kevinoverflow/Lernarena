@@ -76,7 +76,7 @@ struct StoffListView: View {
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(u.title).font(.ui(14, .semibold)).foregroundStyle(Theme.ink)
                                     let stars = app.unitStars(u.id)
-                                    Text("\(u.hoursDouble)h · \(u.nuggets?.count ?? 0) Kernpunkte · \(u.qs?.count ?? 0) Aufgaben" + (stars > 0 ? " · \(String(repeating: "★", count: stars))" : ""))
+                                    Text("\(fmtH(u.hoursDouble)) h · \(u.nuggets?.count ?? 0) Kernpunkte · \(u.qs?.count ?? 0) Aufgaben" + (stars > 0 ? " · \(String(repeating: "★", count: stars))" : ""))
                                         .font(.ui(11.5)).foregroundStyle(Theme.mute)
                                 }
                                 Spacer()
@@ -94,6 +94,7 @@ struct StoffListView: View {
         }
         .background(Theme.bg)
         .navigationTitle("Stoff")
+        .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button { app.searchSheet = true } label: { Image(systemName: "magnifyingglass") }
@@ -115,7 +116,32 @@ struct ReaderView: View {
     private var u: Unit { s.units.first { $0.id == unit } ?? s.units[0] }
     private var read: Bool { app.sDict("read")[u.id] != nil }
 
-    var body: some View {
+        private func actBtn(_ title: String, icon: String, kind: BtnKind = .plain, disabled: Bool = false, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: 6) {
+                Image(systemName: icon).font(.system(size: 11))
+                Text(title)
+            }
+            .frame(maxWidth: .infinity)
+        }
+        .btn(kind, small: true)
+        .disabled(disabled)
+    }
+
+    private func linkRow(icon: String, text: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: 10) {
+                Image(systemName: icon).foregroundStyle(Theme.go).frame(width: 20)
+                Text(text).font(.ui(13)).foregroundStyle(Theme.ink).lineLimit(2)
+                Spacer()
+                Image(systemName: "chevron.right").font(.system(size: 11)).foregroundStyle(Theme.dim)
+            }
+            .padding(.horizontal, 12).padding(.vertical, 10)
+        }
+        .buttonStyle(.plain)
+    }
+
+var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 SubjectChips(current: app.ui.stoffSub) { id in
@@ -125,7 +151,7 @@ struct ReaderView: View {
 
                 HStack(spacing: 8) {
                     Button("← Alle Einheiten") { app.ui.readUnit = nil }.btn(small: true)
-                    Text("\(s.short) · Einheit \((s.units.firstIndex { $0.id == u.id } ?? 0) + 1)/\(s.units.count) · \(u.hoursDouble)h")
+                    Text("\(s.short) · Einheit \((s.units.firstIndex { $0.id == u.id } ?? 0) + 1)/\(s.units.count) · \(fmtH(u.hoursDouble)) h")
                         .font(.ui(12)).foregroundStyle(Theme.mute)
                     Spacer()
                     Button("Aa \(Int(app.ui.readScale * 100))%") {
@@ -224,28 +250,34 @@ struct ReaderView: View {
                 }
                 .padding(14).panel()
 
-                // Aktionen
-                VStack(alignment: .leading, spacing: 8) {
-                    Button("5 Fragen zu dieser Einheit üben") { app.startUnitQuiz(u.id) }.btn(.primary)
-                    HStack(spacing: 8) {
-                        Button(read ? "Gelesen" : "Als gelesen markieren (+10 XP)") { doRead() }.btn(.ok).disabled(read)
-                        Button("Konzeptkarte") { app.conceptMapSheet = true }.btn()
-                        Button("Vorlesen") {
+                // Aktionen: Primär-CTA vollbreit, Sekundäraktionen als 2er-Grid mit Icons und vollen Labels
+                let linkedVisuals = app.visuals.filter { v in v.sub == s.id && (v.match ?? []).contains { m in u.title.lowercased().contains(m.lowercased()) } }
+                VStack(alignment: .leading, spacing: 10) {
+                    Button("5 Fragen zu dieser Einheit üben") { app.startUnitQuiz(u.id) }
+                        .btn(.primary).frame(maxWidth: .infinity)
+                    LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 8) {
+                        actBtn(read ? "Gelesen ✓" : "Als gelesen markieren (+10 XP)", icon: "checkmark.book.fill", kind: .ok, disabled: read) { doRead() }
+                        actBtn("Konzeptkarte", icon: "point.3.filled.connected.trianglepath.dotted") { app.conceptMapSheet = true }
+                        actBtn("Vorlesen", icon: "speaker.wave.2.fill") {
                             Speaker.shared.speak(u.title + ". " + (u.nuggets ?? []).map { "\($0.title): \($0.text)" }.joined(separator: " "))
                             app.toast("liest die Kernpunkte vor")
-                        }.btn()
-                        Button("Erklär's mir") { app.feynmanSheet = true }.btn()
+                        }
+                        actBtn("Erklär's mir", icon: "bubble.left.and.bubble.right.fill") { app.feynmanSheet = true }
                     }
-                    HStack(spacing: 8) {
-                        ForEach(u.slides ?? [], id: \.deck) { sl in
-                            Button("\((sl.title ?? "Folie").prefix(26)) S. \(sl.page)") {
-                                app.ui.folSub = s.id
-                                app.go(.more, .folienViewer(deck: sl.deck, page: sl.page))
-                            }.btn(small: true)
+                    // Verlinkte Folien/Visuals als saubere Zeilen statt abgeschnittener Chips
+                    if !(u.slides ?? []).isEmpty || !linkedVisuals.isEmpty {
+                        VStack(spacing: 0) {
+                            ForEach(u.slides ?? [], id: \.deck) { sl in
+                                linkRow(icon: "doc.on.doc", text: "\(sl.title ?? "Vorlesung") · S. \(sl.page)") {
+                                    app.ui.folSub = s.id
+                                    app.go(.learn, .folienViewer(deck: sl.deck, page: sl.page))
+                                }
+                            }
+                            ForEach(linkedVisuals, id: \.id) { v in
+                                linkRow(icon: "slider.horizontal.3", text: v.title) { app.go(.learn, .visualDetail(id: v.id)) }
+                            }
                         }
-                        ForEach(app.visuals.filter { v in v.sub == s.id && (v.match ?? []).contains { m in u.title.lowercased().contains(m.lowercased()) } }) { v in
-                            Button(String(v.title.prefix(40))) { app.go(.more, .visualDetail(id: v.id)) }.btn(small: true)
-                        }
+                        .panel()
                     }
                 }.padding(.top, 12)
             }
@@ -295,6 +327,7 @@ struct ClozeView: View {
         }
         .background(Theme.bg)
         .navigationTitle("Lückentext")
+        .navigationBarTitleDisplayMode(.inline)
     }
 }
 
@@ -530,6 +563,7 @@ struct GlossaryView: View {
         }
         .background(Theme.bg)
         .navigationTitle("Glossar")
+        .navigationBarTitleDisplayMode(.inline)
     }
 }
 
@@ -629,6 +663,8 @@ struct GlossarMCView: View {
                 }
             }
         }
+        .navigationTitle("Begriffe")
+        .navigationBarTitleDisplayMode(.inline)
         .background(Theme.bg)
         .onAppear { picked = nil }
     }

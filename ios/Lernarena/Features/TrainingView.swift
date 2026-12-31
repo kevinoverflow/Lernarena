@@ -88,6 +88,7 @@ struct TrainSetupView: View {
 
                 HStack(spacing: 10) {
                     Button("Session starten (10 Fragen)") { go(10) }.btn(.primary)
+                    .frame(maxWidth: .infinity)
                     Button("Quickie (5 Fragen)") { go(5) }.btn()
                 }.padding(.top, 18)
             }
@@ -95,6 +96,7 @@ struct TrainSetupView: View {
         }
         .background(Theme.bg)
         .navigationTitle("Training")
+        .navigationBarTitleDisplayMode(.inline)
     }
 
     private func go(_ n: Int) {
@@ -140,6 +142,7 @@ struct BossSetupView: View {
         }
         .background(Theme.bg)
         .navigationTitle("Boss-Kampf")
+        .navigationBarTitleDisplayMode(.inline)
     }
 }
 
@@ -339,18 +342,24 @@ struct QuestionCardView: View {
                 Text("Stichworte genügen").font(.ui(11)).foregroundStyle(Theme.paperDim)
             }.padding(.top, 6)
 
-            // Aktionen
-            HStack(spacing: 8) {
-                Button("Antwort prüfen") { doCheck() }.btn(.primary).disabled(revealed)
-                Button(hintBusy ? "denke …" : (session.hintsUsed > 0 ? "Noch ein Hinweis" : "Hinweis (KI) −\(session.mode == "boss" ? 10 : 5) XP")) {
-                    Task { await doHint() }
-                }.btn(.ghost).disabled(hintBusy || revealed)
-                Button("Weiß nicht →") { if !revealed { reveal(skip: true, uaText: "") } }.btn(.ghost).disabled(revealed)
-                Button { Speaker.shared.speak(question.q) } label: { Image(systemName: "speaker.wave.2") }
-                    .btn(small: true).accessibilityLabel("Vorlesen")
-                Spacer()
-                if session.combo >= 2 {
-                    Text("Combo ×\(session.combo)").font(.mono(11, .bold)).foregroundStyle(Theme.go)
+            // Aktionen: Primär-CTA vollbreit, Sekundäraktionen darunter
+            VStack(spacing: 8) {
+                Button("Antwort prüfen") { doCheck() }
+                    .btn(.primary)
+                    .frame(maxWidth: .infinity)
+                    .frame(maxWidth: .infinity)
+                    .disabled(revealed)
+                HStack(spacing: 8) {
+                    Button(hintBusy ? "denke …" : (session.hintsUsed > 0 ? "Noch ein Hinweis" : "Hinweis (KI) −\(session.mode == "boss" ? 10 : 5) XP")) {
+                        Task { await doHint() }
+                    }.btn(.ghost, small: true).disabled(hintBusy || revealed)
+                    Button("Weiß nicht →") { if !revealed { reveal(skip: true, uaText: "") } }.btn(.ghost, small: true).disabled(revealed)
+                    Button { Speaker.shared.speak(question.q) } label: { Image(systemName: "speaker.wave.2") }
+                        .btn(small: true).accessibilityLabel("Vorlesen")
+                    Spacer()
+                    if session.combo >= 2 {
+                        Text("Combo ×\(session.combo)").font(.mono(11, .bold)).foregroundStyle(Theme.go)
+                    }
                 }
             }.padding(.top, 10)
 
@@ -460,6 +469,7 @@ struct QuestionCardView: View {
                     fbBox(g.verdict == "correct" ? "+\(g.gain) XP\(session.combo >= 2 ? " · Combo ×\(session.combo)" : "")" : "−1 · kein XP",
                           kind: g.verdict == "correct" ? .ok : .no, bold: true)
                     Button("Weiter →") { go() }.btn(.primary)
+                    .frame(maxWidth: .infinity)
                 }.padding(.top, 12)
             }
         }
@@ -691,6 +701,7 @@ struct SummaryView: View {
                             Button("Nochmal") {
                                 app.startSession(mode: s.mode, count: r.total, subject: s.subject, diff: s.diff)
                             }.btn(.primary)
+                    .frame(maxWidth: .infinity)
                             Button("Start") { app.ui.session = nil; app.navPaths[.learn] = []; app.tab = .home }.btn()
                         }.padding(.top, 8)
                     }
@@ -700,7 +711,9 @@ struct SummaryView: View {
                     .padding(.top, 20)
                     .padding(.bottom, 40)
                 }
-                .background(Theme.bg)
+                .navigationTitle("Zusammenfassung")
+        .navigationBarTitleDisplayMode(.inline)
+        .background(Theme.bg)
             } else {
                 LoadingState()
                     .onAppear { runOnce() }

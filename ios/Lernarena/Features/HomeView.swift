@@ -20,6 +20,8 @@ struct HomeView: View {
             .padding(.bottom, 40)
         }
         .background(Theme.bg)
+        .navigationTitle("Start")
+        .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button { app.searchSheet = true } label: { Image(systemName: "magnifyingglass") }
@@ -79,11 +81,11 @@ struct HomeView: View {
             }
             HStack(spacing: 16) {
                 meta("fällig", dq); meta("Fehler", dm); meta("Karten", dcNow)
-            }.padding(.top, 12)
+            }.padding(.top, 22)
         Text(rec.t).font(.ui(13)).foregroundStyle(Theme.mute)
             .overlay(alignment: .leading) { Theme.go.frame(width: 2) }
-            .padding(.leading, 12).padding(.top, 12)
-            Button(rec.b, action: rec.a).btn(.primary).padding(.top, 14)
+            .padding(.leading, 12).padding(.top, 18)
+            Button(rec.b, action: rec.a).btn(.primary).padding(.top, 16)
             // Schnellaktionen
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
@@ -94,9 +96,9 @@ struct HomeView: View {
                     quick("Folien") { app.go(.learn, .folienList) }
                     quick("Plan") { app.go(.stats, .week) }
                 }
-            }.padding(.top, 12)
+            }.padding(.top, 18).padding(.bottom, 8)
         }
-        .padding(.vertical, 10)
+        .padding(.vertical, 14)
         .overlay(Divider().foregroundStyle(Theme.line), alignment: .bottom)
 
         // Klausurmodus (letzte 10 Tage)

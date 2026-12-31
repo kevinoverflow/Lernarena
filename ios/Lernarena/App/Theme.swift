@@ -91,19 +91,24 @@ struct BtnModifier: ViewModifier {
     let kind: BtnKind
     let small: Bool
     func body(content: Content) -> some View {
-        let h: CGFloat = small ? 30 : 40
+        // iOS-nah: Capsule/Continuous-Corner, 44 pt Tap-Ziel, Secondary dezent gefüllt (Identität: Orange + Mono bleibt)
+        let h: CGFloat = small ? 34 : 44
         let fs: CGFloat = small ? 9.5 : 10.5
-        let pad: CGFloat = small ? 11 : 16
+        let pad: CGFloat = small ? 12 : 18
+        let r: CGFloat = small ? 10 : 14
         content
             .font(.mono(fs, .medium))
             .tracking(1.0)
             .textCase(.uppercase)
-            .frame(height: h)
+            .lineLimit(2)
+            .multilineTextAlignment(.center)
+            .frame(minHeight: h)
             .padding(.horizontal, pad)
+            .padding(.vertical, 6)
             .foregroundStyle(foreground)
             .background(background)
-            .overlay(RoundedRectangle(cornerRadius: small ? 2 : 3).stroke(border, lineWidth: kind == .ghost ? 0 : 1))
-            .clipShape(RoundedRectangle(cornerRadius: small ? 2 : 3))
+            .overlay(RoundedRectangle(cornerRadius: r).stroke(border, lineWidth: kind == .ghost ? 0 : 1))
+            .clipShape(RoundedRectangle(cornerRadius: r))
     }
     private var foreground: Color {
         switch kind {
@@ -116,7 +121,7 @@ struct BtnModifier: ViewModifier {
     }
     private var background: Color {
         switch kind {
-        case .plain: return .clear
+        case .plain: return Theme.panel2
         case .primary: return Theme.go
         case .ghost: return .clear
         case .ok: return .clear

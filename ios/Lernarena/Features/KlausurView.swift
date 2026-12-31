@@ -26,6 +26,7 @@ struct KlausurSetupView: View {
                     .padding(12).panel().padding(.top, 10)
                 HStack(spacing: 10) {
                     Button("Simulation starten (8 Aufgaben)") { app.startExam(app.ui.examSub) }.btn(.primary)
+                    .frame(maxWidth: .infinity)
                     Button("KI-Übungsklausur (neue Aufgaben)") { Task { await startGen() } }
                         .btn().disabled(genState == "busy")
                         .accessibilityHint("Lässt die KI 8 neue Übungsaufgaben erzeugen – nicht aus deinen Unterlagen, sondern frisch erfunden und stofftreu.")
@@ -53,6 +54,7 @@ struct KlausurSetupView: View {
         }
         .background(Theme.bg)
         .navigationTitle("Klausur-Simulation")
+        .navigationBarTitleDisplayMode(.inline)
     }
 
     private func startGen() async {
@@ -136,9 +138,11 @@ struct ExamRunView: View {
                                 Button(e.idx == e.qs.count - 1 ? "Fertig →" : "Weiter →") {
                                     if e.idx < e.qs.count - 1 { e.idx += 1 } else { submit(auto: false) }
                                 }.btn(.primary)
+                    .frame(maxWidth: .infinity)
                                 Spacer()
                                 Button("Übersicht") { e.showAll.toggle() }.btn(.ghost)
                                 Button("Abgeben") { submit(auto: false) }.btn(.primary)
+                    .frame(maxWidth: .infinity)
                             }
 
                             if e.showAll {
@@ -159,7 +163,8 @@ struct ExamRunView: View {
                     .padding(.horizontal, 16).padding(.bottom, 40)
                 }
                 .background(Theme.bg)
-                .navigationTitle("Klausur · \(s.short)")
+                .navigationTitle("Klausur · \(s.short))")
+        .navigationBarTitleDisplayMode(.inline)
                 .navigationBarTitleDisplayMode(.inline)
                 .onAppear {
                     startTimer(e)
@@ -224,6 +229,7 @@ struct ExamGradeView: View {
                             ExamGradeRow(i: i, it: it)
                         }
                         Button("Auswertung anzeigen") { finish() }.btn(.primary)
+                    .frame(maxWidth: .infinity)
                     }
                     .padding(.horizontal, 16).padding(.bottom, 40)
                 }
@@ -383,6 +389,7 @@ struct ExamResultView: View {
 
                         HStack(spacing: 10) {
                             Button("Neue Simulation") { app.ui.examSim = nil; app.go(.learn, .klausurSetup) }.btn(.primary)
+                    .frame(maxWidth: .infinity)
                             Button("Schwachstellen trainieren") {
                                 app.ui.examSim = nil
                                 app.ui.setupSubject = e.subject

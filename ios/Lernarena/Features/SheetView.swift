@@ -27,7 +27,8 @@ struct SheetView: View {
                     .padding(.horizontal, 12).padding(.bottom, 40)
                 }
                 .background(Theme.bg)
-                .navigationTitle("Spickzettel \(s.short)")
+                .navigationTitle("Spickzettel \(s.short))")
+        .navigationBarTitleDisplayMode(.inline)
                 .navigationBarTitleDisplayMode(.inline)
             } else {
                 EmptyBox(title: "Fach nicht gefunden", sub: subject)

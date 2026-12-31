@@ -81,6 +81,7 @@ struct MoreRootView: View {
         .scrollContentBackground(.hidden)
         .background(Theme.bg)
         .navigationTitle("Mehr")
+        .navigationBarTitleDisplayMode(.inline)
     }
 
     private func row(_ t: String, _ s: String, _ icon: String) -> some View {
@@ -148,6 +149,7 @@ struct ServerView: View {
         .scrollContentBackground(.hidden)
         .background(Theme.bg)
         .navigationTitle("Server & Sync")
+        .navigationBarTitleDisplayMode(.inline)
         .onAppear {
             url = app.api.baseString
             check()

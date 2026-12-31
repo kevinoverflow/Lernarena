@@ -44,6 +44,7 @@ struct CardsSetupView: View {
 
                 HStack(spacing: 10) {
                     Button("Kartenrunde starten (10)") { app.startCards(10) }.btn(.primary)
+                    .frame(maxWidth: .infinity)
                     Button("Alle fälligen") { app.startCards(min(40, max(10, due))) }.btn()
                 }.padding(.top, 16)
             }
@@ -51,6 +52,7 @@ struct CardsSetupView: View {
         }
         .background(Theme.bg)
         .navigationTitle("Karteikarten")
+        .navigationBarTitleDisplayMode(.inline)
     }
 }
 
@@ -71,6 +73,7 @@ struct CardsRunView: View {
                         }
                         HStack(spacing: 10) {
                             Button("Neue Runde") { app.startCards(10) }.btn(.primary)
+                    .frame(maxWidth: .infinity)
                             Button("Start") { app.ui.cardsRun = nil; app.navPaths[.learn] = []; app.tab = .home }.btn()
                         }
                     }
@@ -118,6 +121,7 @@ struct CardsRunView: View {
                                     Button("Gewusst (+5 XP)") { onKnown(c) }.btn(.ok)
                                 } else {
                                     Button("Umdrehen") { withAnimation { flipped = true } }.btn(.primary)
+                    .frame(maxWidth: .infinity)
                                 }
                             }
                         }

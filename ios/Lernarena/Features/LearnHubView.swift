@@ -27,6 +27,7 @@ struct LearnHubView: View {
         .scrollContentBackground(.hidden)
         .background(Theme.bg)
         .navigationTitle("Lernen")
+        .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button { app.searchSheet = true } label: { Image(systemName: "magnifyingglass") }

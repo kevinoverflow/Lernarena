@@ -473,6 +473,7 @@ struct BugListView: View {
         .scrollContentBackground(.hidden)
         .background(Theme.bg)
         .navigationTitle("Bug-Reports")
+        .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button { center.begin() } label: { Image(systemName: "plus") }

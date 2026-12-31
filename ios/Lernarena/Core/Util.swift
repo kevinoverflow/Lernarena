@@ -188,3 +188,10 @@ extension URL {
         FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
     }
 }
+/// 1.5 -> "1,5", 2.0 -> "2", 10.0 -> "10" (Nachkommastellen sauber trimmen)
+func fmtH(_ h: Double) -> String {
+    var s = String(format: "%.2f", h).replacingOccurrences(of: ".", with: ",")
+    while s.hasSuffix("0") { s.removeLast() }
+    if s.hasSuffix(",") { s.removeLast() }
+    return s
+}

@@ -9,12 +9,18 @@ struct WebDocView: UIViewRepresentable {
     var base: URL
     @Binding var height: CGFloat
     var interactive: Bool = true        // Visuals/Folien-Interaktion erlauben
+    var invert: Bool = false            // helle Visual-Inhalte fürs Dark Mode invertieren
 
     func makeUIView(context: Context) -> WKWebView {
         let cfg = WKWebViewConfiguration()
         let prefs = WKWebpagePreferences()
         prefs.allowsContentJavaScript = true
         cfg.defaultWebpagePreferences = prefs
+        if invert {
+            cfg.userContentController.addUserScript(WKUserScript(
+                source: "var s=document.createElement('style');s.textContent='#vhost,#vtex,#c .vformula{filter:invert(.93) hue-rotate(180deg)}';(document.head||document.documentElement).appendChild(s);",
+                injectionTime: .atDocumentEnd, forMainFrameOnly: true))
+        }
         let wv = WKWebView(frame: .zero, configuration: cfg)
         wv.backgroundColor = .clear
         wv.isOpaque = false
@@ -135,6 +141,8 @@ struct MdDocView: View {
 /// Fertige Server-Seite (Reader / Visual / Konzeptkarte) in der WKWebView.
 struct ServerDocView: View {
     var path: String            // z. B. "/api/v1/render/unit/makro-u01?theme=reading&fontSize=17"
+    /// Visuals zeichnen helle "Papier"-SVGs – im Dark Mode invertieren (weiß→dunkel, Text hell).
+    var invert: Bool = false
     var fontSize: Int? = nil
     var base: URL
     @State private var height: CGFloat = 200
@@ -142,7 +150,7 @@ struct ServerDocView: View {
     var body: some View {
         let sep = path.contains("?") ? "&" : "?"
         let u = URL(string: base.absoluteString + path + (fontSize.map { sep + "fontSize=\($0)" } ?? "")) ?? base
-        WebDocView(url: u, base: base, height: $height)
+        WebDocView(url: u, base: base, height: $height, invert: invert)
             .frame(height: height)
     }
 }

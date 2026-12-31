@@ -94,6 +94,7 @@ struct TutorView: View {
         }
         .background(Theme.bg)
         .navigationTitle("KI-Tutor")
+        .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button { app.state["tutor"] = nil; app.mutate(); app.toast("Verlauf gelöscht") } label: {

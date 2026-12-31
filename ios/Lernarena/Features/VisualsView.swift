@@ -33,6 +33,7 @@ struct VisualsListView: View {
         }
         .background(Theme.bg)
         .navigationTitle("Visuals")
+        .navigationBarTitleDisplayMode(.inline)
     }
 }
 
@@ -66,7 +67,7 @@ struct VisualDetailView: View {
                         }
 
                         // interaktives Widget (volle Interaktion in der WebView)
-                        ServerDocView(path: "/api/v1/render/visual/\(v.id)", fontSize: 14, base: app.api.base)
+                        ServerDocView(path: "/api/v1/render/visual/\(v.id)", invert: true, fontSize: 14, base: app.api.base)
                             .padding(6).panel()
 
                         if let u = app.byId[v.sub]?.units.first(where: { u in (v.match ?? []).contains { m in u.title.lowercased().contains(m.lowercased()) } }) {
@@ -79,7 +80,7 @@ struct VisualDetailView: View {
                     .padding(.horizontal, 16).padding(.bottom, 40)
                 }
                 .background(Theme.bg)
-                .navigationTitle("Visual")
+                .navigationTitle(v.title)
                 .navigationBarTitleDisplayMode(.inline)
             } else {
                 EmptyBox(title: "Visual nicht gefunden", sub: visualId)

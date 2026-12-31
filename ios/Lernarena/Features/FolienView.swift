@@ -32,6 +32,7 @@ struct FolienListView: View {
         }
         .background(Theme.bg)
         .navigationTitle("Vorlesungsfolien & Skripte")
+        .navigationBarTitleDisplayMode(.inline)
     }
 }
 
